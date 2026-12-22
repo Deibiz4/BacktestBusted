@@ -1,0 +1,83 @@
+{
+ "clave": "h1_wyckoff",
+ "estrategia": "Wyckoff spring / UTAD (1H)",
+ "pares_elegidos": {
+  "GBPUSD": "1H R=3.0"
+ },
+ "n_pares": 1,
+ "tramos": {
+  "train": {
+   "n": 979,
+   "r": 53.98,
+   "r_op": 0.0551,
+   "wr": 29.6,
+   "pf": 1.07,
+   "dd": 77.41,
+   "racha": 18,
+   "calmar": 0.7,
+   "azar_r_op": -0.076,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 104,
+   "r": -21.04,
+   "r_op": -0.2023,
+   "wr": 24.0,
+   "pf": 0.74,
+   "dd": 25.8,
+   "racha": 15,
+   "calmar": -0.82,
+   "azar_r_op": -0.0537,
+   "gana_al_azar": 5
+  },
+  "test": {
+   "n": 88,
+   "r": -11.46,
+   "r_op": -0.1302,
+   "wr": 25.0,
+   "pf": 0.84,
+   "dd": 19.79,
+   "racha": 12,
+   "calmar": -0.58,
+   "azar_r_op": -0.1225,
+   "gana_al_azar": 10
+  }
+ },
+ "segunda_test_r": -10.49,
+ "anios_train_positivos": "5/9",
+ "aprobada": false,
+ "por_par": {
+  "GBPUSD": {
+   "train": {
+    "n": 979,
+    "r": 53.98,
+    "r_op": 0.0551,
+    "wr": 29.6,
+    "pf": 1.07,
+    "dd": 77.41,
+    "racha": 18,
+    "calmar": 0.7
+   },
+   "val": {
+    "n": 104,
+    "r": -21.04,
+    "r_op": -0.2023,
+    "wr": 24.0,
+    "pf": 0.74,
+    "dd": 25.8,
+    "racha": 15,
+    "calmar": -0.82
+   },
+   "test": {
+    "n": 88,
+    "r": -11.46,
+    "r_op": -0.1302,
+    "wr": 25.0,
+    "pf": 0.84,
+    "dd": 19.79,
+    "racha": 12,
+    "calmar": -0.58
+   }
+  }
+ }
+}

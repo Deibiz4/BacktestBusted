@@ -1,0 +1,27 @@
+nombre: DaviddTech 5 · JP TrendForce
+descripcion: 'Tuit de @DaviddTech (3-nov-2026), n.º 5 «JP TrendForce» (GALA 2h, dice +183 %, 61 % aciertos, PF 2): Trendilo
+  + JP Oscillator (fórmula pública de fxcodebase). Gatillo del Trendilo con el JP subiendo.'
+marco:
+- 1H
+- 4H
+lados: ambos
+largos:
+  entrada:
+  - trendilo(n) cruza_arriba 0.5
+  - jp(5) > jp(5)[1]
+cortos:
+  entrada:
+  - trendilo(n) cruza_abajo -0.5
+  - jp(5) < jp(5)[1]
+stop: 1.5 * atr(14)
+objetivo_r: obj
+calentamiento: 300
+variables:
+  n:
+  - 30
+  - 50
+  - 70
+  obj:
+  - 1.5
+  - 2
+  - 3

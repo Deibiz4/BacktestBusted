@@ -1,0 +1,76 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "Confluence_Trend_System_H4",
+  "timeframe": "4h (sesgo D1)",
+  "status": "ACTIVE",
+  "audit_version": "v2_1_double_gate_is_only_selection",
+  "total_monedas": 34,
+  "monedas_validadas_riskfilter": 5,
+  "coins": [
+    {
+      "symbol": "ADA",
+      "sl_multiplier": 2.0,
+      "tp_multiplier": 1.5,
+      "timeout_bars_h4": "25 barras H4",
+      "oos_wr": 66.67,
+      "oos_pf": 1.59,
+      "oos_pnl_r": 11.37,
+      "oos_max_dd_r": 3.25,
+      "oos_max_streak": 3,
+      "oos_calmar": 3.5,
+      "oos_trades": 63
+    },
+    {
+      "symbol": "SUI",
+      "sl_multiplier": 3.0,
+      "tp_multiplier": 1.8,
+      "timeout_bars_h4": "30 barras H4",
+      "oos_wr": 67.74,
+      "oos_pf": 1.42,
+      "oos_pnl_r": 7.05,
+      "oos_max_dd_r": 4.63,
+      "oos_max_streak": 4,
+      "oos_calmar": 1.52,
+      "oos_trades": 62
+    },
+    {
+      "symbol": "DOT",
+      "sl_multiplier": 3.0,
+      "tp_multiplier": 1.2,
+      "timeout_bars_h4": "15 barras H4",
+      "oos_wr": 74.07,
+      "oos_pf": 1.78,
+      "oos_pnl_r": 10.03,
+      "oos_max_dd_r": 2.37,
+      "oos_max_streak": 4,
+      "oos_calmar": 4.24,
+      "oos_trades": 81
+    },
+    {
+      "symbol": "THETA",
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 1.2,
+      "timeout_bars_h4": "20 barras H4",
+      "oos_wr": 78.67,
+      "oos_pf": 2.27,
+      "oos_pnl_r": 15.43,
+      "oos_max_dd_r": 2.0,
+      "oos_max_streak": 2,
+      "oos_calmar": 7.71,
+      "oos_trades": 75
+    },
+    {
+      "symbol": "POL",
+      "sl_multiplier": 2.0,
+      "tp_multiplier": 2.0,
+      "timeout_bars_h4": "30 barras H4",
+      "oos_wr": 61.22,
+      "oos_pf": 1.5,
+      "oos_pnl_r": 8.98,
+      "oos_max_dd_r": 4.0,
+      "oos_max_streak": 4,
+      "oos_calmar": 2.24,
+      "oos_trades": 49
+    }
+  ]
+}

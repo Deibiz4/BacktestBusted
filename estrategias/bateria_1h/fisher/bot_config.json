@@ -1,0 +1,183 @@
+{
+ "strategy_name": "Fisher Transform — John Ehlers (1H)",
+ "timeframe": "1H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "z": 2.0,
+  "n": 20
+ },
+ "configuracion_elegida": "1H z=2.0 n=20",
+ "resultados": {
+  "train": {
+   "n": 10727,
+   "r": -723.51,
+   "r_op": -0.0674,
+   "wr": 42.5,
+   "pf": 0.87,
+   "dd": 773.72,
+   "racha": 25,
+   "calmar": -0.94,
+   "azar_r_op": -0.0446,
+   "gana_al_azar": 0
+  },
+  "val": {
+   "n": 2287,
+   "r": -117.02,
+   "r_op": -0.0512,
+   "wr": 42.2,
+   "pf": 0.9,
+   "dd": 129.07,
+   "racha": 32,
+   "calmar": -0.91,
+   "azar_r_op": -0.0523,
+   "gana_al_azar": 10
+  },
+  "test": {
+   "n": 2035,
+   "r": -52.61,
+   "r_op": -0.0259,
+   "wr": 41.8,
+   "pf": 0.95,
+   "dd": 142.95,
+   "racha": 29,
+   "calmar": -0.37,
+   "azar_r_op": -0.047,
+   "gana_al_azar": 15
+  }
+ },
+ "vecinos_test_positivos_pct": 0,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "AAVE",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "ADA",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "ALGO",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "APT",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "ARB",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "ATOM",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "AVAX",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "BCH",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "BNB",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "BTC",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "DOGE",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "DOT",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "DYDX",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "ETH",
+   "estado_oos": "BREAKEVEN / EN OBSERVACIÓN (Calmar < 1.5)"
+  },
+  {
+   "symbol": "FIL",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "HBAR",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "INJ",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "LINK",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "LTC",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "NEAR",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "OP",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "POL",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "RENDER",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "RUNE",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "SAND",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "SNX",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "SOL",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "STX",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "SUI",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "TAO",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "UNI",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "XRP",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  }
+ ],
+ "status": "DISABLED"
+}

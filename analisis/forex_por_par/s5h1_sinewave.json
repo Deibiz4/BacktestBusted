@@ -1,0 +1,116 @@
+{
+ "clave": "s5h1_sinewave",
+ "estrategia": "Even Better Sinewave — John Ehlers (4H y D1) en 1H",
+ "pares_elegidos": {
+  "EURJPY": "1H duracion=40",
+  "GBPJPY": "1H duracion=40"
+ },
+ "n_pares": 2,
+ "tramos": {
+  "train": {
+   "n": 7201,
+   "r": 32.02,
+   "r_op": 0.0044,
+   "wr": 37.1,
+   "pf": 1.01,
+   "dd": 94.36,
+   "racha": 21,
+   "calmar": 0.34,
+   "azar_r_op": -0.0248,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 850,
+   "r": 21.82,
+   "r_op": 0.0257,
+   "wr": 40.1,
+   "pf": 1.06,
+   "dd": 25.35,
+   "racha": 13,
+   "calmar": 0.86,
+   "azar_r_op": -0.013,
+   "gana_al_azar": 14
+  },
+  "test": {
+   "n": 772,
+   "r": -22.81,
+   "r_op": -0.0295,
+   "wr": 34.7,
+   "pf": 0.93,
+   "dd": 44.17,
+   "racha": 13,
+   "calmar": -0.52,
+   "azar_r_op": -0.0343,
+   "gana_al_azar": 10
+  }
+ },
+ "segunda_test_r": -22.81,
+ "anios_train_positivos": "3/9",
+ "aprobada": false,
+ "por_par": {
+  "EURJPY": {
+   "train": {
+    "n": 3585,
+    "r": 11.73,
+    "r_op": 0.0033,
+    "wr": 37.7,
+    "pf": 1.01,
+    "dd": 60.19,
+    "racha": 17,
+    "calmar": 0.19
+   },
+   "val": {
+    "n": 420,
+    "r": 5.29,
+    "r_op": 0.0126,
+    "wr": 38.6,
+    "pf": 1.03,
+    "dd": 23.1,
+    "racha": 17,
+    "calmar": 0.23
+   },
+   "test": {
+    "n": 379,
+    "r": -15.42,
+    "r_op": -0.0407,
+    "wr": 33.2,
+    "pf": 0.91,
+    "dd": 28.52,
+    "racha": 9,
+    "calmar": -0.54
+   }
+  },
+  "GBPJPY": {
+   "train": {
+    "n": 3616,
+    "r": 20.29,
+    "r_op": 0.0056,
+    "wr": 36.6,
+    "pf": 1.01,
+    "dd": 73.11,
+    "racha": 21,
+    "calmar": 0.28
+   },
+   "val": {
+    "n": 430,
+    "r": 16.53,
+    "r_op": 0.0384,
+    "wr": 41.6,
+    "pf": 1.1,
+    "dd": 15.06,
+    "racha": 8,
+    "calmar": 1.1
+   },
+   "test": {
+    "n": 393,
+    "r": -7.38,
+    "r_op": -0.0188,
+    "wr": 36.1,
+    "pf": 0.95,
+    "dd": 32.0,
+    "racha": 12,
+    "calmar": -0.23
+   }
+  }
+ }
+}

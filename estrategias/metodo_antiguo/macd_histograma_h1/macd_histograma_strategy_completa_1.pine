@@ -1,0 +1,112 @@
+// ============================================================================
+// MACD Histograma Momentum — Estrategia H1 con Perfiles de Riesgo v2
+// ============================================================================
+// MACD estándar (EMA12, EMA26, señal EMA9) sobre cierre H1. Señal: cruce del
+// histograma sobre/bajo cero ("zero_cross") o sobre su propia SMA corta
+// ("ma_cross"). Filtro de línea cero OBLIGATORIO: LONG solo si macd_line>0,
+// SHORT solo si macd_line<0. Entrada al open de la barra siguiente al cierre.
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("MACD Histograma Momentum [Auto Activos H1 — Risk v2]", overlay = false,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_signal_mode = input.string("zero_cross", "Modo de Señal", options = ["zero_cross", "ma_cross"], group = GRP_MAN)
+manual_hist_ma_len = input.int(9, "Longitud SMA Histograma (solo ma_cross)", minval = 3, maxval = 20, group = GRP_MAN)
+manual_use_trend = input.bool(true, "Filtro de Tendencia EMA(200)", group = GRP_MAN)
+manual_sl_mult   = input.float(2.0, "Multiplicador SL (xATR14)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_tp_mult   = input.float(3.0, "Multiplicador TP (xATR14)", minval = 1.0, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_b = input.int(0, "Timeout en Barras H1 (0 = Sin Timeout)", minval = 0, maxval = 100, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+// ── DETECCIÓN EXACTA DE ACTIVO (Sin fragilidad de substrings) ─────────────────
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+float sl_m    = manual_sl_mult
+float tp_m    = manual_tp_mult
+int   to_b    = manual_timeout_b
+string sig_m  = manual_signal_mode
+int   hml     = manual_hist_ma_len
+bool  use_tr  = manual_use_trend
+string d_m    = manual_dir_mode
+
+sym_key = use_auto_profile ? syminfo.basecurrency : "__MANUAL__"
+
+switch sym_key
+    "SUI" =>
+        sl_m := 2.5, tp_m := 3.5, to_b := 0, sig_m := "ma_cross", hml := 5, use_tr := false, d_m := "Solo SHORTS"
+    => na  // sin perfil auto para este activo -> quedan los valores manuales
+
+// ── INDICADORES (MACD estándar 12/26/9, ATR14 RMA/Wilder, EMA200) ────────────
+[macd_line, signal_line, hist] = ta.macd(close, 12, 26, 9)
+hist_ma = ta.sma(hist, hml)
+atr_14  = ta.atr(14)
+ema_200 = ta.ema(close, 200)
+
+plot(hist, "Histograma MACD", color = hist >= 0 ? color.green : color.red, style = plot.style_columns)
+hline(0, "Cero", color = color.gray)
+
+cross_up_zero = ta.crossover(hist, 0.0)
+cross_dn_zero = ta.crossunder(hist, 0.0)
+cross_up_ma   = ta.crossover(hist, hist_ma)
+cross_dn_ma   = ta.crossunder(hist, hist_ma)
+
+cross_up = sig_m == "ma_cross" ? cross_up_ma : cross_up_zero
+cross_dn = sig_m == "ma_cross" ? cross_dn_ma : cross_dn_zero
+
+// Filtro de línea cero OBLIGATORIO (no parametrizado, igual que en el backtest de Python)
+bullish_raw = cross_up and (macd_line > 0)
+bearish_raw = cross_dn and (macd_line < 0)
+bullish_sig = use_tr ? (bullish_raw and (close >= ema_200)) : bullish_raw
+bearish_sig = use_tr ? (bearish_raw and (close <= ema_200)) : bearish_raw
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+long_sig  = allow_l and bullish_sig[1] and (strategy.position_size == 0)  // señal cerrada en la barra anterior, entrada en open actual
+short_sig = allow_s and bearish_sig[1] and (strategy.position_size == 0)
+
+// ── DOBLE GUARDA DE STOP LOSS (Inferior > 0 y Superior <= 25% Precio) ────────
+sl_dist  = sl_m * atr_14
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+
+var float entry_atr = na
+
+if long_sig and valid_sl
+    entry_atr := atr_14
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("MACD_Long", strategy.long, qty = qty_l)
+
+if short_sig and valid_sl
+    entry_atr := atr_14
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("MACD_Short", strategy.short, qty = qty_s)
+
+// ── GESTIÓN DE SALIDA ANCLADA AL PRECIO REAL DE EJECUCIÓN ────────────────────
+if strategy.position_size > 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Long", "MACD_Long", limit = avg_p + (tp_m * eff_atr), stop = avg_p - (sl_m * eff_atr))
+
+if strategy.position_size < 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Short", "MACD_Short", limit = avg_p - (tp_m * eff_atr), stop = avg_p + (sl_m * eff_atr))
+
+if to_b > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_b)
+        strategy.close_all(comment = "TIMEOUT")

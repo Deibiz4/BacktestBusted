@@ -1,0 +1,116 @@
+{
+ "clave": "h1_abcd",
+ "estrategia": "Patrón AB=CD (1H)",
+ "pares_elegidos": {
+  "USDCAD": "1H SL2.0/TP4.0",
+  "GBPUSD": "1H SL1.5/TP3.0"
+ },
+ "n_pares": 2,
+ "tramos": {
+  "train": {
+   "n": 458,
+   "r": 24.71,
+   "r_op": 0.054,
+   "wr": 37.8,
+   "pf": 1.08,
+   "dd": 23.34,
+   "racha": 14,
+   "calmar": 1.06,
+   "azar_r_op": -0.0493,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 63,
+   "r": 20.42,
+   "r_op": 0.3241,
+   "wr": 47.6,
+   "pf": 1.59,
+   "dd": 4.93,
+   "racha": 4,
+   "calmar": 4.14,
+   "azar_r_op": -0.035,
+   "gana_al_azar": 20
+  },
+  "test": {
+   "n": 53,
+   "r": 1.2,
+   "r_op": 0.0226,
+   "wr": 34.0,
+   "pf": 1.04,
+   "dd": 9.7,
+   "racha": 6,
+   "calmar": 0.12,
+   "azar_r_op": 0.0142,
+   "gana_al_azar": 11
+  }
+ },
+ "segunda_test_r": -0.6,
+ "anios_train_positivos": "6/9",
+ "aprobada": false,
+ "por_par": {
+  "USDCAD": {
+   "train": {
+    "n": 214,
+    "r": 14.2,
+    "r_op": 0.0664,
+    "wr": 39.7,
+    "pf": 1.11,
+    "dd": 14.45,
+    "racha": 10,
+    "calmar": 0.98
+   },
+   "val": {
+    "n": 35,
+    "r": -4.96,
+    "r_op": -0.1418,
+    "wr": 31.4,
+    "pf": 0.8,
+    "dd": 9.43,
+    "racha": 6,
+    "calmar": -0.53
+   },
+   "test": {
+    "n": 17,
+    "r": 1.66,
+    "r_op": 0.0979,
+    "wr": 35.3,
+    "pf": 1.18,
+    "dd": 3.39,
+    "racha": 4,
+    "calmar": 0.49
+   }
+  },
+  "GBPUSD": {
+   "train": {
+    "n": 244,
+    "r": 10.51,
+    "r_op": 0.0431,
+    "wr": 36.1,
+    "pf": 1.07,
+    "dd": 17.31,
+    "racha": 10,
+    "calmar": 0.61
+   },
+   "val": {
+    "n": 28,
+    "r": 25.38,
+    "r_op": 0.9065,
+    "wr": 67.9,
+    "pf": 3.71,
+    "dd": 2.1,
+    "racha": 2,
+    "calmar": 12.11
+   },
+   "test": {
+    "n": 36,
+    "r": -0.47,
+    "r_op": -0.0129,
+    "wr": 33.3,
+    "pf": 0.98,
+    "dd": 6.57,
+    "racha": 5,
+    "calmar": -0.07
+   }
+  }
+ }
+}

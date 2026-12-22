@@ -1,0 +1,11 @@
+﻿Moneda,Estado,Timeframe,Config,IS Trades,IS WR (%),IS PF,IS PnL (R),IS MaxDD (R),IS MaxStreak,IS Calmar,OOS Trades,OOS WR (%),OOS PF,OOS PnL(R),OOS MaxDD(R),OOS MaxStreak,OOS Calmar,Veredicto
+AUDUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX4H,FX4H SL2.0/TP4.0,279,36.6,1.01,1.05,18.83,11,0.06,22,31.8,0.85,-2.08,5.84,4,-0.36,Solo informativo: el veredicto es de cartera (ver README)
+EURGBP,MUESTRA INSUFICIENTE (Sin Confianza),FX4H,FX4H SL2.0/TP4.0,171,31.6,0.83,-19.65,38.71,10,-0.51,11,45.5,1.14,0.85,2.09,3,0.41,Solo informativo: el veredicto es de cartera (ver README)
+EURJPY,DESCARTADA (Alto Riesgo OOS),FX4H,FX4H SL2.0/TP4.0,234,37.6,1.07,10.14,18.85,9,0.54,24,29.2,0.69,-5.3,7.38,4,-0.72,Solo informativo: el veredicto es de cartera (ver README)
+EURUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX4H,FX4H SL2.0/TP4.0,396,34.8,0.96,-10.0,39.48,11,-0.25,41,29.3,0.76,-6.61,10.18,6,-0.65,Solo informativo: el veredicto es de cartera (ver README)
+GBPJPY,MUESTRA INSUFICIENTE (Sin Confianza),FX4H,FX4H SL2.0/TP4.0,178,36.5,1.04,4.35,12.53,8,0.35,12,25.0,0.55,-3.74,6.26,7,-0.6,Solo informativo: el veredicto es de cartera (ver README)
+GBPUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX4H,FX4H SL2.0/TP4.0,362,36.2,1.02,3.88,18.86,8,0.21,30,33.3,0.88,-2.18,7.13,5,-0.31,Solo informativo: el veredicto es de cartera (ver README)
+NZDUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX4H,FX4H SL2.0/TP4.0,203,35.5,1.0,0.04,14.08,8,0.0,20,35.0,1.03,0.37,4.53,4,0.08,Solo informativo: el veredicto es de cartera (ver README)
+USDCAD,MUESTRA INSUFICIENTE (Sin Confianza),FX4H,FX4H SL2.0/TP4.0,212,37.3,1.04,4.87,25.02,11,0.19,19,63.2,2.98,13.33,1.03,1,13.0,Solo informativo: el veredicto es de cartera (ver README)
+USDCHF,DESCARTADA (Alto Riesgo OOS),FX4H,FX4H SL2.0/TP4.0,277,39.4,1.12,20.39,20.45,11,1.0,33,33.3,0.81,-4.26,11.4,7,-0.37,Solo informativo: el veredicto es de cartera (ver README)
+USDJPY,DESCARTADA (Alto Riesgo OOS),FX4H,FX4H SL2.0/TP4.0,374,39.6,1.17,39.31,17.89,9,2.2,34,29.4,0.75,-6.07,11.9,9,-0.51,Solo informativo: el veredicto es de cartera (ver README)

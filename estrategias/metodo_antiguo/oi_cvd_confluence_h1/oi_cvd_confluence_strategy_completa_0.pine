@@ -1,0 +1,112 @@
+// ============================================================================
+// Open Interest + CVD Confluencia — Estrategia H1 con Perfiles de Riesgo v2
+// ============================================================================
+// LONG:  OI creciente (oi_window barras) + CVD alcista (cvd_window barras)
+// SHORT: OI creciente (oi_window barras) + CVD bajista (cvd_window barras)
+// Sin señal si OI decrece (posiciones cerrando). Entrada al open de la barra
+// siguiente al cierre de la señal (sin lookahead).
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("OI + CVD Confluencia [Auto Activos H1 — Risk v2]", overlay = false,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_oi_window  = input.int(5, "Ventana OI (barras H1)", minval = 2, maxval = 20, group = GRP_MAN)
+manual_cvd_window = input.int(5, "Ventana CVD (barras H1)", minval = 2, maxval = 20, group = GRP_MAN)
+manual_sl_mult   = input.float(2.0, "Multiplicador SL (xATR14)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_tp_mult   = input.float(3.0, "Multiplicador TP (xATR14)", minval = 1.0, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_b = input.int(0, "Timeout en Barras H1 (0 = Sin Timeout)", minval = 0, maxval = 100, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+// ── DETECCIÓN EXACTA DE ACTIVO (Sin fragilidad de substrings) ─────────────────
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+float sl_m    = manual_sl_mult
+float tp_m    = manual_tp_mult
+int   to_b    = manual_timeout_b
+int   oi_w    = manual_oi_window
+int   cvd_w   = manual_cvd_window
+string d_m    = manual_dir_mode
+
+sym_key = use_auto_profile ? syminfo.basecurrency : "__MANUAL__"
+
+switch sym_key
+    => na  // sin perfil auto para este activo -> quedan los valores manuales
+
+// ── INDICADORES ────────────────────────────────────────────────────────────
+// CVD: Pine Script no expone taker_buy_base_asset_volume por vela (solo vía REST
+// klines, usado en el backtest de Python real). Se aproxima el signo del delta con
+// la dirección de la vela (close>=open -> compra dominante), igual que en el Pine
+// de CVD Divergence (misma limitación documentada en ese README).
+bar_delta = volume * (close >= open ? 1.0 : -1.0)
+cvd = ta.cum(bar_delta)
+atr_14 = ta.atr(14)
+
+// Open Interest: TradingView expone históricos de OI para pares de Binance Futures
+// líquidos vía el ticker sufijo "_OI" (p.ej. "BINANCE:BTCUSDT.P_OI"). No todas las
+// 35 monedas del universo tienen ese feed disponible en TradingView -- si no existe,
+// request.security devuelve na y open_interest queda na (sin señal en ese activo).
+oi_ticker = "BINANCE:" + syminfo.basecurrency + "USDT.P_OI"
+open_interest = request.security(oi_ticker, timeframe.period, close, ignore_invalid_symbol = true)
+
+plot(cvd, "CVD (aprox.)", color = color.aqua)
+plot(open_interest, "Open Interest", color = color.orange)
+
+oi_ref  = open_interest[oi_w]
+cvd_ref = cvd[cvd_w]
+oi_increasing  = not na(open_interest) and not na(oi_ref) and (open_interest > oi_ref)
+cvd_increasing = cvd > cvd_ref
+
+bullish_sig = oi_increasing and cvd_increasing        // LONG: OI creciente + CVD alcista
+bearish_sig = oi_increasing and (not cvd_increasing)  // SHORT: OI creciente + CVD bajista
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+long_sig  = allow_l and bullish_sig[1] and (strategy.position_size == 0)  // señal cerrada en la barra anterior, entrada en open actual
+short_sig = allow_s and bearish_sig[1] and (strategy.position_size == 0)
+
+// ── DOBLE GUARDA DE STOP LOSS (Inferior > 0 y Superior <= 25% Precio) ────────
+sl_dist  = sl_m * atr_14
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+
+var float entry_atr = na
+
+if long_sig and valid_sl
+    entry_atr := atr_14
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("OICVD_Long", strategy.long, qty = qty_l)
+
+if short_sig and valid_sl
+    entry_atr := atr_14
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("OICVD_Short", strategy.short, qty = qty_s)
+
+// ── GESTIÓN DE SALIDA ANCLADA AL PRECIO REAL DE EJECUCIÓN ────────────────────
+if strategy.position_size > 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Long", "OICVD_Long", limit = avg_p + (tp_m * eff_atr), stop = avg_p - (sl_m * eff_atr))
+
+if strategy.position_size < 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Short", "OICVD_Short", limit = avg_p - (tp_m * eff_atr), stop = avg_p + (sl_m * eff_atr))
+
+if to_b > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_b)
+        strategy.close_all(comment = "TIMEOUT")

@@ -1,0 +1,7 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "FEAR_AND_GREED_CONTRARIAN",
+  "timeframe": "1d",
+  "status": "DISABLED",
+  "coins": []
+}

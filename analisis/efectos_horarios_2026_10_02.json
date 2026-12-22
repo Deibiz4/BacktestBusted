@@ -1,0 +1,96 @@
+{
+ "estacionalidad": {
+  "correlacion_perfil": {
+   "train_val": -0.128,
+   "train_test": -0.207
+  },
+  "elegida": {
+   "lado": "long",
+   "inicio_utc": 19,
+   "horas": 12
+  },
+  "train": {
+   "dias": 1736,
+   "media_pct": 0.1374,
+   "total_pct": 238.6,
+   "percentil_vs_otras_horas": 100.0,
+   "ganadores": 2.3
+  },
+  "val": {
+   "dias": 365,
+   "media_pct": 0.0841,
+   "total_pct": 30.7,
+   "percentil_vs_otras_horas": 87.0,
+   "ganadores": 2.2
+  },
+  "test": {
+   "dias": 327,
+   "media_pct": -0.2522,
+   "total_pct": -82.5,
+   "percentil_vs_otras_horas": 43.5,
+   "ganadores": 2.0
+  }
+ },
+ "adelanto_btc": {
+  "1": {
+   "train": {
+    "n": 2185,
+    "media_pct": -0.083,
+    "azar_pct": -0.087,
+    "ganadoras": 44.4
+   },
+   "val": {
+    "n": 448,
+    "media_pct": -0.225,
+    "azar_pct": -0.07,
+    "ganadoras": 40.8
+   },
+   "test": {
+    "n": 464,
+    "media_pct": -0.114,
+    "azar_pct": -0.122,
+    "ganadoras": 40.9
+   }
+  },
+  "2": {
+   "train": {
+    "n": 2185,
+    "media_pct": -0.104,
+    "azar_pct": -0.098,
+    "ganadoras": 46.1
+   },
+   "val": {
+    "n": 448,
+    "media_pct": -0.246,
+    "azar_pct": -0.1,
+    "ganadoras": 45.8
+   },
+   "test": {
+    "n": 464,
+    "media_pct": -0.14,
+    "azar_pct": -0.093,
+    "ganadoras": 44.0
+   }
+  },
+  "4": {
+   "train": {
+    "n": 2185,
+    "media_pct": -0.131,
+    "azar_pct": -0.067,
+    "ganadoras": 46.2
+   },
+   "val": {
+    "n": 448,
+    "media_pct": -0.2,
+    "azar_pct": -0.09,
+    "ganadoras": 46.7
+   },
+   "test": {
+    "n": 464,
+    "media_pct": -0.164,
+    "azar_pct": -0.144,
+    "ganadoras": 42.9
+   }
+  }
+ }
+}

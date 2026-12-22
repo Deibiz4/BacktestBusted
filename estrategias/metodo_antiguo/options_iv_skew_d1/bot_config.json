@@ -1,0 +1,7 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "OPTIONS_IV_SKEW_DVOL",
+  "timeframe": "1d",
+  "status": "DISABLED",
+  "coins": []
+}

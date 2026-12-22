@@ -1,0 +1,7 @@
+﻿Activo,Tramo,n,media_pct,total_pct,ganadoras,azar_media_pct,percentil
+BTC,train,69,-0.28,-19.3,46.4,0.56,16.8
+BTC,val,12,-1.292,-15.5,33.3,0.089,16.6
+BTC,test,12,-0.763,-9.2,41.7,-0.3,34.2
+CESTA,train,69,-0.652,-45.0,44.9,0.944,7.4
+CESTA,val,12,-1.671,-20.1,41.7,-0.464,31.6
+CESTA,test,12,-1.058,-12.7,33.3,-0.314,33.8

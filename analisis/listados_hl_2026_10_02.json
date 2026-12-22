@@ -1,0 +1,1357 @@
+{
+ "elegido": {
+  "D": 3,
+  "H": 60,
+  "SL": 0.3
+ },
+ "resultado": {
+  "train": {
+   "corto": {
+    "n": 118,
+    "media": -2.37,
+    "mediana": -24.57,
+    "ganadoras": 36.4,
+    "peor": -48.0,
+    "t": -0.71
+   },
+   "ventaja": {
+    "n": 118,
+    "media": 5.57,
+    "mediana": -5.81,
+    "ganadoras": 45.8,
+    "peor": -48.0,
+    "t": 1.59
+   },
+   "mercado": {
+    "n": 118,
+    "media": -7.94,
+    "mediana": -2.85,
+    "ganadoras": 16.1,
+    "peor": -68.2,
+    "t": -4.36
+   },
+   "edad": {
+    "n": 570,
+    "media": 3.37,
+    "mediana": 2.92,
+    "ganadoras": 52.5,
+    "peor": -30.3,
+    "t": 2.41
+   }
+  },
+  "val": {
+   "corto": {
+    "n": 66,
+    "media": 12.25,
+    "mediana": -14.11,
+    "ganadoras": 48.5,
+    "peor": -35.1,
+    "t": 2.14
+   },
+   "ventaja": {
+    "n": 66,
+    "media": 2.23,
+    "mediana": -4.36,
+    "ganadoras": 45.5,
+    "peor": -62.8,
+    "t": 0.48
+   },
+   "mercado": {
+    "n": 66,
+    "media": 10.02,
+    "mediana": 2.81,
+    "ganadoras": 54.5,
+    "peor": -69.1,
+    "t": 2.94
+   },
+   "edad": {
+    "n": 325,
+    "media": 2.01,
+    "mediana": 4.39,
+    "ganadoras": 52.6,
+    "peor": -30.3,
+    "t": 1.16
+   }
+  },
+  "test": {
+   "corto": {
+    "n": 19,
+    "media": 14.03,
+    "mediana": 24.87,
+    "ganadoras": 52.6,
+    "peor": -47.1,
+    "t": 1.39
+   },
+   "ventaja": {
+    "n": 19,
+    "media": 0.62,
+    "mediana": 9.64,
+    "ganadoras": 52.6,
+    "peor": -49.3,
+    "t": 0.08
+   },
+   "mercado": {
+    "n": 19,
+    "media": 13.42,
+    "mediana": 8.99,
+    "ganadoras": 78.9,
+    "peor": -16.1,
+    "t": 3.38
+   },
+   "edad": {
+    "n": 75,
+    "media": -8.49,
+    "mediana": -30.29,
+    "ganadoras": 37.3,
+    "peor": -30.3,
+    "t": -2.72
+   }
+  }
+ },
+ "vecinos": {
+  "(2, 30, 0.3)": [
+   7.67,
+   -1.55
+  ],
+  "(2, 60, 0.3)": [
+   5.68,
+   -4.34
+  ],
+  "(3, 30, 0.3)": [
+   4.28,
+   2.71
+  ],
+  "(3, 60, 0.3)": [
+   2.23,
+   0.62
+  ],
+  "(5, 30, 0.3)": [
+   9.92,
+   1.73
+  ],
+  "(5, 60, 0.3)": [
+   6.38,
+   -1.75
+  ]
+ },
+ "operaciones": [
+  {
+   "coin": "AAVE",
+   "listado": "2023-07-18",
+   "r": 0.1289,
+   "ventaja": 0.1289
+  },
+  {
+   "coin": "COMP",
+   "listado": "2023-07-18",
+   "r": 0.34,
+   "ventaja": 0.34
+  },
+  {
+   "coin": "MKR",
+   "listado": "2023-07-21",
+   "r": -0.2113,
+   "ventaja": -0.2113
+  },
+  {
+   "coin": "WLD",
+   "listado": "2023-07-24",
+   "r": 0.0834,
+   "ventaja": 0.0834
+  },
+  {
+   "coin": "FXS",
+   "listado": "2023-07-30",
+   "r": -0.0036,
+   "ventaja": -0.0036
+  },
+  {
+   "coin": "HPOS",
+   "listado": "2023-07-31",
+   "r": -0.3171,
+   "ventaja": -0.3171
+  },
+  {
+   "coin": "RLB",
+   "listado": "2023-08-02",
+   "r": -0.2967,
+   "ventaja": -0.2967
+  },
+  {
+   "coin": "UNIBOT",
+   "listado": "2023-08-02",
+   "r": -0.299,
+   "ventaja": -0.299
+  },
+  {
+   "coin": "TRX",
+   "listado": "2023-08-06",
+   "r": -0.1992,
+   "ventaja": -0.1992
+  },
+  {
+   "coin": "YGG",
+   "listado": "2023-08-06",
+   "r": 0.2304,
+   "ventaja": 0.2304
+  },
+  {
+   "coin": "kSHIB",
+   "listado": "2023-08-11",
+   "r": 0.2631,
+   "ventaja": 0.2631
+  },
+  {
+   "coin": "UNI",
+   "listado": "2023-08-11",
+   "r": 0.2941,
+   "ventaja": 0.2941
+  },
+  {
+   "coin": "SEI",
+   "listado": "2023-08-15",
+   "r": 0.2964,
+   "ventaja": 0.2964
+  },
+  {
+   "coin": "RUNE",
+   "listado": "2023-08-15",
+   "r": -0.3628,
+   "ventaja": -0.3628
+  },
+  {
+   "coin": "OX",
+   "listado": "2023-08-17",
+   "r": 1.2622,
+   "ventaja": 1.2622
+  },
+  {
+   "coin": "FRIEND",
+   "listado": "2023-08-21",
+   "r": -0.1563,
+   "ventaja": -0.1563
+  },
+  {
+   "coin": "SHIA",
+   "listado": "2023-08-26",
+   "r": 0.8835,
+   "ventaja": 0.8835
+  },
+  {
+   "coin": "CYBER",
+   "listado": "2023-08-31",
+   "r": 0.1002,
+   "ventaja": 0.1002
+  },
+  {
+   "coin": "ZRO",
+   "listado": "2023-09-07",
+   "r": -0.3005,
+   "ventaja": -0.3005
+  },
+  {
+   "coin": "BLZ",
+   "listado": "2023-09-12",
+   "r": -0.4526,
+   "ventaja": -0.4526
+  },
+  {
+   "coin": "DOT",
+   "listado": "2023-09-12",
+   "r": -0.3449,
+   "ventaja": -0.2575
+  },
+  {
+   "coin": "BANANA",
+   "listado": "2023-09-15",
+   "r": -0.0851,
+   "ventaja": -0.0026
+  },
+  {
+   "coin": "TRB",
+   "listado": "2023-09-17",
+   "r": -0.4801,
+   "ventaja": -0.4801
+  },
+  {
+   "coin": "FTT",
+   "listado": "2023-09-25",
+   "r": -0.2885,
+   "ventaja": -0.2885
+  },
+  {
+   "coin": "LOOM",
+   "listado": "2023-09-28",
+   "r": -0.4401,
+   "ventaja": -0.4401
+  },
+  {
+   "coin": "OGN",
+   "listado": "2023-10-01",
+   "r": -0.0233,
+   "ventaja": 0.166
+  },
+  {
+   "coin": "RDNT",
+   "listado": "2023-10-03",
+   "r": -0.1858,
+   "ventaja": 0.0815
+  },
+  {
+   "coin": "ARK",
+   "listado": "2023-10-06",
+   "r": -0.2931,
+   "ventaja": -0.2931
+  },
+  {
+   "coin": "BNT",
+   "listado": "2023-10-08",
+   "r": -0.3,
+   "ventaja": -0.3
+  },
+  {
+   "coin": "CANTO",
+   "listado": "2023-10-09",
+   "r": -0.3234,
+   "ventaja": -0.3234
+  },
+  {
+   "coin": "REQ",
+   "listado": "2023-10-11",
+   "r": -0.1855,
+   "ventaja": 0.1713
+  },
+  {
+   "coin": "BIGTIME",
+   "listado": "2023-10-11",
+   "r": -0.2484,
+   "ventaja": -0.0593
+  },
+  {
+   "coin": "KAS",
+   "listado": "2023-10-12",
+   "r": -0.2458,
+   "ventaja": -0.2458
+  },
+  {
+   "coin": "ORBS",
+   "listado": "2023-10-13",
+   "r": -0.3128,
+   "ventaja": -0.3128
+  },
+  {
+   "coin": "BLUR",
+   "listado": "2023-10-18",
+   "r": -0.3002,
+   "ventaja": -0.3002
+  },
+  {
+   "coin": "TIA",
+   "listado": "2023-10-19",
+   "r": -0.2617,
+   "ventaja": -0.2617
+  },
+  {
+   "coin": "BSV",
+   "listado": "2023-10-20",
+   "r": 0.1491,
+   "ventaja": 0.6505
+  },
+  {
+   "coin": "ADA",
+   "listado": "2023-10-22",
+   "r": -0.2985,
+   "ventaja": -0.2985
+  },
+  {
+   "coin": "TON",
+   "listado": "2023-10-22",
+   "r": 0.0784,
+   "ventaja": 0.5695
+  },
+  {
+   "coin": "GAS",
+   "listado": "2023-10-24",
+   "r": -0.303,
+   "ventaja": -0.303
+  },
+  {
+   "coin": "MINA",
+   "listado": "2023-10-24",
+   "r": -0.2756,
+   "ventaja": -0.1182
+  },
+  {
+   "coin": "POLYX",
+   "listado": "2023-10-24",
+   "r": -0.3151,
+   "ventaja": -0.3151
+  },
+  {
+   "coin": "FET",
+   "listado": "2023-10-26",
+   "r": -0.2587,
+   "ventaja": -0.1508
+  },
+  {
+   "coin": "PENDLE",
+   "listado": "2023-10-26",
+   "r": -0.2966,
+   "ventaja": -0.2123
+  },
+  {
+   "coin": "STG",
+   "listado": "2023-10-26",
+   "r": -0.2316,
+   "ventaja": 0.0542
+  },
+  {
+   "coin": "STRAX",
+   "listado": "2023-10-26",
+   "r": -0.2688,
+   "ventaja": -0.1427
+  },
+  {
+   "coin": "NEAR",
+   "listado": "2023-11-01",
+   "r": -0.2827,
+   "ventaja": -0.1476
+  },
+  {
+   "coin": "MEME",
+   "listado": "2023-11-03",
+   "r": -0.2816,
+   "ventaja": -0.2187
+  },
+  {
+   "coin": "ORDI",
+   "listado": "2023-11-07",
+   "r": -0.2895,
+   "ventaja": -0.2621
+  },
+  {
+   "coin": "BADGER",
+   "listado": "2023-11-09",
+   "r": -0.2468,
+   "ventaja": -0.1106
+  },
+  {
+   "coin": "NEO",
+   "listado": "2023-11-09",
+   "r": 0.0356,
+   "ventaja": 0.4581
+  },
+  {
+   "coin": "ZEN",
+   "listado": "2023-11-09",
+   "r": 0.4035,
+   "ventaja": 0.8261
+  },
+  {
+   "coin": "FIL",
+   "listado": "2023-11-14",
+   "r": -0.2676,
+   "ventaja": -0.0435
+  },
+  {
+   "coin": "PYTH",
+   "listado": "2023-11-14",
+   "r": -0.297,
+   "ventaja": -0.2948
+  },
+  {
+   "coin": "ILV",
+   "listado": "2023-11-17",
+   "r": 0.2877,
+   "ventaja": 0.5971
+  },
+  {
+   "coin": "IMX",
+   "listado": "2023-11-17",
+   "r": -0.2712,
+   "ventaja": -0.0855
+  },
+  {
+   "coin": "SUSHI",
+   "listado": "2023-11-17",
+   "r": -0.3,
+   "ventaja": -0.2576
+  },
+  {
+   "coin": "kBONK",
+   "listado": "2023-11-20",
+   "r": -0.2666,
+   "ventaja": -0.1374
+  },
+  {
+   "coin": "GMT",
+   "listado": "2023-11-26",
+   "r": -0.2467,
+   "ventaja": 0.187
+  },
+  {
+   "coin": "SUPER",
+   "listado": "2023-11-26",
+   "r": -0.3047,
+   "ventaja": -0.2332
+  },
+  {
+   "coin": "USTC",
+   "listado": "2023-11-27",
+   "r": -0.3024,
+   "ventaja": -0.2407
+  },
+  {
+   "coin": "NFTI",
+   "listado": "2023-11-30",
+   "r": -0.1967,
+   "ventaja": 0.0765
+  },
+  {
+   "coin": "JUP",
+   "listado": "2023-12-03",
+   "r": -0.2882,
+   "ventaja": -0.2401
+  },
+  {
+   "coin": "GALA",
+   "listado": "2023-12-05",
+   "r": 0.3906,
+   "ventaja": 0.4448
+  },
+  {
+   "coin": "kLUNC",
+   "listado": "2023-12-05",
+   "r": 0.5266,
+   "ventaja": 0.5808
+  },
+  {
+   "coin": "RSR",
+   "listado": "2023-12-05",
+   "r": 0.3605,
+   "ventaja": 0.4147
+  },
+  {
+   "coin": "JTO",
+   "listado": "2023-12-07",
+   "r": 0.5377,
+   "ventaja": 0.6024
+  },
+  {
+   "coin": "NTRN",
+   "listado": "2023-12-12",
+   "r": -0.2999,
+   "ventaja": -0.2703
+  },
+  {
+   "coin": "ACE",
+   "listado": "2023-12-18",
+   "r": 0.3606,
+   "ventaja": 0.5665
+  },
+  {
+   "coin": "MAV",
+   "listado": "2023-12-20",
+   "r": -0.2639,
+   "ventaja": -0.2242
+  },
+  {
+   "coin": "WIF",
+   "listado": "2023-12-22",
+   "r": -0.2283,
+   "ventaja": -0.2028
+  },
+  {
+   "coin": "CAKE",
+   "listado": "2023-12-30",
+   "r": 0.1002,
+   "ventaja": 0.4901
+  },
+  {
+   "coin": "PEOPLE",
+   "listado": "2024-01-03",
+   "r": -0.3024,
+   "ventaja": -0.3332
+  },
+  {
+   "coin": "ENS",
+   "listado": "2024-01-05",
+   "r": -0.2997,
+   "ventaja": -0.2486
+  },
+  {
+   "coin": "ETC",
+   "listado": "2024-01-12",
+   "r": -0.2484,
+   "ventaja": 0.1967
+  },
+  {
+   "coin": "XAI",
+   "listado": "2024-01-15",
+   "r": -0.2563,
+   "ventaja": -0.0812
+  },
+  {
+   "coin": "MANTA",
+   "listado": "2024-01-18",
+   "r": -0.2988,
+   "ventaja": -0.3018
+  },
+  {
+   "coin": "UMA",
+   "listado": "2024-01-19",
+   "r": 0.3544,
+   "ventaja": 1.0363
+  },
+  {
+   "coin": "ONDO",
+   "listado": "2024-01-20",
+   "r": -0.2369,
+   "ventaja": 0.0311
+  },
+  {
+   "coin": "ALT",
+   "listado": "2024-01-25",
+   "r": -0.2455,
+   "ventaja": -0.0568
+  },
+  {
+   "coin": "ZETA",
+   "listado": "2024-02-02",
+   "r": -0.2927,
+   "ventaja": -0.2316
+  },
+  {
+   "coin": "DYM",
+   "listado": "2024-02-06",
+   "r": 0.3724,
+   "ventaja": 0.9276
+  },
+  {
+   "coin": "MAVIA",
+   "listado": "2024-02-06",
+   "r": -0.3063,
+   "ventaja": -0.3057
+  },
+  {
+   "coin": "W",
+   "listado": "2024-02-07",
+   "r": -0.288,
+   "ventaja": -0.1845
+  },
+  {
+   "coin": "PANDORA",
+   "listado": "2024-02-09",
+   "r": 0.9189,
+   "ventaja": 1.1629
+  },
+  {
+   "coin": "STRK",
+   "listado": "2024-02-14",
+   "r": -0.3122,
+   "ventaja": -0.2754
+  },
+  {
+   "coin": "AI",
+   "listado": "2024-02-19",
+   "r": -0.2569,
+   "ventaja": 0.2681
+  },
+  {
+   "coin": "PIXEL",
+   "listado": "2024-02-19",
+   "r": -0.2436,
+   "ventaja": 0.2814
+  },
+  {
+   "coin": "TAO",
+   "listado": "2024-02-19",
+   "r": -0.0881,
+   "ventaja": 0.2812
+  },
+  {
+   "coin": "AR",
+   "listado": "2024-02-28",
+   "r": -0.2728,
+   "ventaja": -0.2254
+  },
+  {
+   "coin": "MYRO",
+   "listado": "2024-03-05",
+   "r": 0.7312,
+   "ventaja": 0.4823
+  },
+  {
+   "coin": "kFLOKI",
+   "listado": "2024-03-12",
+   "r": 0.352,
+   "ventaja": 0.0388
+  },
+  {
+   "coin": "BOME",
+   "listado": "2024-03-15",
+   "r": -0.2971,
+   "ventaja": -0.2735
+  },
+  {
+   "coin": "ETHFI",
+   "listado": "2024-03-21",
+   "r": -0.2996,
+   "ventaja": -0.2463
+  },
+  {
+   "coin": "ENA",
+   "listado": "2024-04-02",
+   "r": -0.3012,
+   "ventaja": -0.2057
+  },
+  {
+   "coin": "MNT",
+   "listado": "2024-04-05",
+   "r": 0.3738,
+   "ventaja": 0.1264
+  },
+  {
+   "coin": "TNSR",
+   "listado": "2024-04-08",
+   "r": 0.3357,
+   "ventaja": 0.1245
+  },
+  {
+   "coin": "SAGA",
+   "listado": "2024-04-21",
+   "r": 0.6674,
+   "ventaja": 0.4414
+  },
+  {
+   "coin": "MERL",
+   "listado": "2024-04-23",
+   "r": 0.5976,
+   "ventaja": 0.4184
+  },
+  {
+   "coin": "HBAR",
+   "listado": "2024-04-24",
+   "r": 0.2959,
+   "ventaja": 0.0973
+  },
+  {
+   "coin": "POPCAT",
+   "listado": "2024-04-28",
+   "r": -0.2985,
+   "ventaja": -0.2771
+  },
+  {
+   "coin": "OMNI",
+   "listado": "2024-04-29",
+   "r": -0.3026,
+   "ventaja": -0.2537
+  },
+  {
+   "coin": "EIGEN",
+   "listado": "2024-04-30",
+   "r": 0.4989,
+   "ventaja": 0.3084
+  },
+  {
+   "coin": "REZ",
+   "listado": "2024-04-30",
+   "r": 0.5735,
+   "ventaja": 0.383
+  },
+  {
+   "coin": "NOT",
+   "listado": "2024-05-17",
+   "r": -0.3033,
+   "ventaja": -0.279
+  },
+  {
+   "coin": "TURBO",
+   "listado": "2024-05-31",
+   "r": 0.2972,
+   "ventaja": -0.0483
+  },
+  {
+   "coin": "BRETT",
+   "listado": "2024-06-11",
+   "r": 0.3513,
+   "ventaja": 0.1024
+  },
+  {
+   "coin": "IO",
+   "listado": "2024-06-12",
+   "r": 0.6883,
+   "ventaja": 0.413
+  },
+  {
+   "coin": "ZK",
+   "listado": "2024-06-12",
+   "r": 0.7438,
+   "ventaja": 0.4684
+  },
+  {
+   "coin": "BLAST",
+   "listado": "2024-06-26",
+   "r": 0.4741,
+   "ventaja": 0.3236
+  },
+  {
+   "coin": "LISTA",
+   "listado": "2024-06-28",
+   "r": 0.4911,
+   "ventaja": 0.3184
+  },
+  {
+   "coin": "MEW",
+   "listado": "2024-07-23",
+   "r": 0.2451,
+   "ventaja": 0.2213
+  },
+  {
+   "coin": "RENDER",
+   "listado": "2024-07-31",
+   "r": -0.3009,
+   "ventaja": -0.1357
+  },
+  {
+   "coin": "kDOGS",
+   "listado": "2024-09-03",
+   "r": 0.522,
+   "ventaja": 0.706
+  },
+  {
+   "coin": "POL",
+   "listado": "2024-09-17",
+   "r": -0.0542,
+   "ventaja": 0.24
+  },
+  {
+   "coin": "CATI",
+   "listado": "2024-09-25",
+   "r": 0.137,
+   "ventaja": 0.556
+  },
+  {
+   "coin": "CELO",
+   "listado": "2024-09-25",
+   "r": -0.301,
+   "ventaja": -0.3538
+  },
+  {
+   "coin": "HMSTR",
+   "listado": "2024-09-27",
+   "r": 0.2778,
+   "ventaja": 0.7901
+  },
+  {
+   "coin": "SCR",
+   "listado": "2024-10-09",
+   "r": 0.0823,
+   "ventaja": 0.7737
+  },
+  {
+   "coin": "GOAT",
+   "listado": "2024-10-23",
+   "r": -0.2732,
+   "ventaja": -0.0593
+  },
+  {
+   "coin": "kNEIRO",
+   "listado": "2024-10-23",
+   "r": -0.2944,
+   "ventaja": -0.2246
+  },
+  {
+   "coin": "NEIROETH",
+   "listado": "2024-10-23",
+   "r": -0.3025,
+   "ventaja": -0.2839
+  },
+  {
+   "coin": "MOODENG",
+   "listado": "2024-10-25",
+   "r": -0.2918,
+   "ventaja": -0.2291
+  },
+  {
+   "coin": "GRASS",
+   "listado": "2024-10-28",
+   "r": -0.3031,
+   "ventaja": -0.3255
+  },
+  {
+   "coin": "PURR",
+   "listado": "2024-11-04",
+   "r": -0.2464,
+   "ventaja": 0.099
+  },
+  {
+   "coin": "PNUT",
+   "listado": "2024-11-14",
+   "r": 0.7147,
+   "ventaja": 0.8027
+  },
+  {
+   "coin": "XLM",
+   "listado": "2024-11-23",
+   "r": -0.3018,
+   "ventaja": -0.1293
+  },
+  {
+   "coin": "CHILLGUY",
+   "listado": "2024-11-25",
+   "r": 0.9548,
+   "ventaja": 0.6825
+  },
+  {
+   "coin": "ALGO",
+   "listado": "2024-12-04",
+   "r": 0.4652,
+   "ventaja": -0.1128
+  },
+  {
+   "coin": "IOTA",
+   "listado": "2024-12-04",
+   "r": 0.5639,
+   "ventaja": -0.0141
+  },
+  {
+   "coin": "SAND",
+   "listado": "2024-12-04",
+   "r": 0.5981,
+   "ventaja": 0.0201
+  },
+  {
+   "coin": "HYPE",
+   "listado": "2024-12-05",
+   "r": -0.2892,
+   "ventaja": -0.394
+  },
+  {
+   "coin": "ME",
+   "listado": "2024-12-10",
+   "r": 0.4601,
+   "ventaja": -0.0684
+  },
+  {
+   "coin": "MOVE",
+   "listado": "2024-12-11",
+   "r": -0.307,
+   "ventaja": -0.4805
+  },
+  {
+   "coin": "VIRTUAL",
+   "listado": "2024-12-16",
+   "r": -0.299,
+   "ventaja": -0.2409
+  },
+  {
+   "coin": "PENGU",
+   "listado": "2024-12-17",
+   "r": -0.2984,
+   "ventaja": -0.2514
+  },
+  {
+   "coin": "USUAL",
+   "listado": "2024-12-18",
+   "r": -0.3093,
+   "ventaja": -0.2012
+  },
+  {
+   "coin": "FARTCOIN",
+   "listado": "2024-12-20",
+   "r": -0.3015,
+   "ventaja": -0.2679
+  },
+  {
+   "coin": "AI16Z",
+   "listado": "2025-01-01",
+   "r": 0.9023,
+   "ventaja": 0.3829
+  },
+  {
+   "coin": "AIXBT",
+   "listado": "2025-01-01",
+   "r": -0.2954,
+   "ventaja": -0.4557
+  },
+  {
+   "coin": "ZEREBRO",
+   "listado": "2025-01-02",
+   "r": 0.967,
+   "ventaja": 0.4367
+  },
+  {
+   "coin": "BIO",
+   "listado": "2025-01-03",
+   "r": 0.8717,
+   "ventaja": 0.3285
+  },
+  {
+   "coin": "GRIFFAIN",
+   "listado": "2025-01-07",
+   "r": -0.2985,
+   "ventaja": -0.2515
+  },
+  {
+   "coin": "SPX",
+   "listado": "2025-01-07",
+   "r": -0.2991,
+   "ventaja": -0.2044
+  },
+  {
+   "coin": "S",
+   "listado": "2025-01-17",
+   "r": -0.2939,
+   "ventaja": -0.6082
+  },
+  {
+   "coin": "MORPHO",
+   "listado": "2025-01-17",
+   "r": 0.6093,
+   "ventaja": 0.1566
+  },
+  {
+   "coin": "TRUMP",
+   "listado": "2025-01-18",
+   "r": 0.7605,
+   "ventaja": 0.3073
+  },
+  {
+   "coin": "MELANIA",
+   "listado": "2025-01-20",
+   "r": 0.5678,
+   "ventaja": 0.1594
+  },
+  {
+   "coin": "ANIME",
+   "listado": "2025-01-21",
+   "r": 0.6477,
+   "ventaja": 0.266
+  },
+  {
+   "coin": "VINE",
+   "listado": "2025-01-23",
+   "r": 0.9214,
+   "ventaja": 0.5466
+  },
+  {
+   "coin": "VVV",
+   "listado": "2025-01-28",
+   "r": -0.3507,
+   "ventaja": -0.6278
+  },
+  {
+   "coin": "BERA",
+   "listado": "2025-02-06",
+   "r": -0.3127,
+   "ventaja": -0.2631
+  },
+  {
+   "coin": "TST",
+   "listado": "2025-02-09",
+   "r": 0.6249,
+   "ventaja": 0.267
+  },
+  {
+   "coin": "LAYER",
+   "listado": "2025-02-11",
+   "r": -0.309,
+   "ventaja": -0.5021
+  },
+  {
+   "coin": "IP",
+   "listado": "2025-02-13",
+   "r": -0.3503,
+   "ventaja": -0.3841
+  },
+  {
+   "coin": "OM",
+   "listado": "2025-02-16",
+   "r": 0.8322,
+   "ventaja": 0.5602
+  },
+  {
+   "coin": "KAITO",
+   "listado": "2025-02-20",
+   "r": -0.3356,
+   "ventaja": -0.4343
+  },
+  {
+   "coin": "NIL",
+   "listado": "2025-03-24",
+   "r": 0.343,
+   "ventaja": 0.497
+  },
+  {
+   "coin": "PAXG",
+   "listado": "2025-04-06",
+   "r": -0.0605,
+   "ventaja": 0.2267
+  },
+  {
+   "coin": "BABY",
+   "listado": "2025-04-12",
+   "r": 0.3557,
+   "ventaja": 0.5935
+  },
+  {
+   "coin": "PROMPT",
+   "listado": "2025-04-12",
+   "r": -0.3022,
+   "ventaja": 0.0286
+  },
+  {
+   "coin": "WCT",
+   "listado": "2025-04-15",
+   "r": -0.3082,
+   "ventaja": -0.2717
+  },
+  {
+   "coin": "HYPER",
+   "listado": "2025-04-22",
+   "r": 0.4874,
+   "ventaja": 0.4046
+  },
+  {
+   "coin": "ZORA",
+   "listado": "2025-04-23",
+   "r": 0.5214,
+   "ventaja": 0.3846
+  },
+  {
+   "coin": "INIT",
+   "listado": "2025-04-24",
+   "r": -0.2952,
+   "ventaja": -0.0023
+  },
+  {
+   "coin": "DOOD",
+   "listado": "2025-05-09",
+   "r": 0.503,
+   "ventaja": 0.3753
+  },
+  {
+   "coin": "LAUNCHCOIN",
+   "listado": "2025-05-14",
+   "r": -0.3013,
+   "ventaja": -0.2274
+  },
+  {
+   "coin": "NXPC",
+   "listado": "2025-05-15",
+   "r": 0.5107,
+   "ventaja": 0.5204
+  },
+  {
+   "coin": "SOPH",
+   "listado": "2025-05-28",
+   "r": -0.3251,
+   "ventaja": -0.2824
+  },
+  {
+   "coin": "RESOLV",
+   "listado": "2025-06-10",
+   "r": 0.3178,
+   "ventaja": 0.5664
+  },
+  {
+   "coin": "SYRUP",
+   "listado": "2025-06-26",
+   "r": 0.2766,
+   "ventaja": 0.4779
+  },
+  {
+   "coin": "PUMP",
+   "listado": "2025-07-10",
+   "r": 0.0999,
+   "ventaja": 0.1779
+  },
+  {
+   "coin": "PROVE",
+   "listado": "2025-08-06",
+   "r": 0.3511,
+   "ventaja": 0.271
+  },
+  {
+   "coin": "YZY",
+   "listado": "2025-08-21",
+   "r": 0.2863,
+   "ventaja": -0.0279
+  },
+  {
+   "coin": "XPL",
+   "listado": "2025-08-22",
+   "r": -0.3007,
+   "ventaja": -0.2563
+  },
+  {
+   "coin": "WLFI",
+   "listado": "2025-08-23",
+   "r": -0.2976,
+   "ventaja": -0.3078
+  },
+  {
+   "coin": "LINEA",
+   "listado": "2025-09-01",
+   "r": -0.3026,
+   "ventaja": -0.2748
+  },
+  {
+   "coin": "SKY",
+   "listado": "2025-09-17",
+   "r": 0.2644,
+   "ventaja": -0.1694
+  },
+  {
+   "coin": "ASTER",
+   "listado": "2025-09-19",
+   "r": -0.2993,
+   "ventaja": -0.3124
+  },
+  {
+   "coin": "AVNT",
+   "listado": "2025-09-21",
+   "r": 0.5365,
+   "ventaja": 0.1108
+  },
+  {
+   "coin": "STBL",
+   "listado": "2025-09-22",
+   "r": 0.8926,
+   "ventaja": 0.5422
+  },
+  {
+   "coin": "0G",
+   "listado": "2025-09-22",
+   "r": -0.2217,
+   "ventaja": -0.572
+  },
+  {
+   "coin": "HEMI",
+   "listado": "2025-09-24",
+   "r": 0.7733,
+   "ventaja": 0.4162
+  },
+  {
+   "coin": "APEX",
+   "listado": "2025-09-27",
+   "r": -0.2995,
+   "ventaja": -0.1911
+  },
+  {
+   "coin": "2Z",
+   "listado": "2025-10-02",
+   "r": 0.6859,
+   "ventaja": 0.2595
+  },
+  {
+   "coin": "ZEC",
+   "listado": "2025-10-02",
+   "r": -0.2974,
+   "ventaja": -0.3249
+  },
+  {
+   "coin": "MON",
+   "listado": "2025-10-08",
+   "r": 0.7258,
+   "ventaja": 0.519
+  },
+  {
+   "coin": "MET",
+   "listado": "2025-10-10",
+   "r": 0.8413,
+   "ventaja": 0.4768
+  },
+  {
+   "coin": "MEGA",
+   "listado": "2025-10-22",
+   "r": -0.2988,
+   "ventaja": -0.368
+  },
+  {
+   "coin": "CC",
+   "listado": "2025-10-31",
+   "r": -0.3023,
+   "ventaja": -0.292
+  },
+  {
+   "coin": "ICP",
+   "listado": "2025-11-08",
+   "r": 0.4708,
+   "ventaja": 0.2885
+  },
+  {
+   "coin": "AERO",
+   "listado": "2025-11-11",
+   "r": 0.274,
+   "ventaja": 0.2235
+  },
+  {
+   "coin": "STABLE",
+   "listado": "2025-12-08",
+   "r": -0.2899,
+   "ventaja": -0.3798
+  },
+  {
+   "coin": "FOGO",
+   "listado": "2025-12-11",
+   "r": -0.3023,
+   "ventaja": -0.3301
+  },
+  {
+   "coin": "LIT",
+   "listado": "2025-12-22",
+   "r": 0.6128,
+   "ventaja": 0.3249
+  },
+  {
+   "coin": "XMR",
+   "listado": "2026-01-15",
+   "r": 0.4271,
+   "ventaja": 0.0964
+  },
+  {
+   "coin": "AXS",
+   "listado": "2026-01-18",
+   "r": -0.1013,
+   "ventaja": -0.4179
+  },
+  {
+   "coin": "DASH",
+   "listado": "2026-01-18",
+   "r": 0.485,
+   "ventaja": 0.1684
+  },
+  {
+   "coin": "SKR",
+   "listado": "2026-01-22",
+   "r": -0.3039,
+   "ventaja": -0.262
+  },
+  {
+   "coin": "AZTEC",
+   "listado": "2026-02-12",
+   "r": -0.4711,
+   "ventaja": -0.4925
+  },
+  {
+   "coin": "CHIP",
+   "listado": "2026-04-22",
+   "r": 0.4406,
+   "ventaja": 0.2563
+  },
+  {
+   "coin": "GRAM",
+   "listado": "2026-07-02",
+   "r": 0.2487,
+   "ventaja": 0.3893
+  },
+  {
+   "coin": "CASHCAT",
+   "listado": "2026-07-11",
+   "r": -0.1788,
+   "ventaja": -0.0181
+  }
+ ]
+}

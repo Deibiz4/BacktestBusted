@@ -1,0 +1,40 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("BTC Dominance Filter Strategy (D1)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.08)
+
+// ============================================================================
+// CONFIGURACIÓN DE PARÁMETROS Y MONEDAS VALIDADAS (RISK FILTER V2.1)
+// ============================================================================
+
+string sym = syminfo.ticker
+
+var float sl_m = 2.0
+var float tp_m = 4.0
+var int max_b = 20
+var string dir_mode = "Solo LONGS"
+
+if sym == "AVAXUSDT" or sym == "AVAX"
+    sl_m := 2.0
+    tp_m := 4.0
+    max_b := 20
+    dir_mode := "Solo LONGS"
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+// Proxy de Dominancia BTC
+btc_close = request.security("BINANCE:BTCUSDT", "D", close)
+btc_sma50 = request.security("BINANCE:BTCUSDT", "D", ta.sma(close, 50))
+btc_trend_down = btc_close < btc_sma50
+
+coin_sma20 = ta.sma(close, 20)
+coin_cross = ta.crossover(close, coin_sma20)
+
+long_cond = btc_trend_down and coin_cross
+
+if valid_sl and long_cond and (dir_mode == "Solo LONGS" or dir_mode == "Ambos")
+    strategy.entry("Long", strategy.long)
+    strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+
+plot(coin_sma20, "SMA 20 Altcoin", color=color.purple)

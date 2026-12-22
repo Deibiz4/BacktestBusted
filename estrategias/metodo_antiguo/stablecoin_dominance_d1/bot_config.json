@@ -1,0 +1,56 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "STABLECOIN_DOMINANCE",
+  "timeframe": "1d",
+  "status": "ACTIVE",
+  "coins": [
+    {
+      "symbol": "DOT",
+      "direction": "Ambos (Longs + Shorts)",
+      "n_consec_days": 2,
+      "ema_period": 0,
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 5.0,
+      "timeout_days": 5,
+      "oos_trades": 58,
+      "oos_wr": 53.4,
+      "oos_pf": 1.35,
+      "oos_pnl_r": 4.53,
+      "oos_max_dd_r": 2.74,
+      "oos_max_streak": 3,
+      "oos_calmar": 1.65
+    },
+    {
+      "symbol": "RENDER",
+      "direction": "Ambos (Longs + Shorts)",
+      "n_consec_days": 2,
+      "ema_period": 0,
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 3.5,
+      "timeout_days": 5,
+      "oos_trades": 50,
+      "oos_wr": 56.0,
+      "oos_pf": 1.67,
+      "oos_pnl_r": 7.05,
+      "oos_max_dd_r": 1.98,
+      "oos_max_streak": 4,
+      "oos_calmar": 3.55
+    },
+    {
+      "symbol": "FIL",
+      "direction": "Ambos (Longs + Shorts)",
+      "n_consec_days": 2,
+      "ema_period": 0,
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 3.5,
+      "timeout_days": 5,
+      "oos_trades": 50,
+      "oos_wr": 58.0,
+      "oos_pf": 1.58,
+      "oos_pnl_r": 5.65,
+      "oos_max_dd_r": 2.25,
+      "oos_max_streak": 3,
+      "oos_calmar": 2.51
+    }
+  ]
+}

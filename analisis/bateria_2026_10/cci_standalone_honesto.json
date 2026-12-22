@@ -1,0 +1,741 @@
+{
+ "A": {
+  "train": {
+   "n": 1059,
+   "r": 287.0,
+   "r_op": 0.271,
+   "dd": 21.8,
+   "acierto": 44.2
+  },
+  "val": {
+   "n": 193,
+   "r": -10.3,
+   "r_op": -0.053,
+   "dd": 22.9,
+   "acierto": 38.3
+  },
+  "test": {
+   "n": 181,
+   "r": 17.8,
+   "r_op": 0.098,
+   "dd": 13.8,
+   "acierto": 41.4
+  },
+  "azar_gana": {
+   "val": 4,
+   "test": 18
+  }
+ },
+ "B": {
+  "train": {
+   "n": 1059,
+   "r": 287.0,
+   "r_op": 0.271,
+   "dd": 21.8,
+   "acierto": 44.2
+  },
+  "val": {
+   "n": 193,
+   "r": -10.3,
+   "r_op": -0.053,
+   "dd": 22.9,
+   "acierto": 38.3
+  },
+  "test": {
+   "n": 181,
+   "r": 17.8,
+   "r_op": 0.098,
+   "dd": 13.8,
+   "acierto": 41.4
+  },
+  "azar_gana": {
+   "val": 4,
+   "test": 18
+  }
+ },
+ "C": {
+  "train": {
+   "n": 782,
+   "r": 278.4,
+   "r_op": 0.356,
+   "dd": 24.2,
+   "acierto": 41.3
+  },
+  "val": {
+   "n": 152,
+   "r": 99.6,
+   "r_op": 0.656,
+   "dd": 12.9,
+   "acierto": 46.7
+  },
+  "test": {
+   "n": 164,
+   "r": 19.9,
+   "r_op": 0.121,
+   "dd": 26.6,
+   "acierto": 37.2
+  }
+ },
+ "C_comun": {
+  "train": {
+   "n": 774,
+   "r": 283.5,
+   "r_op": 0.366,
+   "dd": 24.2,
+   "acierto": 41.9
+  },
+  "val": {
+   "n": 142,
+   "r": 30.3,
+   "r_op": 0.213,
+   "dd": 14.6,
+   "acierto": 43.0
+  },
+  "test": {
+   "n": 154,
+   "r": 2.1,
+   "r_op": 0.014,
+   "dd": 23.1,
+   "acierto": 37.0
+  }
+ },
+ "eleccion": {
+  "AAVE": {
+   "params": {
+    "cci": 30,
+    "thr": 100.0,
+    "ema": 0,
+    "sl": 3.0,
+    "dir": "ambos"
+   },
+   "t_train": 1.86,
+   "n_train": 215,
+   "pf_train": 1.41,
+   "r_train": 33.7
+  },
+  "ADA": {
+   "params": {
+    "cci": 30,
+    "thr": 100.0,
+    "ema": 100,
+    "sl": 1.5,
+    "dir": "ambos"
+   },
+   "t_train": 3.85,
+   "n_train": 363,
+   "pf_train": 1.88,
+   "r_train": 194.6
+  },
+  "ALGO": {
+   "params": {
+    "cci": 40,
+    "thr": 175.0,
+    "ema": 0,
+    "sl": 2.0,
+    "dir": "cortos"
+   },
+   "t_train": 2.35,
+   "n_train": 52,
+   "pf_train": 2.47,
+   "r_train": 29.1
+  },
+  "APE": {
+   "params": {
+    "cci": 40,
+    "thr": 100.0,
+    "ema": 200,
+    "sl": 1.5,
+    "dir": "cortos"
+   },
+   "t_train": 3.03,
+   "n_train": 52,
+   "pf_train": 3.13,
+   "r_train": 45.6
+  },
+  "AR": {
+   "params": {
+    "cci": 30,
+    "thr": 150.0,
+    "ema": 200,
+    "sl": 2.0,
+    "dir": "ambos"
+   },
+   "t_train": 2.38,
+   "n_train": 81,
+   "pf_train": 2.32,
+   "r_train": 48.5
+  },
+  "ATOM": {
+   "params": {
+    "cci": 40,
+    "thr": 150.0,
+    "ema": 0,
+    "sl": 3.0,
+    "dir": "ambos"
+   },
+   "t_train": 1.79,
+   "n_train": 148,
+   "pf_train": 1.47,
+   "r_train": 28.0
+  },
+  "AVAX": {
+   "params": {
+    "cci": 40,
+    "thr": 200.0,
+    "ema": 200,
+    "sl": 3.0,
+    "dir": "ambos"
+   },
+   "t_train": 3.62,
+   "n_train": 56,
+   "pf_train": 4.39,
+   "r_train": 43.3
+  },
+  "AXS": {
+   "params": {
+    "cci": 30,
+    "thr": 125.0,
+    "ema": 200,
+    "sl": 2.0,
+    "dir": "ambos"
+   },
+   "t_train": 2.5,
+   "n_train": 135,
+   "pf_train": 1.96,
+   "r_train": 68.2
+  },
+  "BCH": {
+   "params": {
+    "cci": 40,
+    "thr": 100.0,
+    "ema": 0,
+    "sl": 2.5,
+    "dir": "ambos"
+   },
+   "t_train": 2.71,
+   "n_train": 228,
+   "pf_train": 1.9,
+   "r_train": 94.3
+  },
+  "BNB": {
+   "params": {
+    "cci": 30,
+    "thr": 100.0,
+    "ema": 0,
+    "sl": 2.0,
+    "dir": "largos"
+   },
+   "t_train": 3.78,
+   "n_train": 215,
+   "pf_train": 2.16,
+   "r_train": 129.9
+  },
+  "BTC": {
+   "params": {
+    "cci": 30,
+    "thr": 125.0,
+    "ema": 200,
+    "sl": 2.0,
+    "dir": "ambos"
+   },
+   "t_train": 3.92,
+   "n_train": 252,
+   "pf_train": 2.23,
+   "r_train": 155.0
+  },
+  "CELO": {
+   "params": {
+    "cci": 50,
+    "thr": 100.0,
+    "ema": 200,
+    "sl": 2.5,
+    "dir": "cortos"
+   },
+   "t_train": 1.82,
+   "n_train": 54,
+   "pf_train": 1.95,
+   "r_train": 18.3
+  },
+  "COMP": {
+   "params": {
+    "cci": 40,
+    "thr": 200.0,
+    "ema": 50,
+    "sl": 3.0,
+    "dir": "cortos"
+   },
+   "t_train": 2.34,
+   "n_train": 32,
+   "pf_train": 3.28,
+   "r_train": 16.4
+  },
+  "CRV": {
+   "params": {
+    "cci": 40,
+    "thr": 150.0,
+    "ema": 0,
+    "sl": 1.5,
+    "dir": "cortos"
+   },
+   "t_train": 2.04,
+   "n_train": 61,
+   "pf_train": 1.93,
+   "r_train": 27.0
+  },
+  "DASH": {
+   "params": {
+    "cci": 50,
+    "thr": 200.0,
+    "ema": 0,
+    "sl": 3.0,
+    "dir": "cortos"
+   },
+   "t_train": 2.11,
+   "n_train": 35,
+   "pf_train": 2.65,
+   "r_train": 16.0
+  },
+  "DOGE": {
+   "params": {
+    "cci": 50,
+    "thr": 100.0,
+    "ema": 0,
+    "sl": 3.0,
+    "dir": "ambos"
+   },
+   "t_train": 3.03,
+   "n_train": 212,
+   "pf_train": 2.22,
+   "r_train": 100.8
+  },
+  "DOT": {
+   "params": {
+    "cci": 20,
+    "thr": 175.0,
+    "ema": 200,
+    "sl": 3.0,
+    "dir": "largos"
+   },
+   "t_train": 2.41,
+   "n_train": 41,
+   "pf_train": 2.72,
+   "r_train": 21.5
+  },
+  "DYDX": {
+   "params": {
+    "cci": 40,
+    "thr": 125.0,
+    "ema": 200,
+    "sl": 3.0,
+    "dir": "cortos"
+   },
+   "t_train": 2.16,
+   "n_train": 44,
+   "pf_train": 2.41,
+   "r_train": 15.9
+  },
+  "ENS": {
+   "params": {
+    "cci": 40,
+    "thr": 175.0,
+    "ema": 0,
+    "sl": 2.5,
+    "dir": "cortos"
+   },
+   "t_train": 2.13,
+   "n_train": 30,
+   "pf_train": 2.82,
+   "r_train": 16.4
+  },
+  "ETC": {
+   "params": {
+    "cci": 40,
+    "thr": 150.0,
+    "ema": 50,
+    "sl": 3.0,
+    "dir": "ambos"
+   },
+   "t_train": 2.97,
+   "n_train": 140,
+   "pf_train": 2.3,
+   "r_train": 66.1
+  },
+  "ETH": {
+   "params": {
+    "cci": 50,
+    "thr": 125.0,
+    "ema": 100,
+    "sl": 2.5,
+    "dir": "ambos"
+   },
+   "t_train": 4.44,
+   "n_train": 230,
+   "pf_train": 2.35,
+   "r_train": 124.0
+  },
+  "FIL": {
+   "params": {
+    "cci": 30,
+    "thr": 200.0,
+    "ema": 100,
+    "sl": 2.0,
+    "dir": "cortos"
+   },
+   "t_train": 4.0,
+   "n_train": 32,
+   "pf_train": 6.72,
+   "r_train": 41.9
+  },
+  "GALA": {
+   "params": {
+    "cci": 20,
+    "thr": 100.0,
+    "ema": 200,
+    "sl": 1.5,
+    "dir": "cortos"
+   },
+   "t_train": 3.32,
+   "n_train": 89,
+   "pf_train": 2.84,
+   "r_train": 72.7
+  },
+  "GMT": {
+   "params": {
+    "cci": 30,
+    "thr": 150.0,
+    "ema": 0,
+    "sl": 2.5,
+    "dir": "cortos"
+   },
+   "t_train": 3.24,
+   "n_train": 38,
+   "pf_train": 4.48,
+   "r_train": 34.3
+  },
+  "HBAR": {
+   "params": {
+    "cci": 50,
+    "thr": 175.0,
+    "ema": 0,
+    "sl": 3.0,
+    "dir": "cortos"
+   },
+   "t_train": 2.24,
+   "n_train": 32,
+   "pf_train": 2.57,
+   "r_train": 12.2
+  },
+  "ICP": {
+   "params": {
+    "cci": 40,
+    "thr": 150.0,
+    "ema": 0,
+    "sl": 3.0,
+    "dir": "ambos"
+   },
+   "t_train": 2.85,
+   "n_train": 55,
+   "pf_train": 2.74,
+   "r_train": 26.9
+  },
+  "IMX": {
+   "params": {
+    "cci": 50,
+    "thr": 100.0,
+    "ema": 0,
+    "sl": 2.0,
+    "dir": "cortos"
+   },
+   "t_train": 2.26,
+   "n_train": 56,
+   "pf_train": 2.14,
+   "r_train": 25.3
+  },
+  "INJ": {
+   "params": {
+    "cci": 30,
+    "thr": 100.0,
+    "ema": 0,
+    "sl": 3.0,
+    "dir": "largos"
+   },
+   "t_train": 2.46,
+   "n_train": 120,
+   "pf_train": 1.82,
+   "r_train": 31.7
+  },
+  "IOTA": {
+   "params": {
+    "cci": 40,
+    "thr": 200.0,
+    "ema": 200,
+    "sl": 3.0,
+    "dir": "cortos"
+   },
+   "t_train": 3.1,
+   "n_train": 35,
+   "pf_train": 3.69,
+   "r_train": 15.3
+  },
+  "LDO": {
+   "params": {
+    "cci": 20,
+    "thr": 150.0,
+    "ema": 200,
+    "sl": 2.0,
+    "dir": "cortos"
+   },
+   "t_train": 1.42,
+   "n_train": 39,
+   "pf_train": 1.71,
+   "r_train": 10.9
+  },
+  "LINK": {
+   "params": {
+    "cci": 20,
+    "thr": 200.0,
+    "ema": 100,
+    "sl": 3.0,
+    "dir": "largos"
+   },
+   "t_train": 3.42,
+   "n_train": 63,
+   "pf_train": 3.5,
+   "r_train": 48.5
+  },
+  "LTC": {
+   "params": {
+    "cci": 50,
+    "thr": 125.0,
+    "ema": 0,
+    "sl": 3.0,
+    "dir": "ambos"
+   },
+   "t_train": 3.54,
+   "n_train": 221,
+   "pf_train": 1.94,
+   "r_train": 71.4
+  },
+  "NEAR": {
+   "params": {
+    "cci": 50,
+    "thr": 125.0,
+    "ema": 0,
+    "sl": 3.0,
+    "dir": "ambos"
+   },
+   "t_train": 3.06,
+   "n_train": 119,
+   "pf_train": 2.1,
+   "r_train": 47.6
+  },
+  "NEO": {
+   "params": {
+    "cci": 50,
+    "thr": 125.0,
+    "ema": 200,
+    "sl": 2.0,
+    "dir": "cortos"
+   },
+   "t_train": 3.62,
+   "n_train": 89,
+   "pf_train": 2.99,
+   "r_train": 67.8
+  },
+  "OP": {
+   "params": {
+    "cci": 50,
+    "thr": 150.0,
+    "ema": 100,
+    "sl": 3.0,
+    "dir": "ambos"
+   },
+   "t_train": 3.08,
+   "n_train": 44,
+   "pf_train": 3.58,
+   "r_train": 24.8
+  },
+  "PEOPLE": {
+   "params": {
+    "cci": 40,
+    "thr": 175.0,
+    "ema": 200,
+    "sl": 2.5,
+    "dir": "ambos"
+   },
+   "t_train": 2.06,
+   "n_train": 45,
+   "pf_train": 2.37,
+   "r_train": 22.6
+  },
+  "POL": {
+   "params": {
+    "cci": 40,
+    "thr": 125.0,
+    "ema": 50,
+    "sl": 2.0,
+    "dir": "ambos"
+   },
+   "t_train": 3.05,
+   "n_train": 209,
+   "pf_train": 1.91,
+   "r_train": 97.0
+  },
+  "RENDER": {
+   "params": {
+    "cci": 50,
+    "thr": 125.0,
+    "ema": 200,
+    "sl": 1.5,
+    "dir": "ambos"
+   },
+   "t_train": 2.87,
+   "n_train": 83,
+   "pf_train": 2.25,
+   "r_train": 56.2
+  },
+  "RSR": {
+   "params": {
+    "cci": 50,
+    "thr": 100.0,
+    "ema": 100,
+    "sl": 3.0,
+    "dir": "ambos"
+   },
+   "t_train": 3.07,
+   "n_train": 158,
+   "pf_train": 1.87,
+   "r_train": 49.7
+  },
+  "RUNE": {
+   "params": {
+    "cci": 20,
+    "thr": 125.0,
+    "ema": 50,
+    "sl": 1.5,
+    "dir": "largos"
+   },
+   "t_train": 3.18,
+   "n_train": 128,
+   "pf_train": 2.43,
+   "r_train": 112.7
+  },
+  "SAND": {
+   "params": {
+    "cci": 50,
+    "thr": 175.0,
+    "ema": 100,
+    "sl": 2.5,
+    "dir": "cortos"
+   },
+   "t_train": 3.83,
+   "n_train": 30,
+   "pf_train": 7.1,
+   "r_train": 29.1
+  },
+  "SNX": {
+   "params": {
+    "cci": 40,
+    "thr": 125.0,
+    "ema": 200,
+    "sl": 3.0,
+    "dir": "cortos"
+   },
+   "t_train": 2.45,
+   "n_train": 64,
+   "pf_train": 2.1,
+   "r_train": 19.1
+  },
+  "SOL": {
+   "params": {
+    "cci": 20,
+    "thr": 175.0,
+    "ema": 100,
+    "sl": 2.0,
+    "dir": "ambos"
+   },
+   "t_train": 3.63,
+   "n_train": 124,
+   "pf_train": 2.56,
+   "r_train": 88.1
+  },
+  "STX": {
+   "params": {
+    "cci": 50,
+    "thr": 175.0,
+    "ema": 200,
+    "sl": 3.0,
+    "dir": "ambos"
+   },
+   "t_train": 2.79,
+   "n_train": 80,
+   "pf_train": 2.3,
+   "r_train": 33.1
+  },
+  "SUSHI": {
+   "params": {
+    "cci": 40,
+    "thr": 150.0,
+    "ema": 0,
+    "sl": 3.0,
+    "dir": "cortos"
+   },
+   "t_train": 2.82,
+   "n_train": 52,
+   "pf_train": 3.16,
+   "r_train": 25.7
+  },
+  "TRB": {
+   "params": {
+    "cci": 40,
+    "thr": 150.0,
+    "ema": 0,
+    "sl": 1.5,
+    "dir": "cortos"
+   },
+   "t_train": 2.23,
+   "n_train": 52,
+   "pf_train": 2.6,
+   "r_train": 34.5
+  },
+  "TRX": {
+   "params": {
+    "cci": 20,
+    "thr": 100.0,
+    "ema": 200,
+    "sl": 3.0,
+    "dir": "largos"
+   },
+   "t_train": 2.32,
+   "n_train": 139,
+   "pf_train": 1.71,
+   "r_train": 38.5
+  },
+  "UNI": {
+   "params": {
+    "cci": 50,
+    "thr": 100.0,
+    "ema": 200,
+    "sl": 2.0,
+    "dir": "ambos"
+   },
+   "t_train": 2.47,
+   "n_train": 132,
+   "pf_train": 1.78,
+   "r_train": 47.9
+  },
+  "XRP": {
+   "params": {
+    "cci": 40,
+    "thr": 150.0,
+    "ema": 100,
+    "sl": 2.5,
+    "dir": "ambos"
+   },
+   "t_train": 2.63,
+   "n_train": 208,
+   "pf_train": 1.75,
+   "r_train": 73.1
+  }
+ }
+}

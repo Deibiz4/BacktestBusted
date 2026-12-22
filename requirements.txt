@@ -1,0 +1,8 @@
+numpy
+pandas
+requests
+PyYAML
+flask
+scikit-learn
+scipy
+yfinance

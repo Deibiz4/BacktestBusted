@@ -1,0 +1,48 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Chandelier Exit Strategy (H4)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE CHANDELIER EXIT
+// ============================================================================
+
+string sym = syminfo.ticker
+bool is_valid_pair = (false)
+
+var int period = 22
+var float mult = 3.0
+var float sl_m = 2.0
+var float tp_m = 4.0
+var int max_bars = 50
+
+atr_v = ta.atr(period)
+long_stop = ta.highest(high, period) - mult * atr_v
+short_stop = ta.lowest(low, period) + mult * atr_v
+
+long_sig = ta.crossover(close, short_stop)
+short_sig = ta.crossunder(close, long_stop)
+
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+if is_valid_pair and valid_sl
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+// Cierre por stop Chandelier dinámico
+if strategy.position_size > 0 and close < long_stop
+    strategy.close("Long", comment="Chandelier Stop")
+if strategy.position_size < 0 and close > short_stop
+    strategy.close("Short", comment="Chandelier Stop")
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 50b")
+
+plot(long_stop, "Chandelier Long", color=color.green, style=plot.style_linebr)
+plot(short_stop, "Chandelier Short", color=color.red, style=plot.style_linebr)

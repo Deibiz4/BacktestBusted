@@ -1,0 +1,182 @@
+{
+ "strategy_name": "Donchian 55 con filtro ADX (1H)",
+ "timeframe": "1H",
+ "estado": "✅ APROBADA (pasa a papel)",
+ "auditoria": "bateria_pendientes_2026_10",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "a": 30
+ },
+ "configuracion_elegida": "1H a=30",
+ "resultados": {
+  "train": {
+   "n": 3450,
+   "r": -40.45,
+   "r_op": -0.0117,
+   "wr": 25.0,
+   "pf": 0.98,
+   "dd": 249.47,
+   "racha": 28,
+   "calmar": -0.16,
+   "azar_r_op": 0.0268,
+   "gana_al_azar": 1
+  },
+  "val": {
+   "n": 677,
+   "r": 131.67,
+   "r_op": 0.1945,
+   "wr": 29.8,
+   "pf": 1.3,
+   "dd": 49.3,
+   "racha": 30,
+   "calmar": 2.67,
+   "azar_r_op": 0.0394,
+   "gana_al_azar": 20
+  },
+  "test": {
+   "n": 629,
+   "r": 69.76,
+   "r_op": 0.1109,
+   "wr": 28.9,
+   "pf": 1.17,
+   "dd": 69.98,
+   "racha": 17,
+   "calmar": 1.0,
+   "azar_r_op": 0.007,
+   "gana_al_azar": 19
+  }
+ },
+ "vecinos_test_positivos_pct": 100,
+ "aprobada": true,
+ "coins": [
+  {
+   "symbol": "AAVE",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "ADA",
+   "estado_oos": "BREAKEVEN / EN OBSERVACIÓN (Calmar < 1.5)"
+  },
+  {
+   "symbol": "ALGO",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "APT",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ARB",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ATOM",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "AVAX",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "BCH",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "BNB",
+   "estado_oos": "DESCARTADA (Win Rate Bajo < 38%)"
+  },
+  {
+   "symbol": "BTC",
+   "estado_oos": "DESCARTADA / EN OBSERVACIÓN (Drawdown Excesivo > 8R)"
+  },
+  {
+   "symbol": "DOGE",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "DOT",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "DYDX",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "ETH",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "FIL",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "HBAR",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "INJ",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "LINK",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "LTC",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "NEAR",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "OP",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "POL",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "RENDER",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "RUNE",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "SAND",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SNX",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "SOL",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "STX",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SUI",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "TAO",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "UNI",
+   "estado_oos": "VALIDADA (Robusta — Risk Filter v2.1)"
+  },
+  {
+   "symbol": "XRP",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  }
+ ],
+ "status": "DISABLED"
+}

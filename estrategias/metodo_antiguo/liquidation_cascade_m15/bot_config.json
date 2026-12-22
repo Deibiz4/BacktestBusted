@@ -1,0 +1,8 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "LIQUIDATION_CASCADE_DETECTION",
+  "timeframe": "15m",
+  "status": "DISABLED",
+  "reason": "DATA_RETENTION_LIMITATION_API",
+  "coins": []
+}

@@ -1,0 +1,49 @@
+// Backtest Busted · Squeeze Momentum tal como se probó en la batería de octubre de 2026 (1H y 4H)
+// Squeeze: Bollinger (SMA 20 ± 2 desviaciones) dentro del Keltner (SMA 20 ± 1,5 × media de 20 del ATR 14). Señal: la vela en que se suelta; largo si cierre − cierre de hace 12 > 0, corto si < 0.
+// Configuración elegida en entrenamiento: stop 2 ATR · objetivo 6 ATR · salida a las 48 velas. ATR = Wilder de 14 velas.
+//
+// SOLO PARA VER LAS SEÑALES. No reproduce las cifras del vídeo porque:
+//  - la prueba es una cartera de 32 monedas con 4 posiciones como máximo; aquí hay una sola moneda;
+//  - no se cobra funding (0,01 % cada 8 h en contra en la prueba);
+//  - si una vela toca stop y objetivo, la prueba cuenta el stop; TradingView puede elegir el objetivo;
+//  - las medias arrancan de forma algo distinta al principio del histórico (por eso no hay señales antes de la vela 300).
+// No es asesoramiento financiero.
+//@version=5
+strategy("Squeeze Momentum · batería Backtest Busted", overlay=true, pyramiding=0, process_orders_on_close=true,
+     commission_type=strategy.commission.percent, commission_value=0.05,
+     default_qty_type=strategy.percent_of_equity, default_qty_value=10)
+
+slAtr    = input.float(2.0, "Stop (en ATR)")
+tpAtr    = input.float(6.0, "Objetivo (en ATR)")
+maxVelas = input.int(48, "Salida por tiempo (velas)")
+
+atr = ta.rma(ta.tr(true), 14)
+
+m20 = ta.sma(close, 20)
+s20 = ta.stdev(close, 20) * math.sqrt(20.0 / 19.0)   // desviación muestral, como pandas
+kc = 1.5 * ta.sma(atr, 20)
+sq = 2 * s20 < kc
+suelta = nz(sq[1]) and not sq
+mom = close - close[12]
+largo = suelta and mom > 0
+corto = suelta and mom < 0
+bgcolor(sq ? color.new(color.gray, 85) : na, title="En squeeze")
+
+// Gestión común de la batería: entrada al cierre de la vela de señal; sin señal si el stop supera el 25 % del precio
+var float stopP = na
+var float objP = na
+var int velaE = na
+dist = slAtr * atr
+valida = bar_index >= 300 and not na(atr) and atr > 0 and dist <= 0.25 * close
+if strategy.position_size == 0 and valida and (largo or corto)
+    d = largo ? 1 : -1
+    stopP := close - d * dist
+    objP := close + d * tpAtr * atr
+    velaE := bar_index
+    id = largo ? "Largo" : "Corto"
+    strategy.entry(id, largo ? strategy.long : strategy.short)
+    strategy.exit("Salida " + id, id, stop=stopP, limit=objP)   // activas desde la vela siguiente, como en la prueba
+if strategy.position_size != 0 and bar_index - velaE >= maxVelas
+    strategy.close_all("48 velas")
+plotshape(largo and valida, "Señal larga", shape.triangleup, location.belowbar, color.green, size=size.tiny)
+plotshape(corto and valida, "Señal corta", shape.triangledown, location.abovebar, color.red, size=size.tiny)

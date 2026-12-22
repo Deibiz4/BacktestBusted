@@ -1,0 +1,32 @@
+{
+  "estrategia": "dhvd_volatility_dispersion_btc_4h",
+  "familia": "Dual-Horizon Volatility Dispersion (DHVD)",
+  "activo": "BTCUSDT",
+  "timeframe": "4h",
+  "parametros": {
+    "park_quant_low": 0.26,
+    "mom_accel": 1.3,
+    "vol_mult": 1.19,
+    "trend_filter": false,
+    "sl_mult": 1.18,
+    "tp_mult": 1.06,
+    "max_bars": 12,
+    "be_mult": 0.0
+  },
+  "metricas_out_of_sample_365d": {
+    "winrate": 70.83,
+    "profit_factor": 1.847,
+    "n_trades": 24,
+    "n_wins": 17,
+    "max_drawdown_pct": 5.18,
+    "net_pnl_pct": 7.78
+  },
+  "metricas_in_sample_8_anos": {
+    "winrate": 59.84,
+    "profit_factor": 1.207,
+    "n_trades": 244,
+    "n_wins": 146,
+    "max_drawdown_pct": 25.01,
+    "net_pnl_pct": 43.3
+  }
+}

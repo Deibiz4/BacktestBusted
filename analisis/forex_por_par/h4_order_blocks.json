@@ -1,0 +1,149 @@
+{
+ "clave": "h4_order_blocks",
+ "estrategia": "Order Blocks tras BOS (4H)",
+ "pares_elegidos": {
+  "GBPUSD": "4H filtro=ema_diaria",
+  "USDJPY": "4H filtro=ema_diaria",
+  "GBPJPY": "4H filtro=None"
+ },
+ "n_pares": 3,
+ "tramos": {
+  "train": {
+   "n": 1623,
+   "r": 44.44,
+   "r_op": 0.0274,
+   "wr": 35.7,
+   "pf": 1.04,
+   "dd": 41.54,
+   "racha": 14,
+   "calmar": 1.07,
+   "azar_r_op": -0.0315,
+   "gana_al_azar": 17
+  },
+  "val": {
+   "n": 216,
+   "r": -66.13,
+   "r_op": -0.3061,
+   "wr": 24.5,
+   "pf": 0.61,
+   "dd": 67.05,
+   "racha": 10,
+   "calmar": -0.99,
+   "azar_r_op": -0.0299,
+   "gana_al_azar": 0
+  },
+  "test": {
+   "n": 184,
+   "r": -21.98,
+   "r_op": -0.1194,
+   "wr": 31.5,
+   "pf": 0.83,
+   "dd": 30.63,
+   "racha": 9,
+   "calmar": -0.72,
+   "azar_r_op": -0.0789,
+   "gana_al_azar": 8
+  }
+ },
+ "segunda_test_r": -8.75,
+ "anios_train_positivos": "6/9",
+ "aprobada": false,
+ "por_par": {
+  "GBPUSD": {
+   "train": {
+    "n": 469,
+    "r": 5.29,
+    "r_op": 0.0113,
+    "wr": 35.2,
+    "pf": 1.02,
+    "dd": 28.48,
+    "racha": 13,
+    "calmar": 0.19
+   },
+   "val": {
+    "n": 50,
+    "r": -3.81,
+    "r_op": -0.0761,
+    "wr": 32.0,
+    "pf": 0.89,
+    "dd": 11.73,
+    "racha": 7,
+    "calmar": -0.32
+   },
+   "test": {
+    "n": 51,
+    "r": -11.46,
+    "r_op": -0.2247,
+    "wr": 27.5,
+    "pf": 0.7,
+    "dd": 15.36,
+    "racha": 7,
+    "calmar": -0.75
+   }
+  },
+  "USDJPY": {
+   "train": {
+    "n": 433,
+    "r": 25.32,
+    "r_op": 0.0585,
+    "wr": 36.7,
+    "pf": 1.09,
+    "dd": 24.08,
+    "racha": 16,
+    "calmar": 1.05
+   },
+   "val": {
+    "n": 61,
+    "r": -26.76,
+    "r_op": -0.4387,
+    "wr": 19.7,
+    "pf": 0.47,
+    "dd": 27.69,
+    "racha": 11,
+    "calmar": -0.97
+   },
+   "test": {
+    "n": 54,
+    "r": 0.97,
+    "r_op": 0.018,
+    "wr": 37.0,
+    "pf": 1.03,
+    "dd": 9.03,
+    "racha": 6,
+    "calmar": 0.11
+   }
+  },
+  "GBPJPY": {
+   "train": {
+    "n": 721,
+    "r": 13.82,
+    "r_op": 0.0192,
+    "wr": 35.5,
+    "pf": 1.03,
+    "dd": 29.02,
+    "racha": 10,
+    "calmar": 0.48
+   },
+   "val": {
+    "n": 105,
+    "r": -35.56,
+    "r_op": -0.3386,
+    "wr": 23.8,
+    "pf": 0.57,
+    "dd": 34.52,
+    "racha": 10,
+    "calmar": -1.03
+   },
+   "test": {
+    "n": 79,
+    "r": -11.49,
+    "r_op": -0.1454,
+    "wr": 30.4,
+    "pf": 0.8,
+    "dd": 18.05,
+    "racha": 6,
+    "calmar": -0.64
+   }
+  }
+ }
+}

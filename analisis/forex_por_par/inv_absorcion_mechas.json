@@ -1,0 +1,8 @@
+{
+ "clave": "inv_absorcion_mechas",
+ "estrategia": "Absorción por mechas en lateral",
+ "pares_elegidos": {},
+ "n_pares": 0,
+ "aprobada": false,
+ "motivo": "ningún par gana en entrenamiento"
+}

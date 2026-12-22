@@ -1,0 +1,7 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "block": "FOREX_ORDER_FLOW",
+  "strategies_included": [44, 45, 46, 47, 48, 49],
+  "status": "DISABLED",
+  "reason": "L2_CENTRALIZED_DATA_UNAVAILABLE_IN_OTC_FOREX"
+}

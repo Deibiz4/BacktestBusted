@@ -1,0 +1,95 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("CCI(125) + SMC Order Blocks Strategy (H1)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.08)
+
+// ============================================================================
+// CONFIGURACIÓN DE PARÁMETROS Y MONEDAS VALIDADAS
+// ============================================================================
+
+string sym = syminfo.ticker
+
+var float sl_m = 1.5
+var float tp_m = 3.0
+var int max_b = 30
+var string dir_mode = "Ambos"
+var float cci_th = 0.0
+
+if sym == "HBARUSDT" or sym == "HBAR"
+    sl_m := 1.5
+    tp_m := 3.0
+    max_b := 30
+    dir_mode := "Ambos"
+    cci_th := 0.0
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+// CCI (125)
+tp = hlc3
+sma_tp = ta.sma(tp, 125)
+mad = ta.sma(math.abs(tp - sma_tp), 125)
+cci_v = (tp - sma_tp) / (0.015 * mad)
+
+// SMC Order Blocks (Swing 5)
+swing_high = ta.pivothigh(high, 5, 5)
+swing_low = ta.pivotlow(low, 5, 5)
+
+var float last_sh = na
+var float last_sl = na
+if not na(swing_high)
+    last_sh := high[5]
+if not na(swing_low)
+    last_sl := low[5]
+
+var float bull_ob_top = na
+var float bull_ob_bot = na
+var int bull_ob_exp = 0
+
+var float bear_ob_top = na
+var float bear_ob_bot = na
+var int bear_ob_exp = 0
+
+// Bullish BOS -> buscar última vela bajista
+if ta.crossover(close, last_sh)
+    for k = 1 to 15
+        if close[k] < open[k]
+            bull_ob_top := high[k]
+            bull_ob_bot := low[k]
+            bull_ob_exp := bar_index + 50
+            break
+
+// Bearish BOS -> buscar última vela alcista
+if ta.crossunder(close, last_sl)
+    for k = 1 to 15
+        if close[k] > open[k]
+            bear_ob_top := high[k]
+            bear_ob_bot := low[k]
+            bear_ob_exp := bar_index + 50
+            break
+
+// Invalidados / expirados
+if bar_index > bull_ob_exp or close < bull_ob_bot
+    bull_ob_top := na
+    bull_ob_bot := na
+
+if bar_index > bear_ob_exp or close > bear_ob_top
+    bear_ob_top := na
+    bear_ob_bot := na
+
+in_bull_ob = not na(bull_ob_top) and (close >= bull_ob_bot and close <= bull_ob_top * 1.005)
+in_bear_ob = not na(bear_ob_top) and (close >= bear_ob_bot * 0.995 and close <= bear_ob_top)
+
+long_cond = in_bull_ob and ta.crossover(cci_v, cci_th)
+short_cond = in_bear_ob and ta.crossunder(cci_v, -cci_th)
+
+if valid_sl and long_cond and (dir_mode == "Solo LONGS" or dir_mode == "Ambos")
+    strategy.entry("Long", strategy.long)
+    strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+
+if valid_sl and short_cond and (dir_mode == "Solo SHORTS" or dir_mode == "Ambos")
+    strategy.entry("Short", strategy.short)
+    strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+plot(bull_ob_top, "Bull OB Top", color=color.new(color.green, 70))
+plot(bear_ob_top, "Bear OB Top", color=color.new(color.red, 70))

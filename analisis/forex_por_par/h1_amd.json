@@ -1,0 +1,83 @@
+{
+ "clave": "h1_amd",
+ "estrategia": "ICT Power of 3 — AMD (1H)",
+ "pares_elegidos": {
+  "USDCAD": "1H"
+ },
+ "n_pares": 1,
+ "tramos": {
+  "train": {
+   "n": 1660,
+   "r": 0.01,
+   "r_op": 0.0,
+   "wr": 26.7,
+   "pf": 1.0,
+   "dd": 102.82,
+   "racha": 32,
+   "calmar": 0.0,
+   "azar_r_op": -0.0765,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 197,
+   "r": -6.69,
+   "r_op": -0.0339,
+   "wr": 23.9,
+   "pf": 0.96,
+   "dd": 41.22,
+   "racha": 14,
+   "calmar": -0.16,
+   "azar_r_op": -0.1059,
+   "gana_al_azar": 14
+  },
+  "test": {
+   "n": 185,
+   "r": 49.19,
+   "r_op": 0.2659,
+   "wr": 33.0,
+   "pf": 1.34,
+   "dd": 24.22,
+   "racha": 12,
+   "calmar": 2.03,
+   "azar_r_op": -0.1661,
+   "gana_al_azar": 20
+  }
+ },
+ "segunda_test_r": 49.19,
+ "anios_train_positivos": "5/9",
+ "aprobada": false,
+ "por_par": {
+  "USDCAD": {
+   "train": {
+    "n": 1660,
+    "r": 0.01,
+    "r_op": 0.0,
+    "wr": 26.7,
+    "pf": 1.0,
+    "dd": 102.82,
+    "racha": 32,
+    "calmar": 0.0
+   },
+   "val": {
+    "n": 197,
+    "r": -6.69,
+    "r_op": -0.0339,
+    "wr": 23.9,
+    "pf": 0.96,
+    "dd": 41.22,
+    "racha": 14,
+    "calmar": -0.16
+   },
+   "test": {
+    "n": 185,
+    "r": 49.19,
+    "r_op": 0.2659,
+    "wr": 33.0,
+    "pf": 1.34,
+    "dd": 24.22,
+    "racha": 12,
+    "calmar": 2.03
+   }
+  }
+ }
+}

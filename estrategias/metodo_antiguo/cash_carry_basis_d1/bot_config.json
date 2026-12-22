@@ -1,0 +1,8 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "Cash_Carry_Basis_D1",
+  "timeframe": "1d",
+  "status": "DISABLED",
+  "audit_version": "v2_1_double_gate",
+  "coins": []
+}

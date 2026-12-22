@@ -1,0 +1,55 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("CPR + Camarilla Breakout Strategy (H1)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE PIVOTES D1 CPR Y CAMARILLA
+// ============================================================================
+
+string sym = syminfo.ticker
+bool is_valid_pair = (sym == "XRP" or sym == "XRPUSDT" or sym == "XRP=X" or sym == "FX:XRP" or (syminfo.basecurrency == "XRP" and syminfo.currency == "") or sym == "SAND" or sym == "SANDUSDT" or sym == "SAND=X" or sym == "FX:SAND" or (syminfo.basecurrency == "SAN" and syminfo.currency == "D") or sym == "BCH" or sym == "BCHUSDT" or sym == "BCH=X" or sym == "FX:BCH" or (syminfo.basecurrency == "BCH" and syminfo.currency == ""))
+
+var float tp_m = 2.0
+var int max_bars = 24
+
+[prev_h, prev_l, prev_c] = request.security(syminfo.tickerid, "D", [high[1], low[1], close[1]])
+
+p = (prev_h + prev_l + prev_c) / 3.0
+bc = (prev_h + prev_l) / 2.0
+tc = (p - bc) + p
+range_hl = prev_h - prev_l
+
+cpr_width = math.abs(tc - bc) / p
+narrow_cpr = cpr_width < 0.006
+
+cam_h4 = prev_c + range_hl * 1.1 / 2.0
+cam_l4 = prev_c - range_hl * 1.1 / 2.0
+cam_h3 = prev_c + range_hl * 1.1 / 4.0
+cam_l3 = prev_c - range_hl * 1.1 / 4.0
+
+long_sig = narrow_cpr and ta.crossover(close, cam_h4)
+short_sig = narrow_cpr and ta.crossunder(close, cam_l4)
+
+if is_valid_pair
+    if long_sig
+        sl_p = cam_h3
+        sl_dist = close - sl_p
+        if sl_dist > 0 and sl_dist <= close * 0.25
+            strategy.entry("Long", strategy.long)
+            strategy.exit("Exit Long", from_entry="Long", stop=sl_p, limit=close + tp_m * sl_dist)
+
+    if short_sig
+        sl_p = cam_l3
+        sl_dist = sl_p - close
+        if sl_dist > 0 and sl_dist <= close * 0.25
+            strategy.entry("Short", strategy.short)
+            strategy.exit("Exit Short", from_entry="Short", stop=sl_p, limit=close - tp_m * sl_dist)
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 24b")
+
+plot(p, "CPR Pivot", color=color.blue)
+plot(cam_h4, "Camarilla H4", color=color.green)
+plot(cam_l4, "Camarilla L4", color=color.red)

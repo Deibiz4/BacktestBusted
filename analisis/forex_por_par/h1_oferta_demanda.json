@@ -1,0 +1,116 @@
+{
+ "clave": "h1_oferta_demanda",
+ "estrategia": "Zonas de oferta y demanda (1H)",
+ "pares_elegidos": {
+  "GBPUSD": "1H",
+  "USDCAD": "1H"
+ },
+ "n_pares": 2,
+ "tramos": {
+  "train": {
+   "n": 115,
+   "r": 31.97,
+   "r_op": 0.278,
+   "wr": 46.1,
+   "pf": 1.47,
+   "dd": 8.97,
+   "racha": 7,
+   "calmar": 3.56,
+   "azar_r_op": -0.1995,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 12,
+   "r": -1.66,
+   "r_op": -0.1383,
+   "wr": 33.3,
+   "pf": 0.82,
+   "dd": 5.65,
+   "racha": 5,
+   "calmar": -0.29,
+   "azar_r_op": -0.2896,
+   "gana_al_azar": 12
+  },
+  "test": {
+   "n": 15,
+   "r": -2.64,
+   "r_op": -0.1762,
+   "wr": 33.3,
+   "pf": 0.78,
+   "dd": 5.81,
+   "racha": 5,
+   "calmar": -0.45,
+   "azar_r_op": -0.3244,
+   "gana_al_azar": 13
+  }
+ },
+ "segunda_test_r": -2.64,
+ "anios_train_positivos": "6/9",
+ "aprobada": false,
+ "por_par": {
+  "GBPUSD": {
+   "train": {
+    "n": 83,
+    "r": 22.87,
+    "r_op": 0.2755,
+    "wr": 45.8,
+    "pf": 1.46,
+    "dd": 13.65,
+    "racha": 8,
+    "calmar": 1.68
+   },
+   "val": {
+    "n": 5,
+    "r": -2.51,
+    "r_op": -0.5024,
+    "wr": 20.0,
+    "pf": 0.43,
+    "dd": 2.19,
+    "racha": 2,
+    "calmar": -1.15
+   },
+   "test": {
+    "n": 6,
+    "r": -0.7,
+    "r_op": -0.1174,
+    "wr": 33.3,
+    "pf": 0.84,
+    "dd": 3.41,
+    "racha": 3,
+    "calmar": -0.21
+   }
+  },
+  "USDCAD": {
+   "train": {
+    "n": 32,
+    "r": 9.1,
+    "r_op": 0.2845,
+    "wr": 46.9,
+    "pf": 1.47,
+    "dd": 7.15,
+    "racha": 6,
+    "calmar": 1.27
+   },
+   "val": {
+    "n": 7,
+    "r": 0.85,
+    "r_op": 0.1217,
+    "wr": 42.9,
+    "pf": 1.18,
+    "dd": 3.47,
+    "racha": 3,
+    "calmar": 0.25
+   },
+   "test": {
+    "n": 9,
+    "r": -1.94,
+    "r_op": -0.2153,
+    "wr": 33.3,
+    "pf": 0.74,
+    "dd": 3.7,
+    "racha": 3,
+    "calmar": -0.52
+   }
+  }
+ }
+}

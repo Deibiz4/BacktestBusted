@@ -1,0 +1,8 @@
+{
+ "clave": "h1_order_blocks_osc",
+ "estrategia": "Order Blocks + CCI(125) / MACD (1H)",
+ "pares_elegidos": {},
+ "n_pares": 0,
+ "aprobada": false,
+ "motivo": "ningún par gana en entrenamiento"
+}

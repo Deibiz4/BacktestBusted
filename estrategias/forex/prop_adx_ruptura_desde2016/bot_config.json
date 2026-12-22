@@ -1,0 +1,96 @@
+{
+ "strategy_name": "Prop: Ruptura de 15 velas con ADX>25 (4H) — forex",
+ "timeframe": "FX4H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "sl": 2.0,
+  "tp": 4.0,
+  "velas": 50
+ },
+ "configuracion_elegida": "FX4H SL2.0/TP4.0",
+ "resultados": {
+  "train": {
+   "n": 2686,
+   "r": 54.37,
+   "r_op": 0.0202,
+   "wr": 36.7,
+   "pf": 1.03,
+   "dd": 64.39,
+   "racha": 18,
+   "calmar": 0.84,
+   "azar_r_op": 0.0043,
+   "gana_al_azar": 15
+  },
+  "val": {
+   "n": 316,
+   "r": -16.33,
+   "r_op": -0.0517,
+   "wr": 34.5,
+   "pf": 0.92,
+   "dd": 41.21,
+   "racha": 13,
+   "calmar": -0.4,
+   "azar_r_op": 0.0157,
+   "gana_al_azar": 3
+  },
+  "test": {
+   "n": 246,
+   "r": -15.68,
+   "r_op": -0.0638,
+   "wr": 34.1,
+   "pf": 0.9,
+   "dd": 36.74,
+   "racha": 8,
+   "calmar": -0.43,
+   "azar_r_op": 0.0484,
+   "gana_al_azar": 1
+  }
+ },
+ "vecinos_test_positivos_pct": 0,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "AUDUSD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "EURGBP",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "EURJPY",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "EURUSD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "GBPJPY",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "GBPUSD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "NZDUSD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "USDCAD",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "USDCHF",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "USDJPY",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  }
+ ]
+}

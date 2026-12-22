@@ -1,0 +1,15 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+ "strategy_name": "MultiTF_Bias_SMC_H4",
+ "timeframe": "4h",
+ "status": "EN_ESPERA_RETEST",
+ "audit_version": "v2_1_double_gate",
+ "coins": [
+  "XRP",
+  "HBAR",
+  "SAND",
+  "ALGO",
+  "STX"
+ ],
+ "status_nota": "6-oct-2026: Validada solo con el metodo antiguo (moneda a moneda, agosto). Sin señales hasta el retest honesto (bateria 1H / 4H, oct-2026)."
+}

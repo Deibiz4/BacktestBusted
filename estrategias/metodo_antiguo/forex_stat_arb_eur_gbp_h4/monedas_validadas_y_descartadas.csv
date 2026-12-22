@@ -1,0 +1,2 @@
+Par,Estado,Dirección,Z_Entry,Z_Exit,SL_Z,Gestión Salida,IS Trades,IS PF,IS WR (%),IS PnL (R),OOS Trades,OOS WR,OOS PF,OOS PnL(R),OOS MaxDD(R),OOS MaxStreak,OOS Calmar,Veredicto
+EURUSD/GBPUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),Ambos,2.0,0.5,3.5,Timeout 30b,79,0.63,40.5,-4.07,67,43.3,0.61,-2.45,3.26,7,-0.75,FALLO (IS Deficitario)

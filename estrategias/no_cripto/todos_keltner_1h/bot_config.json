@@ -1,0 +1,75 @@
+{
+ "strategy_name": "Keltner 1H (reglas de cripto) — todos (dex xyz de Hyperliquid)",
+ "timeframe": "NC1H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "sl": 3.0,
+  "tp": 6.0
+ },
+ "configuracion_elegida": "NC1H SL3.0/TP6.0",
+ "resultados": {
+  "train": {
+   "n": 3055,
+   "r": -154.56,
+   "r_op": -0.0506,
+   "wr": 37.1,
+   "pf": 0.93,
+   "dd": 171.66,
+   "racha": 21,
+   "calmar": -0.9,
+   "azar_r_op": -0.1143,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 351,
+   "r": -49.14,
+   "r_op": -0.14,
+   "wr": 34.5,
+   "pf": 0.82,
+   "dd": 53.35,
+   "racha": 13,
+   "calmar": -0.92,
+   "azar_r_op": -0.0871,
+   "gana_al_azar": 2
+  },
+  "test": {
+   "n": 338,
+   "r": 3.93,
+   "r_op": 0.0116,
+   "wr": 38.5,
+   "pf": 1.02,
+   "dd": 19.54,
+   "racha": 10,
+   "calmar": 0.2,
+   "azar_r_op": -0.1034,
+   "gana_al_azar": 20
+  }
+ },
+ "vecinos_test_positivos_pct": 67,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "CL",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "GOLD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "SILVER",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "SP500",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "XYZ100",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  }
+ ]
+}

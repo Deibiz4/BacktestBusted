@@ -1,0 +1,7 @@
+Estrategia,Estado,Dirección,Timeframe,IS Trades,IS PF,IS WR (%),IS PnL (R),OOS Trades,OOS WR,OOS PF,OOS PnL(R),OOS MaxDD(R),OOS MaxStreak,OOS Calmar,Veredicto
+#44 Absorción Stacked Imbalances,MUESTRA INSUFICIENTE (Sin Confianza),Ambos,M15,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0,0.0,SIN CONFIANZA (N Bajo)
+#45 Bid/Ask Imbalance Libro Órdenes,MUESTRA INSUFICIENTE (Sin Confianza),Ambos,M5,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0,0.0,SIN CONFIANZA (N Bajo)
+#46 Footprint Delta Divergence,MUESTRA INSUFICIENTE (Sin Confianza),Ambos,M15,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0,0.0,SIN CONFIANZA (N Bajo)
+#47 CVD Divergence Forex,MUESTRA INSUFICIENTE (Sin Confianza),Ambos,H1,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0,0.0,SIN CONFIANZA (N Bajo)
+#48 Volume Imbalance Vela a Vela,MUESTRA INSUFICIENTE (Sin Confianza),Ambos,H1,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0,0.0,SIN CONFIANZA (N Bajo)
+#49 Large Print Detection Institucional,MUESTRA INSUFICIENTE (Sin Confianza),Ambos,M15,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0,0.0,SIN CONFIANZA (N Bajo)

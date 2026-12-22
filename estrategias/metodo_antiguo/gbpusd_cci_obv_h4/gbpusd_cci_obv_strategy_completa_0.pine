@@ -1,0 +1,50 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("GBPUSD — CCI + OBV Strategy (H4)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE PARÁMETROS Y MONEDAS VALIDADAS (RISK FILTER V2.1)
+// ============================================================================
+
+string sym = syminfo.ticker
+bool is_valid_pair = (sym == "GBPUSD" or sym == "GBPUSD=X" or sym == "FX:GBPUSD" or (syminfo.basecurrency == "GBP" and syminfo.currency == "USD"))
+
+var float sl_m = 1.5
+var float tp_m = 2.5
+var int max_bars = 50
+
+cci_v = ta.cci(close, 30)
+obv_v = ta.obv
+obv_ema8 = ta.ema(obv_v, 8)
+obv_ema26 = ta.ema(obv_v, 26)
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+not_monday = (dayofweek != dayofweek.monday)
+
+long_sig = (cci_v > 125) and (obv_ema8 >= obv_ema26) and not_monday
+short_sig = (cci_v < -125) and (obv_ema8 <= obv_ema26) and not_monday
+
+if valid_sl and is_valid_pair
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+// Cierre anticipado si CCI pierde extremo (cruza cero)
+if strategy.position_size > 0 and cci_v <= 0
+    strategy.close("Long", comment="CCI <= 0")
+if strategy.position_size < 0 and cci_v >= 0
+    strategy.close("Short", comment="CCI >= 0")
+
+// Timeout de seguridad
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 50b")
+
+plot(ta.sma(close, 20), "SMA 20", color=color.blue)

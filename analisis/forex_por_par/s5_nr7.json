@@ -1,0 +1,314 @@
+{
+ "clave": "s5_nr7",
+ "estrategia": "NR7 — Toby Crabel (D1 y 4H)",
+ "pares_elegidos": {
+  "EURUSD": "1D K=5 filtro=False",
+  "GBPUSD": "1D K=5 filtro=False",
+  "USDJPY": "1D K=3 filtro=False",
+  "AUDUSD": "1D K=10 filtro=False",
+  "EURJPY": "1D K=10 filtro=False",
+  "GBPJPY": "1D K=10 filtro=False",
+  "XAUUSD": "1D K=10 filtro=False",
+  "NZDUSD": "1D K=10 filtro=False"
+ },
+ "n_pares": 8,
+ "tramos": {
+  "train": {
+   "n": 1270,
+   "r": 328.44,
+   "r_op": 0.2586,
+   "wr": 15.0,
+   "pf": 1.29,
+   "dd": 110.81,
+   "racha": 28,
+   "calmar": 2.96,
+   "azar_r_op": 0.0796,
+   "gana_al_azar": 19
+  },
+  "val": {
+   "n": 168,
+   "r": -39.28,
+   "r_op": -0.2338,
+   "wr": 12.5,
+   "pf": 0.75,
+   "dd": 64.25,
+   "racha": 43,
+   "calmar": -0.61,
+   "azar_r_op": -0.0631,
+   "gana_al_azar": 3
+  },
+  "test": {
+   "n": 165,
+   "r": 31.99,
+   "r_op": 0.1939,
+   "wr": 21.2,
+   "pf": 1.24,
+   "dd": 23.33,
+   "racha": 16,
+   "calmar": 1.37,
+   "azar_r_op": 0.1866,
+   "gana_al_azar": 10
+  }
+ },
+ "segunda_test_r": 6.35,
+ "anios_train_positivos": "6/9",
+ "aprobada": false,
+ "por_par": {
+  "EURUSD": {
+   "train": {
+    "n": 223,
+    "r": 20.1,
+    "r_op": 0.0901,
+    "wr": 12.1,
+    "pf": 1.1,
+    "dd": 47.4,
+    "racha": 30,
+    "calmar": 0.42
+   },
+   "val": {
+    "n": 25,
+    "r": -1.06,
+    "r_op": -0.0425,
+    "wr": 16.0,
+    "pf": 0.95,
+    "dd": 7.52,
+    "racha": 7,
+    "calmar": -0.14
+   },
+   "test": {
+    "n": 23,
+    "r": 3.01,
+    "r_op": 0.131,
+    "wr": 17.4,
+    "pf": 1.15,
+    "dd": 9.66,
+    "racha": 9,
+    "calmar": 0.31
+   }
+  },
+  "GBPUSD": {
+   "train": {
+    "n": 227,
+    "r": 36.23,
+    "r_op": 0.1596,
+    "wr": 12.3,
+    "pf": 1.17,
+    "dd": 72.4,
+    "racha": 48,
+    "calmar": 0.5
+   },
+   "val": {
+    "n": 26,
+    "r": -1.53,
+    "r_op": -0.0588,
+    "wr": 11.5,
+    "pf": 0.94,
+    "dd": 9.49,
+    "racha": 10,
+    "calmar": -0.16
+   },
+   "test": {
+    "n": 27,
+    "r": 7.11,
+    "r_op": 0.2632,
+    "wr": 18.5,
+    "pf": 1.31,
+    "dd": 11.69,
+    "racha": 12,
+    "calmar": 0.61
+   }
+  },
+  "USDJPY": {
+   "train": {
+    "n": 224,
+    "r": 74.15,
+    "r_op": 0.331,
+    "wr": 22.8,
+    "pf": 1.42,
+    "dd": 30.65,
+    "racha": 12,
+    "calmar": 2.42
+   },
+   "val": {
+    "n": 29,
+    "r": -2.61,
+    "r_op": -0.0899,
+    "wr": 13.8,
+    "pf": 0.9,
+    "dd": 18.51,
+    "racha": 13,
+    "calmar": -0.14
+   },
+   "test": {
+    "n": 28,
+    "r": 3.48,
+    "r_op": 0.1244,
+    "wr": 28.6,
+    "pf": 1.17,
+    "dd": 8.39,
+    "racha": 8,
+    "calmar": 0.42
+   }
+  },
+  "AUDUSD": {
+   "train": {
+    "n": 195,
+    "r": 11.46,
+    "r_op": 0.0587,
+    "wr": 10.3,
+    "pf": 1.06,
+    "dd": 54.04,
+    "racha": 29,
+    "calmar": 0.21
+   },
+   "val": {
+    "n": 23,
+    "r": -2.05,
+    "r_op": -0.089,
+    "wr": 17.4,
+    "pf": 0.9,
+    "dd": 7.65,
+    "racha": 6,
+    "calmar": -0.27
+   },
+   "test": {
+    "n": 19,
+    "r": 19.64,
+    "r_op": 1.0335,
+    "wr": 31.6,
+    "pf": 2.43,
+    "dd": 4.23,
+    "racha": 4,
+    "calmar": 4.64
+   }
+  },
+  "EURJPY": {
+   "train": {
+    "n": 138,
+    "r": 117.02,
+    "r_op": 0.848,
+    "wr": 19.6,
+    "pf": 2.0,
+    "dd": 20.62,
+    "racha": 12,
+    "calmar": 5.67
+   },
+   "val": {
+    "n": 26,
+    "r": -22.04,
+    "r_op": -0.8478,
+    "wr": 3.8,
+    "pf": 0.15,
+    "dd": 21.03,
+    "racha": 16,
+    "calmar": -1.05
+   },
+   "test": {
+    "n": 22,
+    "r": -7.85,
+    "r_op": -0.3566,
+    "wr": 13.6,
+    "pf": 0.6,
+    "dd": 15.83,
+    "racha": 12,
+    "calmar": -0.5
+   }
+  },
+  "GBPJPY": {
+   "train": {
+    "n": 90,
+    "r": 64.8,
+    "r_op": 0.72,
+    "wr": 16.7,
+    "pf": 1.83,
+    "dd": 20.03,
+    "racha": 19,
+    "calmar": 3.23
+   },
+   "val": {
+    "n": 15,
+    "r": 0.59,
+    "r_op": 0.0392,
+    "wr": 13.3,
+    "pf": 1.04,
+    "dd": 9.34,
+    "racha": 9,
+    "calmar": 0.06
+   },
+   "test": {
+    "n": 24,
+    "r": -0.25,
+    "r_op": -0.0105,
+    "wr": 16.7,
+    "pf": 0.99,
+    "dd": 8.33,
+    "racha": 9,
+    "calmar": -0.03
+   }
+  },
+  "XAUUSD": {
+   "train": {
+    "n": 97,
+    "r": 8.27,
+    "r_op": 0.0853,
+    "wr": 9.3,
+    "pf": 1.09,
+    "dd": 29.96,
+    "racha": 25,
+    "calmar": 0.28
+   },
+   "val": {
+    "n": 14,
+    "r": -9.48,
+    "r_op": -0.6774,
+    "wr": 7.1,
+    "pf": 0.32,
+    "dd": 9.58,
+    "racha": 9,
+    "calmar": -0.99
+   },
+   "test": {
+    "n": 12,
+    "r": 14.85,
+    "r_op": 1.2373,
+    "wr": 33.3,
+    "pf": 2.8,
+    "dd": 5.14,
+    "racha": 5,
+    "calmar": 2.89
+   }
+  },
+  "NZDUSD": {
+   "train": {
+    "n": 76,
+    "r": -3.57,
+    "r_op": -0.047,
+    "wr": 17.1,
+    "pf": 0.95,
+    "dd": 27.72,
+    "racha": 21,
+    "calmar": -0.13
+   },
+   "val": {
+    "n": 10,
+    "r": -1.1,
+    "r_op": -0.1098,
+    "wr": 20.0,
+    "pf": 0.87,
+    "dd": 6.41,
+    "racha": 6,
+    "calmar": -0.17
+   },
+   "test": {
+    "n": 10,
+    "r": -8.0,
+    "r_op": -0.7995,
+    "wr": 10.0,
+    "pf": 0.17,
+    "dd": 9.59,
+    "racha": 9,
+    "calmar": -0.83
+   }
+  }
+ }
+}

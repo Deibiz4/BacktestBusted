@@ -1,0 +1,113 @@
+// ============================================================================
+// KDJ + RSI Combinado — Estrategia H4 con Perfiles de Riesgo v2
+// ============================================================================
+// Confluencia: cruce K sobre D (KDJ, N=9/M1=3/M2=3) en zona de sobreventa
+// (K<20 o J<20) + RSI(14) girando al alza por debajo de 50 -> LONG. Simétrico
+// para SHORT (cruce bajista en sobrecompra >80 + RSI girando a la baja sobre 50).
+// Filtro de tendencia EMA200 opcional (a favor de tendencia). Entrada al open de
+// la barra siguiente al cierre de la señal.
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("KDJ + RSI Combinado [Auto Activos H4 — Risk v2]", overlay = true,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_use_trend = input.bool(false, "Filtro Tendencia EMA200 (a favor)", group = GRP_MAN)
+manual_sl_mult   = input.float(2.0, "Multiplicador SL (xATR14)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_tp_mult   = input.float(3.0, "Multiplicador TP (xATR14)", minval = 1.0, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_b = input.int(0, "Timeout en Barras H4 (0 = Sin Timeout)", minval = 0, maxval = 100, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+// ── DETECCIÓN EXACTA DE ACTIVO (Sin fragilidad de substrings) ─────────────────
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+float sl_m       = manual_sl_mult
+float tp_m       = manual_tp_mult
+int   to_b       = manual_timeout_b
+bool  use_trend  = manual_use_trend
+string d_m       = manual_dir_mode
+
+sym_key = use_auto_profile ? syminfo.basecurrency : "__MANUAL__"
+
+switch sym_key
+    => na  // sin perfil auto para este activo -> quedan los valores manuales
+
+// ── INDICADORES (RSI(14) RMA/Wilder nativo, EMA200, ATR(14), KDJ recursivo) ──
+rsi14  = ta.rsi(close, 14)
+ema200 = ta.ema(close, 200)
+atr_14 = ta.atr(14)
+
+kdjN  = 9
+kdjM1 = 3
+kdjM2 = 3
+rsvLL = ta.lowest(low, kdjN)
+rsvHH = ta.highest(high, kdjN)
+float rsv = (rsvHH - rsvLL) > 0 ? (close - rsvLL) / (rsvHH - rsvLL) * 100.0 : 50.0
+
+var float kdjK = na
+var float kdjD = na
+kdjK := na(kdjK[1]) ? rsv : (rsv + (kdjM1 - 1) * kdjK[1]) / kdjM1
+kdjD := na(kdjD[1]) ? kdjK : (kdjK + (kdjM2 - 1) * kdjD[1]) / kdjM2
+kdjJ = 3 * kdjK - 2 * kdjD
+
+// ── SEÑAL DE CONFLUENCIA (cruce K/D en zona extrema + giro de momentum RSI) ──
+crossUp   = ta.crossover(kdjK, kdjD)
+crossDown = ta.crossunder(kdjK, kdjD)
+oversoldZone   = (kdjK < 20) or (kdjJ < 20)
+overboughtZone = (kdjK > 80) or (kdjJ > 80)
+rsiConfirmLong  = (rsi14 < 50) and (rsi14 > rsi14[1])
+rsiConfirmShort = (rsi14 > 50) and (rsi14 < rsi14[1])
+
+bullish_sig = crossUp and oversoldZone and rsiConfirmLong and (not use_trend or close > ema200)
+bearish_sig = crossDown and overboughtZone and rsiConfirmShort and (not use_trend or close < ema200)
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+long_sig  = allow_l and bullish_sig[1] and (strategy.position_size == 0)  // señal cerrada en la barra anterior, entrada en open actual
+short_sig = allow_s and bearish_sig[1] and (strategy.position_size == 0)
+
+// ── DOBLE GUARDA DE STOP LOSS (Inferior > 0 y Superior <= 25% Precio) ────────
+sl_dist  = sl_m * atr_14
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+
+var float entry_atr = na
+
+if long_sig and valid_sl
+    entry_atr := atr_14
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("KDJ_RSI_Long", strategy.long, qty = qty_l)
+
+if short_sig and valid_sl
+    entry_atr := atr_14
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("KDJ_RSI_Short", strategy.short, qty = qty_s)
+
+// ── GESTIÓN DE SALIDA ANCLADA AL PRECIO REAL DE EJECUCIÓN ────────────────────
+if strategy.position_size > 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Long", "KDJ_RSI_Long", limit = avg_p + (tp_m * eff_atr), stop = avg_p - (sl_m * eff_atr))
+
+if strategy.position_size < 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Short", "KDJ_RSI_Short", limit = avg_p - (tp_m * eff_atr), stop = avg_p + (sl_m * eff_atr))
+
+if to_b > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_b)
+        strategy.close_all(comment = "TIMEOUT")

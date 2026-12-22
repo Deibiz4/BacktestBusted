@@ -1,0 +1,182 @@
+{
+ "clave": "s5h1_donchian_adx",
+ "estrategia": "Donchian 55 con filtro ADX (D1) en 1H",
+ "pares_elegidos": {
+  "USDCHF": "1H a=30",
+  "XAUUSD": "1H a=20",
+  "GBPJPY": "1H a=20",
+  "USDJPY": "1H a=20"
+ },
+ "n_pares": 4,
+ "tramos": {
+  "train": {
+   "n": 2627,
+   "r": 128.74,
+   "r_op": 0.049,
+   "wr": 28.9,
+   "pf": 1.08,
+   "dd": 96.05,
+   "racha": 22,
+   "calmar": 1.34,
+   "azar_r_op": 0.0209,
+   "gana_al_azar": 17
+  },
+  "val": {
+   "n": 301,
+   "r": -17.46,
+   "r_op": -0.058,
+   "wr": 30.9,
+   "pf": 0.91,
+   "dd": 33.24,
+   "racha": 14,
+   "calmar": -0.53,
+   "azar_r_op": 0.0206,
+   "gana_al_azar": 2
+  },
+  "test": {
+   "n": 242,
+   "r": 37.69,
+   "r_op": 0.1557,
+   "wr": 32.2,
+   "pf": 1.24,
+   "dd": 37.62,
+   "racha": 14,
+   "calmar": 1.0,
+   "azar_r_op": 0.1497,
+   "gana_al_azar": 11
+  }
+ },
+ "segunda_test_r": 33.2,
+ "anios_train_positivos": "6/9",
+ "aprobada": false,
+ "por_par": {
+  "USDCHF": {
+   "train": {
+    "n": 405,
+    "r": 26.97,
+    "r_op": 0.0666,
+    "wr": 27.9,
+    "pf": 1.1,
+    "dd": 40.38,
+    "racha": 14,
+    "calmar": 0.67
+   },
+   "val": {
+    "n": 42,
+    "r": 9.42,
+    "r_op": 0.2244,
+    "wr": 45.2,
+    "pf": 1.42,
+    "dd": 6.01,
+    "racha": 5,
+    "calmar": 1.57
+   },
+   "test": {
+    "n": 39,
+    "r": 0.62,
+    "r_op": 0.0159,
+    "wr": 35.9,
+    "pf": 1.03,
+    "dd": 13.44,
+    "racha": 7,
+    "calmar": 0.05
+   }
+  },
+  "XAUUSD": {
+   "train": {
+    "n": 707,
+    "r": 28.06,
+    "r_op": 0.0397,
+    "wr": 28.7,
+    "pf": 1.06,
+    "dd": 49.17,
+    "racha": 14,
+    "calmar": 0.57
+   },
+   "val": {
+    "n": 80,
+    "r": 18.38,
+    "r_op": 0.2297,
+    "wr": 36.2,
+    "pf": 1.41,
+    "dd": 13.65,
+    "racha": 9,
+    "calmar": 1.35
+   },
+   "test": {
+    "n": 62,
+    "r": 38.81,
+    "r_op": 0.626,
+    "wr": 38.7,
+    "pf": 2.03,
+    "dd": 8.07,
+    "racha": 7,
+    "calmar": 4.81
+   }
+  },
+  "GBPJPY": {
+   "train": {
+    "n": 746,
+    "r": 10.56,
+    "r_op": 0.0142,
+    "wr": 29.6,
+    "pf": 1.02,
+    "dd": 69.14,
+    "racha": 14,
+    "calmar": 0.15
+   },
+   "val": {
+    "n": 87,
+    "r": -32.24,
+    "r_op": -0.3705,
+    "wr": 23.0,
+    "pf": 0.48,
+    "dd": 33.05,
+    "racha": 16,
+    "calmar": -0.98
+   },
+   "test": {
+    "n": 63,
+    "r": 7.04,
+    "r_op": 0.1118,
+    "wr": 36.5,
+    "pf": 1.2,
+    "dd": 9.31,
+    "racha": 10,
+    "calmar": 0.76
+   }
+  },
+  "USDJPY": {
+   "train": {
+    "n": 769,
+    "r": 63.14,
+    "r_op": 0.0821,
+    "wr": 29.0,
+    "pf": 1.13,
+    "dd": 42.55,
+    "racha": 20,
+    "calmar": 1.48
+   },
+   "val": {
+    "n": 92,
+    "r": -13.02,
+    "r_op": -0.1416,
+    "wr": 27.2,
+    "pf": 0.79,
+    "dd": 22.68,
+    "racha": 9,
+    "calmar": -0.57
+   },
+   "test": {
+    "n": 78,
+    "r": -8.79,
+    "r_op": -0.1127,
+    "wr": 21.8,
+    "pf": 0.85,
+    "dd": 24.11,
+    "racha": 22,
+    "calmar": -0.36
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "Perp_Spot_Premium_H1",
+  "timeframe": "1h",
+  "indicators": {
+    "premium": "premiumIndexKlines real de Binance Futures (fapi.binance.com/fapi/v1/premiumIndexKlines) -- hist\u00f3rico completo desde el lanzamiento del contrato (verificado, NO limitado a ~30 d\u00edas como Open Interest)",
+    "bands": "SMA(premium, ma_len) \u00b1 k * STD(premium, ma_len)",
+    "atr": "ATR(14) RMA/Wilder (tr.ewm(alpha=1/14, adjust=False).mean()) sobre el precio del activo",
+    "entry_signal": "LONG: premium toca/cruza por debajo de la banda inferior y cierra de vuelta por encima (premium anormalmente negativo -> reversi\u00f3n esperada -> perp sube relativo al spot). SHORT: sim\u00e9trico en la banda superior. Entrada al open de la barra siguiente al cierre de la se\u00f1al."
+  },
+  "scan_interval_minutes": 60,
+  "commission_rate_side": 0.0008,
+  "audit_version": "v2_risk_filter_2026-08-28",
+  "metodologia": "Partici\u00f3n est\u00e1ndar SKILL.md: OOS = \u00faltimos 365 d\u00edas m\u00f3viles, IS = todo el hist\u00f3rico previo. Selecci\u00f3n de par\u00e1metros SOLO con m\u00e9tricas IS. Filtro de Riesgo Institucional v2: N_OOS>=20, N_IS>=30, WR_OOS>=38%, MaxDD_OOS<=8R, MaxStreak_OOS<=6, Calmar_OOS>=1.5, PF_OOS>=1.10, PnL_OOS>0.",
+  "universo_excluido": [
+    "HYPE"
+  ],
+  "total_monedas": 34,
+  "monedas_validadas_riskfilter": 0,
+  "monedas_breakeven": 0,
+  "monedas_muestra_insuficiente": 0,
+  "monedas_descartadas_riskfilter": 34,
+  "total_pnl_oos_validadas_r": 0,
+  "wr_medio_oos_validadas": 0.0,
+  "max_dd_medio_oos_validadas_r": 0.0,
+  "calmar_medio_oos_validadas": 0.0,
+  "coins": [],
+  "status": "DISABLED"
+}

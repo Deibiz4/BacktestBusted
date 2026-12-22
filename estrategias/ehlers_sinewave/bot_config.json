@@ -1,0 +1,182 @@
+{
+ "strategy_name": "Even Better Sinewave — John Ehlers (4H y D1)",
+ "timeframe": "4H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "duracion": 40
+ },
+ "configuracion_elegida": "4H duracion=40",
+ "resultados": {
+  "train": {
+   "n": 5101,
+   "r": 183.25,
+   "r_op": 0.0359,
+   "wr": 37.4,
+   "pf": 1.09,
+   "dd": 85.31,
+   "racha": 25,
+   "calmar": 2.15,
+   "azar_r_op": -0.0112,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 783,
+   "r": -17.59,
+   "r_op": -0.0225,
+   "wr": 34.4,
+   "pf": 0.95,
+   "dd": 53.41,
+   "racha": 16,
+   "calmar": -0.33,
+   "azar_r_op": 0.009,
+   "gana_al_azar": 5
+  },
+  "test": {
+   "n": 771,
+   "r": -21.35,
+   "r_op": -0.0277,
+   "wr": 38.0,
+   "pf": 0.94,
+   "dd": 57.61,
+   "racha": 18,
+   "calmar": -0.37,
+   "azar_r_op": -0.0153,
+   "gana_al_azar": 8
+  }
+ },
+ "vecinos_test_positivos_pct": 67,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "AAVE",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ADA",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "ALGO",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "APT",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ARB",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ATOM",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "AVAX",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "BCH",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "BNB",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "BTC",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "DOGE",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "DOT",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "DYDX",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ETH",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "FIL",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "HBAR",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "INJ",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "LINK",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "LTC",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "NEAR",
+   "estado_oos": "DESCARTADA (Racha de Pérdidas > 6)"
+  },
+  {
+   "symbol": "OP",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "POL",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "RENDER",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "RUNE",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SAND",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SNX",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SOL",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "STX",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SUI",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "TAO",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "UNI",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "XRP",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  }
+ ],
+ "status": "DISABLED"
+}

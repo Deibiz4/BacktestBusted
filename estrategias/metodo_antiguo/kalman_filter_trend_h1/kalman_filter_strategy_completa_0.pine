@@ -1,0 +1,56 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Kalman Filter Trend Strategy (H1)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE FILTRO DE KALMAN LINEAL 1D
+// ============================================================================
+
+var float q = 0.0001
+var float r = 0.01
+var float sl_m = 1.5
+var float tp_m = 3.0
+var int max_bars = 30
+
+var float x_est = close
+var float v_est = 0.0
+var float p_x = 1.0
+var float p_v = 1.0
+
+// Predicción
+x_pred = x_est + v_est
+p_x_pred = p_x + p_v + q
+p_v_pred = p_v + q
+
+// Medición
+y = close - x_pred
+s = p_x_pred + r
+k_x = p_x_pred / s
+k_v = p_v_pred / s
+
+x_est := x_pred + k_x * y
+v_est := v_est + k_v * y
+p_x := (1.0 - k_x) * p_x_pred
+p_v := (1.0 - k_v) * p_v_pred
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+long_sig = (close > x_est) and (v_est > 0) and (close[1] <= x_est[1])
+short_sig = (close < x_est) and (v_est < 0) and (close[1] >= x_est[1])
+
+if valid_sl
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 30b")
+
+plot(x_est, "Kalman Line", color=color.yellow, linewidth=2)

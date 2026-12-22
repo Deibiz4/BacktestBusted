@@ -1,0 +1,83 @@
+{
+ "clave": "s5h1_fisher",
+ "estrategia": "Fisher Transform — John Ehlers (4H y D1) en 1H",
+ "pares_elegidos": {
+  "USDCAD": "1H z=1.5 n=20"
+ },
+ "n_pares": 1,
+ "tramos": {
+  "train": {
+   "n": 2838,
+   "r": 2.47,
+   "r_op": 0.0009,
+   "wr": 43.2,
+   "pf": 1.0,
+   "dd": 63.39,
+   "racha": 13,
+   "calmar": 0.04,
+   "azar_r_op": -0.0397,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 322,
+   "r": -23.35,
+   "r_op": -0.0725,
+   "wr": 40.7,
+   "pf": 0.86,
+   "dd": 31.12,
+   "racha": 13,
+   "calmar": -0.75,
+   "azar_r_op": -0.057,
+   "gana_al_azar": 9
+  },
+  "test": {
+   "n": 282,
+   "r": -23.13,
+   "r_op": -0.082,
+   "wr": 39.7,
+   "pf": 0.85,
+   "dd": 39.71,
+   "racha": 14,
+   "calmar": -0.58,
+   "azar_r_op": -0.0596,
+   "gana_al_azar": 6
+  }
+ },
+ "segunda_test_r": -23.13,
+ "anios_train_positivos": "4/9",
+ "aprobada": false,
+ "por_par": {
+  "USDCAD": {
+   "train": {
+    "n": 2838,
+    "r": 2.47,
+    "r_op": 0.0009,
+    "wr": 43.2,
+    "pf": 1.0,
+    "dd": 63.39,
+    "racha": 13,
+    "calmar": 0.04
+   },
+   "val": {
+    "n": 322,
+    "r": -23.35,
+    "r_op": -0.0725,
+    "wr": 40.7,
+    "pf": 0.86,
+    "dd": 31.12,
+    "racha": 13,
+    "calmar": -0.75
+   },
+   "test": {
+    "n": 282,
+    "r": -23.13,
+    "r_op": -0.082,
+    "wr": 39.7,
+    "pf": 0.85,
+    "dd": 39.71,
+    "racha": 14,
+    "calmar": -0.58
+   }
+  }
+ }
+}

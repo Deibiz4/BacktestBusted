@@ -1,0 +1,183 @@
+{
+ "strategy_name": "Camarilla H4/L4 (4H)",
+ "timeframe": "4H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "sl": 2.0,
+  "tp": 6.0
+ },
+ "configuracion_elegida": "1H SL2.0/TP6.0",
+ "resultados": {
+  "train": {
+   "n": 2486,
+   "r": 296.7,
+   "r_op": 0.1193,
+   "wr": 35.4,
+   "pf": 1.19,
+   "dd": 39.05,
+   "racha": 19,
+   "calmar": 7.6,
+   "azar_r_op": 0.0297,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 386,
+   "r": 4.46,
+   "r_op": 0.0115,
+   "wr": 33.9,
+   "pf": 1.02,
+   "dd": 40.13,
+   "racha": 15,
+   "calmar": 0.11,
+   "azar_r_op": -0.0441,
+   "gana_al_azar": 14
+  },
+  "test": {
+   "n": 368,
+   "r": 34.69,
+   "r_op": 0.0943,
+   "wr": 37.5,
+   "pf": 1.15,
+   "dd": 27.79,
+   "racha": 21,
+   "calmar": 1.25,
+   "azar_r_op": 0.0088,
+   "gana_al_azar": 16
+  }
+ },
+ "vecinos_test_positivos_pct": 100,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "AAVE",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ADA",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ALGO",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "APT",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ARB",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ATOM",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "AVAX",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "BCH",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "BNB",
+   "estado_oos": "VALIDADA (Robusta — Risk Filter v2.1)"
+  },
+  {
+   "symbol": "BTC",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "DOGE",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "DOT",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "DYDX",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ETH",
+   "estado_oos": "DESCARTADA (Win Rate Bajo < 38%)"
+  },
+  {
+   "symbol": "FIL",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "HBAR",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "INJ",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "LINK",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "LTC",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "NEAR",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "OP",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "POL",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "RENDER",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "RUNE",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SAND",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SNX",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SOL",
+   "estado_oos": "DESCARTADA (Win Rate Bajo < 38%)"
+  },
+  {
+   "symbol": "STX",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SUI",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "TAO",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "UNI",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "XRP",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  }
+ ]
+}

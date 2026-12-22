@@ -1,0 +1,3 @@
+﻿Moneda,Estado,Timeframe,Config,IS Trades,IS WR (%),IS PF,IS PnL (R),IS MaxDD (R),IS MaxStreak,IS Calmar,OOS Trades,OOS WR (%),OOS PF,OOS PnL(R),OOS MaxDD(R),OOS MaxStreak,OOS Calmar,Veredicto
+XAGUSD,DESCARTADA / EN OBSERVACIÓN (Drawdown Excesivo > 8R),FX4H,FX4H SL1.5/TP3.0,372,38.7,1.06,14.39,22.74,12,0.63,50,44.0,1.38,11.05,9.76,5,1.13,Solo informativo: el veredicto es de cartera (ver README)
+XAUUSD,VALIDADA (Robusta — Risk Filter v2.1),FX4H,FX4H SL1.5/TP3.0,436,36.7,1.12,32.7,16.19,12,2.02,45,51.1,1.97,21.51,5.2,5,4.13,Solo informativo: el veredicto es de cartera (ver README)

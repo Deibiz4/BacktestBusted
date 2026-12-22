@@ -1,0 +1,64 @@
+{
+ "strategy_name": "Prop: CCI(40) > 175 sobre EMA150 en oro y plata, solo largos (4H) — forex",
+ "timeframe": "FX4H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "sl": 1.0,
+  "tp": 2.5,
+  "velas": 50
+ },
+ "configuracion_elegida": "FX4H SL1.0/TP2.5",
+ "resultados": {
+  "train": {
+   "n": 654,
+   "r": 101.77,
+   "r_op": 0.1556,
+   "wr": 36.1,
+   "pf": 1.22,
+   "dd": 35.52,
+   "racha": 18,
+   "calmar": 2.86,
+   "azar_r_op": -0.0807,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 48,
+   "r": -4.08,
+   "r_op": -0.0849,
+   "wr": 29.2,
+   "pf": 0.89,
+   "dd": 20.21,
+   "racha": 12,
+   "calmar": -0.2,
+   "azar_r_op": 0.1446,
+   "gana_al_azar": 2
+  },
+  "test": {
+   "n": 50,
+   "r": 27.14,
+   "r_op": 0.5427,
+   "wr": 46.0,
+   "pf": 1.94,
+   "dd": 5.32,
+   "racha": 5,
+   "calmar": 5.1,
+   "azar_r_op": 0.0256,
+   "gana_al_azar": 20
+  }
+ },
+ "vecinos_test_positivos_pct": 100,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "XAGUSD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "XAUUSD",
+   "estado_oos": "VALIDADA (Robusta — Risk Filter v2.1)"
+  }
+ ]
+}

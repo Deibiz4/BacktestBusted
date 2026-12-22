@@ -1,0 +1,116 @@
+{
+ "clave": "h1_bollinger",
+ "estrategia": "Bollinger reversión + RSI (1H)",
+ "pares_elegidos": {
+  "GBPUSD": "1H SL1.5",
+  "EURGBP": "1H SL1.5"
+ },
+ "n_pares": 2,
+ "tramos": {
+  "train": {
+   "n": 3066,
+   "r": 34.26,
+   "r_op": 0.0112,
+   "wr": 45.7,
+   "pf": 1.02,
+   "dd": 58.77,
+   "racha": 11,
+   "calmar": 0.58,
+   "azar_r_op": -0.0469,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 315,
+   "r": -30.37,
+   "r_op": -0.0964,
+   "wr": 42.2,
+   "pf": 0.84,
+   "dd": 40.16,
+   "racha": 10,
+   "calmar": -0.76,
+   "azar_r_op": -0.0587,
+   "gana_al_azar": 4
+  },
+  "test": {
+   "n": 257,
+   "r": -2.15,
+   "r_op": -0.0084,
+   "wr": 47.1,
+   "pf": 0.99,
+   "dd": 22.05,
+   "racha": 11,
+   "calmar": -0.1,
+   "azar_r_op": -0.058,
+   "gana_al_azar": 20
+  }
+ },
+ "segunda_test_r": -3.54,
+ "anios_train_positivos": "7/9",
+ "aprobada": false,
+ "por_par": {
+  "GBPUSD": {
+   "train": {
+    "n": 1596,
+    "r": 29.21,
+    "r_op": 0.0183,
+    "wr": 44.5,
+    "pf": 1.03,
+    "dd": 37.76,
+    "racha": 10,
+    "calmar": 0.77
+   },
+   "val": {
+    "n": 168,
+    "r": -15.26,
+    "r_op": -0.0909,
+    "wr": 39.3,
+    "pf": 0.85,
+    "dd": 31.13,
+    "racha": 9,
+    "calmar": -0.49
+   },
+   "test": {
+    "n": 141,
+    "r": 6.0,
+    "r_op": 0.0426,
+    "wr": 46.1,
+    "pf": 1.08,
+    "dd": 11.23,
+    "racha": 8,
+    "calmar": 0.53
+   }
+  },
+  "EURGBP": {
+   "train": {
+    "n": 1470,
+    "r": 5.05,
+    "r_op": 0.0034,
+    "wr": 46.9,
+    "pf": 1.01,
+    "dd": 31.18,
+    "racha": 9,
+    "calmar": 0.16
+   },
+   "val": {
+    "n": 147,
+    "r": -15.1,
+    "r_op": -0.1027,
+    "wr": 45.6,
+    "pf": 0.82,
+    "dd": 22.3,
+    "racha": 11,
+    "calmar": -0.68
+   },
+   "test": {
+    "n": 116,
+    "r": -8.15,
+    "r_op": -0.0703,
+    "wr": 48.3,
+    "pf": 0.88,
+    "dd": 18.98,
+    "racha": 4,
+    "calmar": -0.43
+   }
+  }
+ }
+}

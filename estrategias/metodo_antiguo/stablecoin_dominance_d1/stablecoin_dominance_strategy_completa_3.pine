@@ -1,0 +1,88 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Stablecoin Market Cap Dominance Strategy (D1) [3 Validadas]", overlay=true, calc_on_every_tick=true, process_orders_on_close=true)
+
+// ============================================================================
+// ESTRATEGIA CUANTITATIVA: STABLECOIN MARKET CAP DOMINANCE (D1)
+// Monedas Validadas (Risk Filter v2): DOT, RENDER, FIL
+// ============================================================================
+
+string sym = syminfo.basecurrency
+
+var int n_consec = 2
+var float sl_m = 2.5
+var float tp_m = 3.5
+var int to_days = 5
+var string d_mode = "Ambos (Longs + Shorts)"
+
+if sym == "DOT"
+    n_consec := 2
+    sl_m     := 2.5
+    tp_m     := 5.0
+    to_days  := 5
+    d_mode   := "Ambos (Longs + Shorts)"
+else if sym == "RENDER" or sym == "RNDR"
+    n_consec := 2
+    sl_m     := 2.5
+    tp_m     := 3.5
+    to_days  := 5
+    d_mode   := "Ambos (Longs + Shorts)"
+else if sym == "FIL"
+    n_consec := 2
+    sl_m     := 2.5
+    tp_m     := 3.5
+    to_days  := 5
+    d_mode   := "Ambos (Longs + Shorts)"
+
+// Proxy de rotación de capital en D1: Retornos de la cesta de mercado
+// (Pine Script aproxima con la dirección de las principales monedas de referencia)
+close_btc = request.security("BINANCE:BTCUSDT", "D", close)
+close_eth = request.security("BINANCE:ETHUSDT", "D", close)
+close_sol = request.security("BINANCE:SOLUSDT", "D", close)
+close_bnb = request.security("BINANCE:BNBUSDT", "D", close)
+
+ret_btc = ta.change(close_btc) / close_btc[1]
+ret_eth = ta.change(close_eth) / close_eth[1]
+ret_sol = ta.change(close_sol) / close_sol[1]
+ret_bnb = ta.change(close_bnb) / close_bnb[1]
+
+int pos_c = (ret_btc > 0 ? 1 : 0) + (ret_eth > 0 ? 1 : 0) + (ret_sol > 0 ? 1 : 0) + (ret_bnb > 0 ? 1 : 0)
+int neg_c = (ret_btc < 0 ? 1 : 0) + (ret_eth < 0 ? 1 : 0) + (ret_sol < 0 ? 1 : 0) + (ret_bnb < 0 ? 1 : 0)
+
+bool stbl_falling = (pos_c >= 3) and (pos_c[1] >= 3)
+bool stbl_rising  = (neg_c >= 3) and (neg_c[1] >= 3)
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+allow_l = (d_mode == "Solo LONGS" or d_mode == "Ambos (Longs + Shorts)")
+allow_s = (d_mode == "Solo SHORTS" or d_mode == "Ambos (Longs + Shorts)")
+
+long_sig  = stbl_falling and allow_l and (strategy.position_size == 0) and valid_sl
+short_sig = stbl_rising  and allow_s and (strategy.position_size == 0) and valid_sl
+
+var float entry_atr = na
+
+if long_sig
+    entry_atr := atr_v
+    strategy.entry("Long", strategy.long)
+
+if short_sig
+    entry_atr := atr_v
+    strategy.entry("Short", strategy.short)
+
+if strategy.position_size > 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_v : entry_atr
+    strategy.exit("Exit_Long", "Long", limit = avg_p + tp_m * eff_atr, stop = avg_p - sl_m * eff_atr)
+
+if strategy.position_size < 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_v : entry_atr
+    strategy.exit("Exit_Short", "Short", limit = avg_p - tp_m * eff_atr, stop = avg_p + sl_m * eff_atr)
+
+if to_days > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_days)
+        strategy.close_all(comment = "TIMEOUT")

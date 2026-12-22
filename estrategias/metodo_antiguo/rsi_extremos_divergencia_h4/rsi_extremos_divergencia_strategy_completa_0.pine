@@ -1,0 +1,40 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("RSI Extremos + Divergencia (H4)", overlay=false, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+var int div_lookback = 10
+var float rsi_os = 35.0
+var float rsi_ob = 65.0
+var float sl_m = 1.5
+var float tp_m = 2.0
+var int max_bars = 12
+
+rsi_v = ta.rsi(close, 14)
+close_min_prev = ta.lowest(close[1], div_lookback)
+close_max_prev = ta.highest(close[1], div_lookback)
+rsi_min_prev = ta.lowest(rsi_v[1], div_lookback)
+rsi_max_prev = ta.highest(rsi_v[1], div_lookback)
+
+bull_div = (close <= close_min_prev) and (rsi_v > rsi_min_prev) and (rsi_v < rsi_os)
+bear_div = (close >= close_max_prev) and (rsi_v < rsi_max_prev) and (rsi_v > rsi_ob)
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+if valid_sl
+    if bull_div
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if bear_div
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 12b")
+
+plot(rsi_v, "RSI 14", color=color.purple)
+hline(rsi_os, "Oversold", color=color.green)
+hline(rsi_ob, "Overbought", color=color.red)

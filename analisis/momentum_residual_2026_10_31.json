@@ -1,0 +1,223 @@
+{
+ "rejilla_ic_train": {
+  "F28_S0": {
+   "residual": 0.001,
+   "normal": 0.0044
+  },
+  "F28_S7": {
+   "residual": 0.0088,
+   "normal": 0.013
+  },
+  "F56_S0": {
+   "residual": -0.0007,
+   "normal": -0.0009
+  },
+  "F56_S7": {
+   "residual": 0.0082,
+   "normal": 0.0084
+  },
+  "F84_S0": {
+   "residual": -0.0107,
+   "normal": -0.0049
+  },
+  "F84_S7": {
+   "residual": 0.0134,
+   "normal": 0.0154
+  }
+ },
+ "elegida": "res_F84_S7",
+ "ic_por_anio_train": {
+  "2018": 0.049,
+  "2019": -0.022,
+  "2020": 0.002,
+  "2021": 0.003,
+  "2022": 0.025,
+  "2023": 0.04,
+  "2024": 0.027
+ },
+ "coef_residual_modelo_val": 0.0253,
+ "coef_residual_modelo_test": 0.0307,
+ "res_F84_S7": {
+  "val": {
+   "semanas": 52,
+   "ic": 0.011,
+   "ic_t": 0.35,
+   "neto_sem_pct": 0.258,
+   "total_pct": 13.4,
+   "semanas_ganadoras_pct": 48.0,
+   "peor_pct": -10.2,
+   "azar_media_pct": -0.163,
+   "gana_a_azar_de_20": 19,
+   "percentil": 84.6,
+   "pata_larga_pct": 1.157,
+   "pata_corta_pct": -0.64
+  },
+  "test": {
+   "semanas": 51,
+   "ic": -0.0435,
+   "ic_t": -1.59,
+   "neto_sem_pct": -0.223,
+   "total_pct": -11.4,
+   "semanas_ganadoras_pct": 39.0,
+   "peor_pct": -8.2,
+   "azar_media_pct": -0.107,
+   "gana_a_azar_de_20": 5,
+   "percentil": 40.4,
+   "pata_larga_pct": 0.024,
+   "pata_corta_pct": -0.47
+  }
+ },
+ "mom_F84_S7": {
+  "val": {
+   "semanas": 52,
+   "ic": -0.0014,
+   "ic_t": -0.04,
+   "neto_sem_pct": -0.105,
+   "total_pct": -5.4,
+   "semanas_ganadoras_pct": 48.0,
+   "peor_pct": -12.0,
+   "azar_media_pct": -0.163,
+   "gana_a_azar_de_20": 12,
+   "percentil": 57.8,
+   "pata_larga_pct": 0.275,
+   "pata_corta_pct": -0.484
+  },
+  "test": {
+   "semanas": 51,
+   "ic": 0.0295,
+   "ic_t": 0.7,
+   "neto_sem_pct": 0.135,
+   "total_pct": 6.9,
+   "semanas_ganadoras_pct": 53.0,
+   "peor_pct": -11.1,
+   "azar_media_pct": -0.107,
+   "gana_a_azar_de_20": 13,
+   "percentil": 71.0,
+   "pata_larga_pct": 0.186,
+   "pata_corta_pct": 0.084
+  }
+ },
+ "ridge": {
+  "val": {
+   "semanas": 52,
+   "ic": 0.1629,
+   "ic_t": 3.38,
+   "neto_sem_pct": 0.716,
+   "total_pct": 37.2,
+   "semanas_ganadoras_pct": 69.0,
+   "peor_pct": -12.9,
+   "azar_media_pct": -0.163,
+   "gana_a_azar_de_20": 20,
+   "percentil": 98.6,
+   "pata_larga_pct": 0.852,
+   "pata_corta_pct": 0.58
+  },
+  "test": {
+   "semanas": 51,
+   "ic": 0.1389,
+   "ic_t": 3.26,
+   "neto_sem_pct": 0.686,
+   "total_pct": 35.0,
+   "semanas_ganadoras_pct": 63.0,
+   "peor_pct": -6.0,
+   "azar_media_pct": -0.107,
+   "gana_a_azar_de_20": 20,
+   "percentil": 96.6,
+   "pata_larga_pct": -0.457,
+   "pata_corta_pct": 1.828
+  }
+ },
+ "ridge_res": {
+  "val": {
+   "semanas": 52,
+   "ic": 0.1642,
+   "ic_t": 3.46,
+   "neto_sem_pct": 1.005,
+   "total_pct": 52.3,
+   "semanas_ganadoras_pct": 71.0,
+   "peor_pct": -13.6,
+   "azar_media_pct": -0.163,
+   "gana_a_azar_de_20": 20,
+   "percentil": 99.6,
+   "pata_larga_pct": 1.546,
+   "pata_corta_pct": 0.465
+  },
+  "test": {
+   "semanas": 51,
+   "ic": 0.1271,
+   "ic_t": 3.06,
+   "neto_sem_pct": 0.371,
+   "total_pct": 18.9,
+   "semanas_ganadoras_pct": 63.0,
+   "peor_pct": -7.5,
+   "azar_media_pct": -0.107,
+   "gana_a_azar_de_20": 17,
+   "percentil": 88.4,
+   "pata_larga_pct": -0.816,
+   "pata_corta_pct": 1.559
+  }
+ },
+ "vecinos": {
+  "res_F28_S0": {
+   "val": [
+    0.0115,
+    0.646
+   ],
+   "test": [
+    -0.0648,
+    -0.362
+   ]
+  },
+  "res_F28_S7": {
+   "val": [
+    0.0123,
+    0.662
+   ],
+   "test": [
+    -0.064,
+    -0.744
+   ]
+  },
+  "res_F56_S0": {
+   "val": [
+    0.0237,
+    0.664
+   ],
+   "test": [
+    -0.0859,
+    -0.358
+   ]
+  },
+  "res_F56_S7": {
+   "val": [
+    0.0307,
+    0.96
+   ],
+   "test": [
+    -0.077,
+    -0.824
+   ]
+  },
+  "res_F84_S0": {
+   "val": [
+    -0.0008,
+    0.425
+   ],
+   "test": [
+    -0.0708,
+    -0.139
+   ]
+  },
+  "res_F84_S7": {
+   "val": [
+    0.011,
+    0.258
+   ],
+   "test": [
+    -0.0435,
+    -0.223
+   ]
+  }
+ },
+ "vecinos_positivos_test_pct": 0.0
+}

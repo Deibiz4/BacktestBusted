@@ -1,0 +1,124 @@
+// ============================================================================
+// Cointegración Estadística BTC/ETH — Spread Z-Score (H4) — REFERENCIA, NO VALIDADA
+// ============================================================================
+// ESTADO: DESCARTADA (0 de 5 pares auditados alcanza VALIDADA, ver README.md y
+// monedas_validadas_y_descartadas.csv). Este script se entrega como REFERENCIA
+// de cómo implementar una estrategia de spread de 2 símbolos en Pine v6, NO como
+// una estrategia lista para operar con capital real.
+//
+// LIMITACIÓN CONOCIDA — Pine Script vs backtest Python real:
+//   1. request.security() para el segundo símbolo (BTC) introduce riesgo de
+//      repintado en la barra en curso si no se usa lookahead=barmerge.lookahead_off
+//      (ya aplicado abajo) y puede tener timestamps ligeramente desalineados con
+//      el símbolo del gráfico (ETH) si el exchange tiene huecos de datos distintos
+//      en cada par.
+//   2. Beta rolling: el backtest de Python usa OLS clásico
+//      (beta = cov(ln_BTC, ln_ETH) / var(ln_BTC)) sobre una ventana de barras H4.
+//      Pine no tiene covarianza nativa, así que se reconstruye matemáticamente
+//      con funciones nativas: beta = correlation(x,y,N) * stdev(y,N) / stdev(x,N)
+//      (equivalente algebraico exacto de una regresión simple de 1 variable).
+//   3. El z-score de este script normaliza el spread ACTUAL con la beta ACTUAL
+//      aplicada retroactivamente sobre la ventana (aproximación estándar), no
+//      con una beta distinta recalculada en cada barra histórica de la ventana
+//      como hace el motor Python bar-a-bar. Diferencia de segundo orden, pero
+//      documentada explícitamente para no vender esto como réplica 1:1.
+//   4. Al no haber NINGÚN par VALIDADA, no existe "Perfil Óptimo Automático":
+//      este script solo opera en MODO MANUAL, con los parámetros IS-only del
+//      par BTC/ETH (los menos malos del grid, aun así DESCARTADA en Risk Filter
+//      v2 por MaxDD_OOS=9.6R). Usar solo con fines de estudio/paper trading.
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Cointegracion BTC-ETH Spread [REFERENCIA — NO VALIDADA]", overlay = false,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+// ── Advertencia visible en el gráfico ──────────────────────────────────────
+var string WARN = "⚠️ DESCARTADA (Risk Filter v2) — Referencia únicamente, NO operar con capital real"
+if barstate.islast
+    label.new(bar_index, high, WARN, style = label.style_label_down, color = color.new(color.red, 0), textcolor = color.white)
+
+// ── Inputs (solo modo manual — no hay perfil auto validado) ───────────────
+roll_w   = input.int(120, "Ventana Rolling Beta/Z-Score (barras H4)", minval = 20, maxval = 300)
+z_entry  = input.float(2.5, "Umbral Z-Score de Entrada", minval = 1.0, maxval = 4.0, step = 0.1)
+sl_mult  = input.float(1.5, "Multiplicador SL (xATR14)", minval = 0.5, maxval = 5.0, step = 0.1)
+tp_mult  = input.float(4.0, "Multiplicador TP (xATR14)", minval = 0.5, maxval = 6.0, step = 0.1)
+max_bars = input.int(12, "Máx Barras H4 en Posición (Timeout)", minval = 1, maxval = 40)
+risk_pct_equity = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1)
+
+// ── Detección de activo: este script está pensado para graficarse sobre ETHUSDT ──
+base_sym = str.upper(syminfo.basecurrency)
+if base_sym != "ETH"
+    runtime.error("Este script está calibrado para graficarse sobre ETHUSDT (activo operado). Ábralo en el gráfico de ETH/USDT.")
+
+// ── Precio del segundo símbolo (BTC), sin repintado ────────────────────────
+btc_close = request.security("BINANCE:BTCUSDT", timeframe.period, close, lookahead = barmerge.lookahead_off)
+
+ln_btc = math.log(btc_close)
+ln_eth = math.log(close)
+
+// beta OLS reconstruida a partir de correlación + desviaciones estándar (equivalente algebraico)
+corr_xy = ta.correlation(ln_btc, ln_eth, roll_w)
+std_x   = ta.stdev(ln_btc, roll_w)
+std_y   = ta.stdev(ln_eth, roll_w)
+beta    = corr_xy * (std_y / std_x)
+
+spread      = ln_eth - beta * ln_btc
+spread_mean = ta.sma(spread, roll_w)
+spread_std  = ta.stdev(spread, roll_w)
+z_score     = (spread - spread_mean) / (spread_std + 1e-10)
+
+// ── ATR(14) RMA/Wilder (estándar del repo) ─────────────────────────────────
+atr14 = ta.rma(ta.tr(true), 14)
+
+plot(z_score, title = "Z-Score Spread", color = color.blue)
+hline(z_entry, "Umbral Short ETH", color = color.red)
+hline(-z_entry, "Umbral Long ETH", color = color.green)
+hline(0, "Media", color = color.gray)
+
+// ── Señales (entrada al open de la barra siguiente, sin lookahead) ────────
+long_signal  = z_score <= -z_entry
+short_signal = z_score >= z_entry
+
+var float sl_price = na
+var float tp_price = na
+
+if strategy.position_size == 0
+    if long_signal and not na(atr14)
+        sl_price := close - sl_mult * atr14
+        tp_price := close + tp_mult * atr14
+        qty = strategy.equity * (risk_pct_equity / 100.0) / (sl_mult * atr14)
+        strategy.entry("Long ETH (barato vs BTC)", strategy.long, qty = qty)
+    else if short_signal and not na(atr14)
+        sl_price := close + sl_mult * atr14
+        tp_price := close - tp_mult * atr14
+        qty = strategy.equity * (risk_pct_equity / 100.0) / (sl_mult * atr14)
+        strategy.entry("Short ETH (caro vs BTC)", strategy.short, qty = qty)
+
+// ── Salidas ancladas al precio real de ejecución (position_avg_price) ─────
+if strategy.position_size > 0
+    sl_dist = strategy.position_avg_price - sl_price
+    if sl_dist > 0 and sl_dist <= close * 0.25
+        strategy.exit("Salida Long", "Long ETH (barato vs BTC)",
+                       stop = strategy.position_avg_price - sl_dist,
+                       limit = strategy.position_avg_price + sl_dist * (tp_mult / sl_mult))
+if strategy.position_size < 0
+    sl_dist = sl_price - strategy.position_avg_price
+    if sl_dist > 0 and sl_dist <= close * 0.25
+        strategy.exit("Salida Short", "Short ETH (caro vs BTC)",
+                       stop = strategy.position_avg_price + sl_dist,
+                       limit = strategy.position_avg_price - sl_dist * (tp_mult / sl_mult))
+
+// ── Timeout ─────────────────────────────────────────────────────────────
+var int bars_in_trade = 0
+if strategy.position_size != 0
+    bars_in_trade += 1
+    if bars_in_trade >= max_bars
+        strategy.close_all("Timeout")
+        bars_in_trade := 0
+else
+    bars_in_trade := 0

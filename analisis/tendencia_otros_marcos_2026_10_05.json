@@ -1,0 +1,130 @@
+{
+ "KELTNER_1H": {
+  "elegido": "KELTNER SL2.5 TP6",
+  "train": {
+   "n": 3629,
+   "r": 254.4,
+   "r_op": 0.07,
+   "wr": 41.9,
+   "dd": 52.9,
+   "gana_momento_azar": 20,
+   "momento_azar_r_op": -0.006
+  },
+  "val": {
+   "n": 763,
+   "r": 45.1,
+   "r_op": 0.059,
+   "wr": 41.8,
+   "dd": 39.4,
+   "gana_momento_azar": 19,
+   "momento_azar_r_op": -0.013
+  },
+  "test": {
+   "n": 696,
+   "r": 64.7,
+   "r_op": 0.093,
+   "wr": 43.4,
+   "dd": 29.6,
+   "gana_momento_azar": 20,
+   "momento_azar_r_op": -0.065
+  },
+  "vecinos_test_positivos_pct": 100.0,
+  "aprobado": true
+ },
+ "CCI_1H": {
+  "elegido": "CCI 40/100/EMA100 SL1.5 TIEMPO30",
+  "train": {
+   "n": 9113,
+   "r": 342.1,
+   "r_op": 0.038,
+   "wr": 30.0,
+   "dd": 145.4,
+   "gana_momento_azar": 20,
+   "momento_azar_r_op": -0.027
+  },
+  "val": {
+   "n": 1984,
+   "r": 36.9,
+   "r_op": 0.019,
+   "wr": 29.9,
+   "dd": 130.1,
+   "gana_momento_azar": 15,
+   "momento_azar_r_op": -0.004
+  },
+  "test": {
+   "n": 1874,
+   "r": -8.3,
+   "r_op": -0.004,
+   "wr": 29.5,
+   "dd": 100.8,
+   "gana_momento_azar": 19,
+   "momento_azar_r_op": -0.064
+  },
+  "vecinos_test_positivos_pct": 12.5,
+  "aprobado": false
+ },
+ "KELTNER_1D": {
+  "elegido": "KELTNER SL1.5 TIEMPO20",
+  "train": {
+   "n": 309,
+   "r": 218.3,
+   "r_op": 0.706,
+   "wr": 37.2,
+   "dd": 25.8,
+   "gana_momento_azar": 20,
+   "momento_azar_r_op": 0.546
+  },
+  "val": {
+   "n": 52,
+   "r": 38.0,
+   "r_op": 0.73,
+   "wr": 42.3,
+   "dd": 14.3,
+   "gana_momento_azar": 18,
+   "momento_azar_r_op": 0.313
+  },
+  "test": {
+   "n": 48,
+   "r": 12.8,
+   "r_op": 0.266,
+   "wr": 39.6,
+   "dd": 12.2,
+   "gana_momento_azar": 16,
+   "momento_azar_r_op": 0.148
+  },
+  "vecinos_test_positivos_pct": 100.0,
+  "aprobado": true
+ },
+ "CCI_1D": {
+  "elegido": "CCI 20/150/EMA100 SL1.5 TIEMPO20",
+  "train": {
+   "n": 496,
+   "r": 316.4,
+   "r_op": 0.638,
+   "wr": 41.3,
+   "dd": 28.0,
+   "gana_momento_azar": 20,
+   "momento_azar_r_op": 0.315
+  },
+  "val": {
+   "n": 93,
+   "r": 57.1,
+   "r_op": 0.614,
+   "wr": 41.9,
+   "dd": 13.8,
+   "gana_momento_azar": 20,
+   "momento_azar_r_op": 0.153
+  },
+  "test": {
+   "n": 92,
+   "r": 10.7,
+   "r_op": 0.116,
+   "wr": 41.3,
+   "dd": 13.6,
+   "gana_momento_azar": 9,
+   "momento_azar_r_op": 0.135
+  },
+  "vecinos_test_positivos_pct": 87.5,
+  "aprobado": false
+ }
+}

@@ -1,0 +1,153 @@
+// ============================================================================
+// Donchian Channel Breakout — Estrategia D1 con Perfiles de Riesgo v2 (34 Activos)
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Donchian Breakout [Auto 34 Activos D1 — Risk v2]", overlay = true,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_dc_len    = input.int(10, "Periodo Donchian", minval = 5, maxval = 100, group = GRP_MAN)
+manual_ema_len   = input.int(50, "Periodo EMA Tendencia (0 = Sin EMA)", minval = 0, maxval = 200, group = GRP_MAN)
+manual_sl_mult   = input.float(2.0, "Multiplicador SL (xATR)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_tp_mult   = input.float(3.0, "Multiplicador TP (xATR)", minval = 1.0, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_d = input.int(15, "Timeout en Días (0 = Sin Timeout)", minval = 0, maxval = 60, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+int   dc_p   = manual_dc_len
+int   ema_p  = manual_ema_len
+float sl_m   = manual_sl_mult
+float tp_m   = manual_tp_mult
+int   to_d   = manual_timeout_d
+string d_m   = manual_dir_mode
+
+if use_auto_profile
+        if is_sym("THETA")
+            dc_p := 12, ema_p := 0, sl_m := 2.0, tp_m := 2.5, to_d := 20, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("NEAR")
+            dc_p := 12, ema_p := 0, sl_m := 2.0, tp_m := 2.5, to_d := 15, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("ATOM")
+            dc_p := 12, ema_p := 0, sl_m := 2.0, tp_m := 2.5, to_d := 15, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("POL")
+            dc_p := 5, ema_p := 0, sl_m := 2.0, tp_m := 3.0, to_d := 10, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("DOGE")
+            dc_p := 20, ema_p := 50, sl_m := 2.5, tp_m := 3.0, to_d := 15, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("SOL")
+            dc_p := 5, ema_p := 20, sl_m := 2.0, tp_m := 2.5, to_d := 10, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("BTC")
+            dc_p := 5, ema_p := 100, sl_m := 2.5, tp_m := 3.0, to_d := 20, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("STX")
+            dc_p := 10, ema_p := 50, sl_m := 2.5, tp_m := 4.0, to_d := 15, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("SUI")
+            dc_p := 10, ema_p := 50, sl_m := 2.5, tp_m := 3.5, to_d := 15, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("INJ")
+            dc_p := 5, ema_p := 0, sl_m := 2.0, tp_m := 2.5, to_d := 15, d_m := "Solo LONGS"
+        else if is_sym("ETH")
+            dc_p := 10, ema_p := 20, sl_m := 2.5, tp_m := 3.0, to_d := 20, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("ADA")
+            dc_p := 15, ema_p := 20, sl_m := 2.0, tp_m := 2.5, to_d := 20, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("AAVE")
+            dc_p := 7, ema_p := 0, sl_m := 2.5, tp_m := 3.0, to_d := 5, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("BCH")
+            dc_p := 7, ema_p := 50, sl_m := 2.5, tp_m := 4.0, to_d := 15, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("XRP")
+            dc_p := 10, ema_p := 20, sl_m := 2.5, tp_m := 3.0, to_d := 10, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("BNB")
+            dc_p := 10, ema_p := 200, sl_m := 2.5, tp_m := 3.0, to_d := 15, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("ARB")
+            dc_p := 7, ema_p := 0, sl_m := 2.5, tp_m := 3.0, to_d := 10, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("RUNE")
+            dc_p := 7, ema_p := 100, sl_m := 2.5, tp_m := 3.0, to_d := 15, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("AVAX")
+            dc_p := 20, ema_p := 50, sl_m := 2.5, tp_m := 3.0, to_d := 10, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("RENDER")
+            dc_p := 10, ema_p := 20, sl_m := 1.5, tp_m := 2.0, to_d := 20, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("OP")
+            dc_p := 7, ema_p := 20, sl_m := 2.5, tp_m := 3.0, to_d := 10, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("UNI")
+            dc_p := 12, ema_p := 0, sl_m := 2.5, tp_m := 3.0, to_d := 20, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("ALGO")
+            dc_p := 12, ema_p := 100, sl_m := 1.5, tp_m := 2.0, to_d := 15, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("TAO")
+            dc_p := 10, ema_p := 20, sl_m := 2.5, tp_m := 3.0, to_d := 5, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("HBAR")
+            dc_p := 12, ema_p := 0, sl_m := 2.5, tp_m := 3.0, to_d := 20, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("LTC")
+            dc_p := 7, ema_p := 100, sl_m := 1.5, tp_m := 2.0, to_d := 5, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("DOT")
+            dc_p := 5, ema_p := 0, sl_m := 2.5, tp_m := 3.0, to_d := 15, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("MANA")
+            dc_p := 10, ema_p := 50, sl_m := 2.5, tp_m := 3.0, to_d := 10, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("DYDX")
+            dc_p := 10, ema_p := 200, sl_m := 1.5, tp_m := 2.0, to_d := 10, d_m := "Solo SHORTS"
+        else if is_sym("APT")
+            dc_p := 7, ema_p := 50, sl_m := 2.5, tp_m := 3.0, to_d := 5, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("SNX")
+            dc_p := 15, ema_p := 0, sl_m := 2.0, tp_m := 2.5, to_d := 10, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("LINK")
+            dc_p := 7, ema_p := 200, sl_m := 2.0, tp_m := 2.5, to_d := 10, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("SAND")
+            dc_p := 12, ema_p := 100, sl_m := 2.0, tp_m := 2.5, to_d := 10, d_m := "Solo SHORTS"
+        else if is_sym("FIL")
+            dc_p := 15, ema_p := 20, sl_m := 2.5, tp_m := 3.0, to_d := 5, d_m := "Ambos (Longs + Shorts)"
+
+dc_high = ta.highest(high[1], dc_p)
+dc_low  = ta.lowest(low[1], dc_p)
+ema_val = ema_p > 0 ? ta.ema(close, ema_p) : na
+atr_val = ta.atr(14)
+
+plot(dc_high, "Donchian High", color = color.green, linewidth = 1)
+plot(dc_low,  "Donchian Low",  color = color.red,   linewidth = 1)
+plot(ema_p > 0 ? ema_val : na, "EMA Tendencia", color = color.orange, linewidth = 2)
+
+trend_up = ema_p > 0 ? (close > ema_val) : true
+trend_dn = ema_p > 0 ? (close < ema_val) : true
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+long_sig  = allow_l and (high > dc_high) and trend_up and (strategy.position_size == 0)
+short_sig = allow_s and (low < dc_low)   and trend_dn and (strategy.position_size == 0)
+
+sl_dist = sl_m * atr_val
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+var float entry_atr = na
+
+if long_sig and valid_sl
+    entry_atr := atr_val
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("DC_Long", strategy.long, qty = qty_l)
+
+if short_sig and valid_sl
+    entry_atr := atr_val
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("DC_Short", strategy.short, qty = qty_s)
+
+if strategy.position_size > 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_val : entry_atr
+    strategy.exit("Exit_Long", "DC_Long", limit = avg_p + (tp_m * eff_atr), stop = avg_p - (sl_m * eff_atr))
+
+if strategy.position_size < 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_val : entry_atr
+    strategy.exit("Exit_Short", "DC_Short", limit = avg_p - (tp_m * eff_atr), stop = avg_p + (sl_m * eff_atr))
+
+if to_d > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_d)
+        strategy.close_all(comment = "TIMEOUT")

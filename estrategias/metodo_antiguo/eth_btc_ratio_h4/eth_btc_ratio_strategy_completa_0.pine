@@ -1,0 +1,120 @@
+// ============================================================================
+// ETH/BTC Ratio Mean Reversion — Bandas sobre el Ratio (H4) — REFERENCIA, NO VALIDADA
+// ============================================================================
+// ESTADO: DESCARTADA (0 de 3 ratios auditados alcanza VALIDADA, ver README.md y
+// monedas_validadas_y_descartadas.csv). Los 3 ratios (ETH/BTC, SOL/BTC, BNB/BTC)
+// tienen PF In-Sample < 1.0 en la mejor combinación de todo el grid — sin edge
+// ni siquiera en el propio periodo de entrenamiento. Este script se entrega como
+// REFERENCIA de implementación en Pine v6, NO como estrategia lista para operar
+// con capital real.
+//
+// LIMITACIÓN CONOCIDA — Pine Script vs backtest Python real:
+//   1. request.security() para el segundo símbolo (BTC) introduce riesgo de
+//      timestamps ligeramente desalineados si el exchange tiene huecos de datos
+//      distintos en cada símbolo (mitigado con lookahead=barmerge.lookahead_off).
+//   2. El backtest Python aproxima el rango intrabar del ratio como
+//      r_high = high_ETH/low_BTC y r_low = low_ETH/high_BTC (cotas conservadoras,
+//      nunca subestiman el rango real). Pine, al no poder cruzar high/low de dos
+//      símbolos distintos de forma nativa fila-a-fila con la misma garantía de
+//      alineación, usa únicamente el CIERRE del ratio (close_ETH/close_BTC) tanto
+//      para la señal como para la gestión de SL/TP — es decir, este Pine es una
+//      versión "close-only" más conservadora que el backtest Python (dispara SL/TP
+//      un poco más tarde que la aproximación intrabar). Diferencia documentada, no
+//      oculta.
+//   3. Al no haber NINGÚN ratio VALIDADA, no existe "Perfil Óptimo Automático":
+//      este script solo opera en MODO MANUAL, con los parámetros IS-only del
+//      ratio ETH/BTC (el menos malo del grid, aun así DESCARTADA en Risk Filter v2
+//      con PF_IS=0.37). Usar solo con fines de estudio.
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("ETH-BTC Ratio Mean Reversion [REFERENCIA — NO VALIDADA]", overlay = false,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+// ── Advertencia visible en el gráfico ──────────────────────────────────────
+var string WARN = "⚠️ DESCARTADA (Risk Filter v2 — IS PF<1.0) — Referencia únicamente, NO operar con capital real"
+if barstate.islast
+    label.new(bar_index, high, WARN, style = label.style_label_down, color = color.new(color.red, 0), textcolor = color.white)
+
+// ── Inputs (solo modo manual — no hay perfil auto validado) ───────────────
+n_win     = input.int(60, "Ventana Media/Desv. Ratio (barras H4)", minval = 10, maxval = 200)
+k_bands   = input.float(1.5, "Multiplicador Bandas (x Desv. Estándar)", minval = 0.5, maxval = 4.0, step = 0.1)
+sl_extra  = input.float(1.5, "SL Extra (x Desv. Estándar adicional)", minval = 0.25, maxval = 4.0, step = 0.25)
+max_bars  = input.int(12, "Máx Barras H4 en Posición (Timeout)", minval = 1, maxval = 40)
+risk_pct_equity = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1)
+
+// ── Detección de activo: este script está pensado para graficarse sobre ETHUSDT ──
+base_sym = str.upper(syminfo.basecurrency)
+if base_sym != "ETH"
+    runtime.error("Este script está calibrado para graficarse sobre ETHUSDT (activo operado en el numerador). Ábralo en el gráfico de ETH/USDT.")
+
+// ── Precio del segundo símbolo (BTC), sin repintado ────────────────────────
+btc_close = request.security("BINANCE:BTCUSDT", timeframe.period, close, lookahead = barmerge.lookahead_off)
+
+ratio = close / btc_close
+mid   = ta.sma(ratio, n_win)
+stdv  = ta.stdev(ratio, n_win)
+upper = mid + k_bands * stdv
+lower = mid - k_bands * stdv
+
+plot(ratio, title = "Ratio ETH/BTC", color = color.blue)
+plot(mid, title = "Media", color = color.gray)
+plot(upper, title = "Banda Superior", color = color.red)
+plot(lower, title = "Banda Inferior", color = color.green)
+
+// ── Señales: confirmación de reversión al CIERRE (sin lookahead) ──────────
+long_signal  = ratio[1] < lower[1] and ratio > lower
+short_signal = ratio[1] > upper[1] and ratio < upper
+
+var float sl_price = na
+var float tp_price = na
+
+if strategy.position_size == 0
+    if long_signal and not na(stdv) and stdv > 0
+        sl_price := close - sl_extra * stdv * close  // stdv está en unidades de ratio; se escala a precio ETH vía close
+        tp_price := mid
+        risk_ratio = sl_extra * stdv
+        qty = risk_ratio > 0 ? strategy.equity * (risk_pct_equity / 100.0) / (risk_ratio * close) : 0.0
+        if qty > 0
+            strategy.entry("Long ETH (ratio bajo vs BTC)", strategy.long, qty = qty)
+    else if short_signal and not na(stdv) and stdv > 0
+        sl_price := close + sl_extra * stdv * close
+        tp_price := mid
+        risk_ratio = sl_extra * stdv
+        qty = risk_ratio > 0 ? strategy.equity * (risk_pct_equity / 100.0) / (risk_ratio * close) : 0.0
+        if qty > 0
+            strategy.entry("Short ETH (ratio alto vs BTC)", strategy.short, qty = qty)
+
+// ── Salidas ancladas al precio real de ejecución (position_avg_price) ─────
+// NOTA: sl_price/tp_price se definieron en unidades de RATIO trasladadas aproximadamente a
+// precio de ETH (multiplicando por close en el momento de la señal); es una aproximación
+// razonable dado que Pine no puede operar directamente "en unidades de ratio" sobre un solo
+// símbolo del gráfico. Documentado como limitación de segundo orden frente al backtest Python
+// (que sí opera nativamente en unidades de ratio).
+if strategy.position_size > 0
+    sl_dist = strategy.position_avg_price - sl_price
+    if sl_dist > 0 and sl_dist <= close * 0.25
+        strategy.exit("Salida Long", "Long ETH (ratio bajo vs BTC)",
+                       stop = strategy.position_avg_price - sl_dist,
+                       limit = na)
+if strategy.position_size < 0
+    sl_dist = sl_price - strategy.position_avg_price
+    if sl_dist > 0 and sl_dist <= close * 0.25
+        strategy.exit("Salida Short", "Short ETH (ratio alto vs BTC)",
+                       stop = strategy.position_avg_price + sl_dist,
+                       limit = na)
+
+// ── Timeout ─────────────────────────────────────────────────────────────
+var int bars_in_trade = 0
+if strategy.position_size != 0
+    bars_in_trade += 1
+    if bars_in_trade >= max_bars
+        strategy.close_all("Timeout")
+        bars_in_trade := 0
+else
+    bars_in_trade := 0

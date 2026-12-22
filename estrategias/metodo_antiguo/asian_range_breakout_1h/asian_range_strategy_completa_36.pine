@@ -1,0 +1,180 @@
+// ============================================================================
+// Asian Range Breakout — Estrategia H1 con Perfiles de Riesgo v2 (35 Activos)
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Asian Range Breakout [Auto 35 Activos H1 — Risk v2]", overlay = true,
+         initial_capital = 10000,
+         commission_type = strategy.commission.percent,
+         commission_value = 0.08,
+         calc_on_every_tick = true,
+         process_orders_on_close = true,
+         pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto-Detección está desactivada)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode     = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_asia_start   = input.int(22, "Inicio Rango Asiático (Hora UTC)", minval = 0, maxval = 23, group = GRP_MAN)
+manual_asia_end     = input.int(2,  "Fin Rango Asiático (Hora UTC)",    minval = 0, maxval = 23, group = GRP_MAN)
+manual_entry_start  = input.int(7,  "Inicio Ventana Entrada (UTC)",     minval = 0, maxval = 23, group = GRP_MAN)
+manual_entry_end    = input.int(20, "Fin Ventana Entrada (UTC)",        minval = 0, maxval = 23, group = GRP_MAN)
+manual_ema_len      = input.int(100, "Periodo EMA (0 = Sin EMA)",       minval = 0, maxval = 300, group = GRP_MAN)
+manual_tp_mult      = input.float(3.0, "Multiplicador TP (x Rango Asiático)", minval = 0.5, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_bars = input.int(0, "Timeout en Barras H1 (0 = Sin Timeout)", minval = 0, maxval = 100, group = GRP_MAN)
+risk_pct_equity     = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+int   a_start = manual_asia_start
+int   a_end   = manual_asia_end
+int   e_start = manual_entry_start
+int   e_end   = manual_entry_end
+int   ema_p   = manual_ema_len
+float tp_m    = manual_tp_mult
+int   to_b    = manual_timeout_bars
+string d_mode = manual_dir_mode
+
+if use_auto_profile
+        if is_sym("DYDX")
+            a_start := 0, a_end := 6, e_start := 7, e_end := 20, ema_p := 200, tp_m := 2.5, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("DOT")
+            a_start := 22, a_end := 2, e_start := 8, e_end := 18, ema_p := 100, tp_m := 3.5, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("BNB")
+            a_start := 0, a_end := 6, e_start := 7, e_end := 20, ema_p := 100, tp_m := 4.0, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("NEAR")
+            a_start := 22, a_end := 2, e_start := 8, e_end := 18, ema_p := 100, tp_m := 4.0, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("UNI")
+            a_start := 0, a_end := 8, e_start := 7, e_end := 20, ema_p := 50, tp_m := 3.5, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("LINK")
+            a_start := 0, a_end := 6, e_start := 8, e_end := 18, ema_p := 100, tp_m := 4.0, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("SHIB")
+            a_start := 22, a_end := 2, e_start := 8, e_end := 18, ema_p := 50, tp_m := 4.0, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("HBAR")
+            a_start := 0, a_end := 6, e_start := 7, e_end := 20, ema_p := 50, tp_m := 2.5, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("ETH")
+            a_start := 22, a_end := 2, e_start := 8, e_end := 18, ema_p := 50, tp_m := 4.0, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("INJ")
+            a_start := 0, a_end := 8, e_start := 7, e_end := 20, ema_p := 200, tp_m := 2.0, to_b := 24, d_mode := "Solo LONGS"
+        else if is_sym("NEO")
+            a_start := 0, a_end := 8, e_start := 7, e_end := 20, ema_p := 0, tp_m := 3.0, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("POL")
+            a_start := 0, a_end := 8, e_start := 8, e_end := 18, ema_p := 100, tp_m := 1.5, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("LTC")
+            a_start := 22, a_end := 2, e_start := 8, e_end := 18, ema_p := 0, tp_m := 4.0, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("SAND")
+            a_start := 22, a_end := 2, e_start := 7, e_end := 20, ema_p := 100, tp_m := 1.5, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("SNX")
+            a_start := 22, a_end := 2, e_start := 8, e_end := 18, ema_p := 0, tp_m := 3.5, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("OP")
+            a_start := 22, a_end := 2, e_start := 7, e_end := 20, ema_p := 50, tp_m := 2.5, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("THETA")
+            a_start := 22, a_end := 2, e_start := 7, e_end := 20, ema_p := 50, tp_m := 4.0, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("ADA")
+            a_start := 0, a_end := 8, e_start := 7, e_end := 20, ema_p := 200, tp_m := 1.5, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("SOL")
+            a_start := 22, a_end := 2, e_start := 7, e_end := 20, ema_p := 100, tp_m := 4.0, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("FIL")
+            a_start := 22, a_end := 2, e_start := 7, e_end := 20, ema_p := 50, tp_m := 2.5, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("STX")
+            a_start := 0, a_end := 8, e_start := 7, e_end := 20, ema_p := 50, tp_m := 3.0, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("AVAX")
+            a_start := 0, a_end := 8, e_start := 7, e_end := 20, ema_p := 50, tp_m := 1.5, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("SUI")
+            a_start := 22, a_end := 2, e_start := 7, e_end := 20, ema_p := 200, tp_m := 2.0, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("AAVE")
+            a_start := 22, a_end := 2, e_start := 7, e_end := 20, ema_p := 100, tp_m := 4.0, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("ATOM")
+            a_start := 0, a_end := 6, e_start := 7, e_end := 20, ema_p := 100, tp_m := 1.5, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("TAO")
+            a_start := 22, a_end := 2, e_start := 7, e_end := 20, ema_p := 100, tp_m := 2.5, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("RUNE")
+            a_start := 0, a_end := 8, e_start := 8, e_end := 18, ema_p := 50, tp_m := 3.5, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("DOGE")
+            a_start := 22, a_end := 2, e_start := 7, e_end := 20, ema_p := 200, tp_m := 2.5, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("XRP")
+            a_start := 22, a_end := 2, e_start := 8, e_end := 18, ema_p := 0, tp_m := 3.0, to_b := 0, d_mode := "Ambos (Longs + Shorts)"
+        else if is_sym("ARB")
+            a_start := 0, a_end := 6, e_start := 8, e_end := 18, ema_p := 200, tp_m := 1.5, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("MANA")
+            a_start := 22, a_end := 2, e_start := 8, e_end := 18, ema_p := 200, tp_m := 3.5, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("RENDER")
+            a_start := 22, a_end := 2, e_start := 7, e_end := 20, ema_p := 100, tp_m := 4.0, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("BCH")
+            a_start := 0, a_end := 6, e_start := 8, e_end := 18, ema_p := 50, tp_m := 1.5, to_b := 8, d_mode := "Solo SHORTS"
+        else if is_sym("ALGO")
+            a_start := 0, a_end := 8, e_start := 7, e_end := 20, ema_p := 100, tp_m := 2.0, to_b := 0, d_mode := "Solo SHORTS"
+        else if is_sym("HYPE")
+            a_start := 22, a_end := 2, e_start := 7, e_end := 20, ema_p := 0, tp_m := 1.5, to_b := 0, d_mode := "Solo LONGS"
+
+cur_h = hour(time, "UTC")
+cur_d = dayofmonth(time, "UTC")
+
+is_asia_bar = (a_start > a_end) ? (cur_h >= a_start or cur_h < a_end) : (cur_h >= a_start and cur_h < a_end)
+
+var float asia_high = na
+var float asia_low  = na
+var float range_size = na
+var int   last_trade_day = -1
+
+new_asia_session = is_asia_bar and not is_asia_bar[1]
+
+if new_asia_session
+    asia_high := high
+    asia_low  := low
+else if is_asia_bar
+    asia_high := math.max(nz(asia_high, high), high)
+    asia_low  := math.min(nz(asia_low, low), low)
+
+if not is_asia_bar and is_asia_bar[1]
+    range_size := asia_high - asia_low
+
+ema_val  = ema_p > 0 ? ta.ema(close, ema_p) : na
+trend_up = ema_p > 0 ? (close > ema_val) : true
+trend_dn = ema_p > 0 ? (close < ema_val) : true
+
+plot(ema_p > 0 ? ema_val : na, "EMA Tendencia", color = color.orange, linewidth = 2)
+
+in_entry_window = (cur_h >= e_start and cur_h <= e_end)
+can_trade_today = (last_trade_day != cur_d)
+valid_range     = not na(asia_high) and not na(asia_low) and not na(range_size) and (range_size > 0)
+
+allow_l = (d_mode == "Solo LONGS" or d_mode == "Ambos (Longs + Shorts)")
+allow_s = (d_mode == "Solo SHORTS" or d_mode == "Ambos (Longs + Shorts)")
+
+raw_long  = in_entry_window and valid_range and can_trade_today and (high > asia_high) and trend_up and allow_l
+raw_short = in_entry_window and valid_range and can_trade_today and (low < asia_low)   and trend_dn and allow_s
+
+long_sig  = raw_long  and (strategy.position_size == 0)
+short_sig = raw_short and (strategy.position_size == 0)
+
+if long_sig
+    sl_p = asia_low
+    tp_p = close + (tp_m * range_size)
+    sl_dist = close - sl_p
+    valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+    if valid_sl
+        last_trade_day := cur_d
+        float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+        strategy.entry("Asian_Long", strategy.long, qty = qty_l)
+        strategy.exit("Exit_Long", "Asian_Long", limit = tp_p, stop = sl_p)
+
+if short_sig
+    sl_p = asia_high
+    tp_p = close - (tp_m * range_size)
+    sl_dist = sl_p - close
+    valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+    if valid_sl
+        last_trade_day := cur_d
+        float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+        strategy.entry("Asian_Short", strategy.short, qty = qty_s)
+        strategy.exit("Exit_Short", "Asian_Short", limit = tp_p, stop = sl_p)
+
+if to_b > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_b)
+        strategy.close_all(comment = "TIMEOUT")

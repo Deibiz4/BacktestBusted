@@ -1,0 +1,93 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Altcoin Rotation Strategy (Momentum) (D1) [3 Validadas]", overlay=true, calc_on_every_tick=true, process_orders_on_close=true)
+
+// ============================================================================
+// ESTRATEGIA CUANTITATIVA: ALTCOIN ROTATION MOMENTUM (D1)
+// Monedas Validadas (Risk Filter v2): ETH, LINK, ARB
+// ============================================================================
+
+string sym = syminfo.basecurrency
+
+var int lb_days   = 14
+var float top_pctl = 0.80
+var float bot_pctl = 0.20
+var float sl_m     = 2.5
+var float tp_m     = 3.5
+var int to_days    = 5
+var string d_mode  = "Ambos (Longs + Shorts)"
+
+if sym == "ETH"
+    lb_days  := 14
+    top_pctl := 0.80
+    bot_pctl := 0.20
+    sl_m     := 2.5
+    tp_m     := 3.5
+    to_days  := 5
+    d_mode   := "Ambos (Longs + Shorts)"
+else if sym == "LINK"
+    lb_days  := 30
+    top_pctl := 0.80
+    bot_pctl := 0.15
+    sl_m     := 2.5
+    tp_m     := 2.5
+    to_days  := 5
+    d_mode   := "Ambos (Longs + Shorts)"
+else if sym == "ARB"
+    lb_days  := 7
+    top_pctl := 0.80
+    bot_pctl := 0.20
+    sl_m     := 2.5
+    tp_m     := 2.5
+    to_days  := 5
+    d_mode   := "Ambos (Longs + Shorts)"
+
+// Proxy de Momentum relativo: Rendimiento del activo vs media de mercado
+close_btc = request.security("BINANCE:BTCUSDT", "D", close)
+close_eth = request.security("BINANCE:ETHUSDT", "D", close)
+close_sol = request.security("BINANCE:SOLUSDT", "D", close)
+
+float sym_ret = ta.change(close, lb_days) / close[lb_days]
+float btc_ret = ta.change(close_btc, lb_days) / close_btc[lb_days]
+float eth_ret = ta.change(close_eth, lb_days) / close_eth[lb_days]
+float sol_ret = ta.change(close_sol, lb_days) / close_sol[lb_days]
+
+float market_avg_ret = (btc_ret + eth_ret + sol_ret) / 3.0
+
+bool is_top_momentum = sym_ret > market_avg_ret * 1.05
+bool is_bot_momentum = sym_ret < market_avg_ret * 0.95
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+allow_l = (d_mode == "Solo LONGS" or d_mode == "Ambos (Longs + Shorts)")
+allow_s = (d_mode == "Solo SHORTS" or d_mode == "Ambos (Longs + Shorts)")
+
+long_sig  = is_top_momentum and allow_l and (strategy.position_size == 0) and valid_sl
+short_sig = is_bot_momentum and allow_s and (strategy.position_size == 0) and valid_sl
+
+var float entry_atr = na
+
+if long_sig
+    entry_atr := atr_v
+    strategy.entry("Long", strategy.long)
+
+if short_sig
+    entry_atr := atr_v
+    strategy.entry("Short", strategy.short)
+
+if strategy.position_size > 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_v : entry_atr
+    strategy.exit("Exit_Long", "Long", limit = avg_p + tp_m * eff_atr, stop = avg_p - sl_m * eff_atr)
+
+if strategy.position_size < 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_v : entry_atr
+    strategy.exit("Exit_Short", "Short", limit = avg_p - tp_m * eff_atr, stop = avg_p + sl_m * eff_atr)
+
+if to_days > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_days)
+        strategy.close_all(comment = "TIMEOUT")

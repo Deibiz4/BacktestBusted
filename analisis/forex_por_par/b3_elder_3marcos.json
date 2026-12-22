@@ -1,0 +1,182 @@
+{
+ "clave": "b3_elder_3marcos",
+ "estrategia": "Triple pantalla de Elder con 3 marcos reales (1D + 4H + 1H)",
+ "pares_elegidos": {
+  "EURUSD": "1H os=25 SL2.0/TP4.0",
+  "AUDUSD": "1H os=25 SL1.5/TP3.0",
+  "EURJPY": "1H os=25 SL2.0/TP4.0",
+  "GBPUSD": "1H os=30 SL1.5/TP3.0"
+ },
+ "n_pares": 4,
+ "tramos": {
+  "train": {
+   "n": 885,
+   "r": 89.33,
+   "r_op": 0.1009,
+   "wr": 39.2,
+   "pf": 1.16,
+   "dd": 27.17,
+   "racha": 10,
+   "calmar": 3.29,
+   "azar_r_op": -0.0484,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 83,
+   "r": 10.92,
+   "r_op": 0.1315,
+   "wr": 39.8,
+   "pf": 1.21,
+   "dd": 14.94,
+   "racha": 9,
+   "calmar": 0.73,
+   "azar_r_op": -0.0699,
+   "gana_al_azar": 20
+  },
+  "test": {
+   "n": 75,
+   "r": 17.13,
+   "r_op": 0.2283,
+   "wr": 45.3,
+   "pf": 1.4,
+   "dd": 7.47,
+   "racha": 5,
+   "calmar": 2.29,
+   "azar_r_op": -0.1142,
+   "gana_al_azar": 20
+  }
+ },
+ "segunda_test_r": 15.41,
+ "anios_train_positivos": "5/9",
+ "aprobada": true,
+ "por_par": {
+  "EURUSD": {
+   "train": {
+    "n": 162,
+    "r": 54.29,
+    "r_op": 0.3351,
+    "wr": 48.1,
+    "pf": 1.63,
+    "dd": 7.57,
+    "racha": 7,
+    "calmar": 7.17
+   },
+   "val": {
+    "n": 12,
+    "r": 1.53,
+    "r_op": 0.1278,
+    "wr": 41.7,
+    "pf": 1.21,
+    "dd": 3.08,
+    "racha": 3,
+    "calmar": 0.5
+   },
+   "test": {
+    "n": 11,
+    "r": 2.49,
+    "r_op": 0.2261,
+    "wr": 45.5,
+    "pf": 1.4,
+    "dd": 3.11,
+    "racha": 4,
+    "calmar": 0.8
+   }
+  },
+  "AUDUSD": {
+   "train": {
+    "n": 246,
+    "r": 9.8,
+    "r_op": 0.0399,
+    "wr": 36.2,
+    "pf": 1.06,
+    "dd": 30.11,
+    "racha": 14,
+    "calmar": 0.33
+   },
+   "val": {
+    "n": 20,
+    "r": -2.96,
+    "r_op": -0.1479,
+    "wr": 30.0,
+    "pf": 0.8,
+    "dd": 7.52,
+    "racha": 8,
+    "calmar": -0.39
+   },
+   "test": {
+    "n": 18,
+    "r": -2.13,
+    "r_op": -0.1182,
+    "wr": 33.3,
+    "pf": 0.83,
+    "dd": 5.55,
+    "racha": 4,
+    "calmar": -0.38
+   }
+  },
+  "EURJPY": {
+   "train": {
+    "n": 188,
+    "r": 6.67,
+    "r_op": 0.0355,
+    "wr": 38.8,
+    "pf": 1.06,
+    "dd": 21.97,
+    "racha": 6,
+    "calmar": 0.3
+   },
+   "val": {
+    "n": 19,
+    "r": 9.6,
+    "r_op": 0.5055,
+    "wr": 52.6,
+    "pf": 2.03,
+    "dd": 4.22,
+    "racha": 4,
+    "calmar": 2.28
+   },
+   "test": {
+    "n": 27,
+    "r": 11.22,
+    "r_op": 0.4156,
+    "wr": 51.9,
+    "pf": 1.83,
+    "dd": 3.19,
+    "racha": 3,
+    "calmar": 3.52
+   }
+  },
+  "GBPUSD": {
+   "train": {
+    "n": 289,
+    "r": 18.57,
+    "r_op": 0.0642,
+    "wr": 37.0,
+    "pf": 1.1,
+    "dd": 15.6,
+    "racha": 9,
+    "calmar": 1.19
+   },
+   "val": {
+    "n": 32,
+    "r": 2.74,
+    "r_op": 0.0855,
+    "wr": 37.5,
+    "pf": 1.13,
+    "dd": 4.27,
+    "racha": 4,
+    "calmar": 0.64
+   },
+   "test": {
+    "n": 19,
+    "r": 5.54,
+    "r_op": 0.2918,
+    "wr": 47.4,
+    "pf": 1.53,
+    "dd": 4.24,
+    "racha": 4,
+    "calmar": 1.31
+   }
+  }
+ }
+}

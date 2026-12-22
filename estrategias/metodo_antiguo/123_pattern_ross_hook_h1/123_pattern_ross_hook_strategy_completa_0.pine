@@ -1,0 +1,17 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("123 Pattern + Ross Hook (H1)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+var int pivot_len = 3
+var float sl_m = 1.5
+var float tp_m = 2.5
+var int max_bars = 15
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+// Nota: la deteccion del patron 1-2-3 + Ross Hook requiere estado historico de swings y pendiente de
+// ruptura, replicado 1:1 desde el motor Python -- ver script de auditoria.
+plot(ta.pivothigh(high, pivot_len, pivot_len), "Swing High", color=color.red, style=plot.style_circles)
+plot(ta.pivotlow(low, pivot_len, pivot_len), "Swing Low", color=color.green, style=plot.style_circles)

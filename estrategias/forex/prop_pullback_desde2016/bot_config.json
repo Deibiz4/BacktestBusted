@@ -1,0 +1,96 @@
+{
+ "strategy_name": "Prop: Pullback a EMA20 en tendencia EMA50/200 (4H) — forex",
+ "timeframe": "FX4H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "sl": 2.0,
+  "tp": 4.0,
+  "velas": 50
+ },
+ "configuracion_elegida": "FX4H SL2.0/TP4.0",
+ "resultados": {
+  "train": {
+   "n": 2658,
+   "r": -71.31,
+   "r_op": -0.0268,
+   "wr": 35.0,
+   "pf": 0.96,
+   "dd": 109.08,
+   "racha": 27,
+   "calmar": -0.65,
+   "azar_r_op": 0.0151,
+   "gana_al_azar": 0
+  },
+  "val": {
+   "n": 288,
+   "r": -4.93,
+   "r_op": -0.0171,
+   "wr": 35.4,
+   "pf": 0.97,
+   "dd": 30.89,
+   "racha": 15,
+   "calmar": -0.16,
+   "azar_r_op": 0.0514,
+   "gana_al_azar": 2
+  },
+  "test": {
+   "n": 270,
+   "r": -15.33,
+   "r_op": -0.0568,
+   "wr": 34.1,
+   "pf": 0.91,
+   "dd": 41.17,
+   "racha": 14,
+   "calmar": -0.37,
+   "azar_r_op": 0.0321,
+   "gana_al_azar": 2
+  }
+ },
+ "vecinos_test_positivos_pct": 0,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "AUDUSD",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "EURGBP",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "EURJPY",
+   "estado_oos": "DESCARTADA (Racha de Pérdidas > 6)"
+  },
+  {
+   "symbol": "EURUSD",
+   "estado_oos": "VALIDADA (Robusta — Risk Filter v2.1)"
+  },
+  {
+   "symbol": "GBPJPY",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "GBPUSD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "NZDUSD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "USDCAD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "USDCHF",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "USDJPY",
+   "estado_oos": "VALIDADA (Robusta — Risk Filter v2.1)"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "CCI125_VOLUME_SURGE",
+  "timeframe": "1h",
+  "status": "DISABLED",
+  "coins": []
+}

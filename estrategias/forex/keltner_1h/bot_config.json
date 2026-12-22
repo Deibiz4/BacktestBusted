@@ -1,0 +1,95 @@
+{
+ "strategy_name": "Keltner 1H (reglas de cripto) — forex",
+ "timeframe": "FX1H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "sl": 2.0,
+  "tp": 6.0
+ },
+ "configuracion_elegida": "FX1H SL2.0/TP6.0",
+ "resultados": {
+  "train": {
+   "n": 9663,
+   "r": 310.13,
+   "r_op": 0.0321,
+   "wr": 26.5,
+   "pf": 1.04,
+   "dd": 127.7,
+   "racha": 34,
+   "calmar": 2.43,
+   "azar_r_op": -0.0051,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 535,
+   "r": -20.86,
+   "r_op": -0.039,
+   "wr": 24.9,
+   "pf": 0.95,
+   "dd": 35.02,
+   "racha": 19,
+   "calmar": -0.6,
+   "azar_r_op": -0.0283,
+   "gana_al_azar": 9
+  },
+  "test": {
+   "n": 500,
+   "r": -31.75,
+   "r_op": -0.0635,
+   "wr": 24.4,
+   "pf": 0.92,
+   "dd": 65.11,
+   "racha": 25,
+   "calmar": -0.49,
+   "azar_r_op": -0.0556,
+   "gana_al_azar": 10
+  }
+ },
+ "vecinos_test_positivos_pct": 0,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "AUDUSD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "EURGBP",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "EURJPY",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "EURUSD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "GBPJPY",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "GBPUSD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "NZDUSD",
+   "estado_oos": "DESCARTADA / EN OBSERVACIÓN (Drawdown Excesivo > 8R)"
+  },
+  {
+   "symbol": "USDCAD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "USDCHF",
+   "estado_oos": "DESCARTADA (Win Rate Bajo < 38%)"
+  },
+  {
+   "symbol": "USDJPY",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  }
+ ]
+}

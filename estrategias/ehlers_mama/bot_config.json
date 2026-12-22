@@ -1,0 +1,142 @@
+{
+ "strategy_name": "MAMA / FAMA — John Ehlers (4H y D1)",
+ "timeframe": "1D",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "rapido": 0.3
+ },
+ "configuracion_elegida": "1D rapido=0.3",
+ "resultados": {
+  "train": {
+   "n": 193,
+   "r": 1104.24,
+   "r_op": 5.7214,
+   "wr": 39.4,
+   "pf": 16.72,
+   "dd": 12.26,
+   "racha": 13,
+   "calmar": 90.03,
+   "azar_r_op": 2.9654,
+   "gana_al_azar": 15
+  },
+  "val": {
+   "n": 53,
+   "r": 11.47,
+   "r_op": 0.2164,
+   "wr": 22.6,
+   "pf": 1.45,
+   "dd": 16.89,
+   "racha": 10,
+   "calmar": 0.68,
+   "azar_r_op": 0.187,
+   "gana_al_azar": 13
+  },
+  "test": {
+   "n": 38,
+   "r": 7.63,
+   "r_op": 0.2009,
+   "wr": 39.5,
+   "pf": 1.55,
+   "dd": 6.66,
+   "racha": 7,
+   "calmar": 1.15,
+   "azar_r_op": 0.1026,
+   "gana_al_azar": 14
+  }
+ },
+ "vecinos_test_positivos_pct": 67,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "ADA",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "APT",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ATOM",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "AVAX",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "BCH",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "BNB",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "BTC",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "DOGE",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "DOT",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "DYDX",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ETH",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "FIL",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "LINK",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "LTC",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "RENDER",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "RUNE",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SOL",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "STX",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SUI",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "TAO",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "UNI",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "XRP",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  }
+ ],
+ "status": "DISABLED"
+}

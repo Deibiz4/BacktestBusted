@@ -1,0 +1,52 @@
+﻿Moneda,Estado,Dirección,CCI Config,Filtro EMA,Multiplicador SL,Multiplicador TP,Gestión Salida,OOS Trades (12m),OOS WR (%),OOS PF,OOS PnL (R),OOS MaxDD (R),OOS MaxStreak,OOS Calmar,Veredicto
+INJ,"DESCARTADA 2026-10-01 (OOS PF 0.936 n=61, no supera PF>=1.15)",Solo LONGS,"CCI(40, 125)",EMA(200),1.5,5.0,Sin Timeout (parcial 50% al 67%),61,27.9,0.936,-2.89,16.57,9,-0.17,DESCARTADA
+BTC,"DESCARTADA 2026-10-01 (OOS PF 1.091 n=99, no supera PF>=1.15)",Ambos (Longs + Shorts),"CCI(30, 200)",EMA(200),1.5,5.0,Sin Timeout (parcial 50% al 67%),99,36.4,1.091,6.01,10.86,8,0.55,DESCARTADA
+ADA,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.233 n=115)",Ambos (Longs + Shorts),"CCI(40, 175)",Sin EMA,1.5,5.0,Sin Timeout (parcial 50% al 67%),115,34.8,1.233,18.0,14.0,11,1.29,"PASADO (OOS 2024-2026, R corregido)"
+LINK,"DESCARTADA 2026-10-01 (OOS PF 0.721 n=99, no supera PF>=1.15)",Solo LONGS,"CCI(30, 125)",EMA(100),1.5,5.0,Sin Timeout (parcial 50% al 67%),99,26.3,0.721,-20.91,25.87,8,-0.81,DESCARTADA
+NEO,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.774 n=42)",Solo SHORTS,"CCI(50, 200)",Sin EMA,1.5,5.0,Sin Timeout (parcial 50% al 67%),42,47.6,1.774,17.44,4.08,4,4.27,"PASADO (OOS 2024-2026, R corregido)"
+ETH,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.191 n=122)",Ambos (Longs + Shorts),"CCI(40, 125)",EMA(200),1.5,5.0,Sin Timeout (parcial 50% al 67%),122,36.9,1.191,15.29,15.9,9,0.96,"PASADO (OOS 2024-2026, R corregido)"
+SAND,"DESCARTADA 2026-10-01 (OOS PF 0.894 n=92, no supera PF>=1.15)",Ambos (Longs + Shorts),"CCI(50, 150)",EMA(200),2.0,5.0,Sin Timeout (parcial 50% al 67%),92,37.0,0.894,-6.29,12.44,6,-0.51,DESCARTADA
+XRP,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.424 n=51)",Solo LONGS,"CCI(40, 200)",EMA(100),2.0,5.0,Sin Timeout (parcial 50% al 67%),51,45.1,1.424,12.21,7.25,7,1.68,"PASADO (OOS 2024-2026, R corregido)"
+DOGE,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.687 n=109)",Ambos (Longs + Shorts),"CCI(40, 175)",Sin EMA,1.5,5.0,Sin Timeout (parcial 50% al 67%),109,42.2,1.687,44.53,9.87,8,4.51,"PASADO (OOS 2024-2026, R corregido)"
+NEAR,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.156 n=87)",Ambos (Longs + Shorts),"CCI(50, 175)",EMA(200),1.5,5.0,Sin Timeout (parcial 50% al 67%),87,35.6,1.156,8.94,8.64,6,1.03,"PASADO (OOS 2024-2026, R corregido)"
+SOL,"DESCARTADA 2026-10-01 (OOS PF 0.94 n=137, no supera PF>=1.15)",Ambos (Longs + Shorts),"CCI(30, 100)",EMA(50),2.0,5.0,Sin Timeout (parcial 50% al 67%),137,37.2,0.94,-5.23,13.97,6,-0.37,DESCARTADA
+AVAX,"DESCARTADA 2026-10-01 (OOS PF 0.91 n=72, no supera PF>=1.15)",Solo LONGS,"CCI(30, 100)",EMA(200),1.5,5.0,Sin Timeout (parcial 50% al 67%),72,27.8,0.91,-4.78,14.12,8,-0.34,DESCARTADA
+FIL,"DESCARTADA 2026-10-01 (OOS PF 1.121 n=89, no supera PF>=1.15)",Solo SHORTS,"CCI(20, 125)",EMA(200),1.5,5.0,Sin Timeout (parcial 50% al 67%),89,33.7,1.121,7.28,11.81,8,0.62,DESCARTADA
+MANA,"DESCARTADA 2026-10-01 (OOS PF 1.04 n=35, no supera PF>=1.15)",Solo SHORTS,"CCI(50, 200)",EMA(200),1.5,5.0,Sin Timeout (parcial 50% al 67%),35,34.3,1.04,0.95,14.39,7,0.07,DESCARTADA
+BNB,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.171 n=113)",Solo LONGS,"CCI(20, 125)",EMA(50),1.5,5.0,Sin Timeout (parcial 50% al 67%),113,34.5,1.171,13.23,13.44,10,0.98,"PASADO (OOS 2024-2026, R corregido)"
+LTC,"DESCARTADA 2026-10-01 (OOS PF 1.135 n=87, no supera PF>=1.15)",Ambos (Longs + Shorts),"CCI(50, 175)",EMA(200),1.5,5.0,Sin Timeout (parcial 50% al 67%),87,35.6,1.135,7.82,11.3,6,0.69,DESCARTADA
+POL,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.586 n=113)",Ambos (Longs + Shorts),"CCI(30, 175)",EMA(200),1.5,3.0,Sin Timeout (parcial 50% al 67%),113,53.1,1.586,31.97,12.67,8,2.52,"PASADO (OOS 2024-2026, R corregido)"
+DOT,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.347 n=73)",Ambos (Longs + Shorts),"CCI(40, 200)",EMA(200),1.5,5.0,Sin Timeout (parcial 50% al 67%),73,37.0,1.347,16.38,11.7,7,1.4,"PASADO (OOS 2024-2026, R corregido)"
+SHIB,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.425 n=56)",Solo SHORTS,"CCI(40, 175)",EMA(100),1.5,5.0,Sin Timeout (parcial 50% al 67%),56,41.1,1.425,14.39,7.17,7,2.01,"PASADO (OOS 2024-2026, R corregido)"
+THETA,"DESCARTADA 2026-10-01 (OOS PF 0.972 n=56, no supera PF>=1.15)",Solo LONGS,"CCI(40, 100)",EMA(200),1.5,5.0,Sin Timeout (parcial 50% al 67%),56,30.4,0.972,-1.1,9.11,8,-0.12,DESCARTADA
+RENDER,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.339 n=117)",Ambos (Longs + Shorts),"CCI(40, 150)",EMA(200),1.5,3.0,Sin Timeout (parcial 50% al 67%),117,48.7,1.339,20.77,8.3,5,2.5,"PASADO (OOS 2024-2026, R corregido)"
+BCH,"DESCARTADA 2026-10-01 (OOS PF 0.969 n=83, no supera PF>=1.15)",Solo LONGS,"CCI(30, 100)",EMA(100),1.5,5.0,Sin Timeout (parcial 50% al 67%),83,30.1,0.969,-1.86,13.96,11,-0.13,DESCARTADA
+RUNE,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.264 n=62)",Solo LONGS,"CCI(40, 175)",Sin EMA,1.5,5.0,Sin Timeout (parcial 50% al 67%),62,35.5,1.264,10.83,15.73,14,0.69,"PASADO (OOS 2024-2026, R corregido)"
+OP,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.258 n=68)",Ambos (Longs + Shorts),"CCI(50, 175)",EMA(200),1.5,5.0,Sin Timeout (parcial 50% al 67%),68,41.2,1.258,10.54,9.63,9,1.09,"PASADO (OOS 2024-2026, R corregido)"
+STX,"DESCARTADA 2026-10-01 (OOS PF 1.071 n=71, no supera PF>=1.15)",Solo LONGS,"CCI(50, 125)",EMA(100),1.5,5.0,Sin Timeout (parcial 50% al 67%),71,32.4,1.071,3.5,9.38,7,0.37,DESCARTADA
+HBAR,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.374 n=65)",Solo LONGS,"CCI(20, 100)",EMA(200),1.5,3.5,Sin Timeout (parcial 50% al 67%),65,50.8,1.374,12.27,5.65,4,2.17,"PASADO (OOS 2024-2026, R corregido)"
+ATOM,"DESCARTADA 2026-10-01 (OOS PF 0.974 n=60, no supera PF>=1.15)",Solo LONGS,"CCI(40, 100)",EMA(100),2.5,5.0,Sin Timeout (parcial 50% al 67%),60,40.0,0.974,-0.92,11.21,10,-0.08,DESCARTADA
+APT,"DESCARTADA 2026-10-01 (OOS PF 0.752 n=87, no supera PF>=1.15)",Solo LONGS,"CCI(30, 125)",EMA(100),1.5,3.5,Sin Timeout (parcial 50% al 67%),87,32.2,0.752,-14.99,18.79,7,-0.8,DESCARTADA
+DYDX,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.647 n=73)",Solo SHORTS,"CCI(20, 175)",EMA(200),1.5,5.0,Sin Timeout (parcial 50% al 67%),73,43.8,1.647,27.06,5.94,3,4.55,"PASADO (OOS 2024-2026, R corregido)"
+UNI,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.245 n=58)",Solo SHORTS,"CCI(40, 150)",EMA(200),1.5,5.0,Sin Timeout (parcial 50% al 67%),58,36.2,1.245,9.29,6.16,6,1.51,"PASADO (OOS 2024-2026, R corregido)"
+AAVE,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.347 n=50)",Solo LONGS,"CCI(30, 175)",EMA(200),2.0,5.0,Sin Timeout (parcial 50% al 67%),50,48.0,1.347,9.19,9.57,6,0.96,"PASADO (OOS 2024-2026, R corregido)"
+ALGO,"DESCARTADA 2026-10-01 (OOS PF 0.991 n=118, no supera PF>=1.15)",Solo LONGS,"CCI(20, 125)",EMA(50),1.5,5.0,Sin Timeout (parcial 50% al 67%),118,31.4,0.991,-0.74,13.88,10,-0.05,DESCARTADA
+SNX,"DESCARTADA 2026-10-01 (OOS PF 0.97 n=106, no supera PF>=1.15)",Solo LONGS,"CCI(30, 100)",EMA(50),1.5,5.0,Sin Timeout (parcial 50% al 67%),106,33.0,0.97,-2.17,10.0,8,-0.22,DESCARTADA
+ARB,"VALIDADA 2026-10-01 (regenerada: R corregido, seleccion solo IS<2024, OOS 2024->2026 PF 1.254 n=158)",Ambos (Longs + Shorts),"CCI(50, 125)",EMA(100),1.5,3.5,Sin Timeout (parcial 50% al 67%),158,44.3,1.254,22.87,7.33,5,3.12,"PASADO (OOS 2024-2026, R corregido)"
+TAO,DESCARTADA 2026-10-01 (historial insuficiente (2024-04-11 -> IS 0 velas)),,,,,,,,,,,,,,DESCARTADA
+SUI,DESCARTADA 2026-10-01 (historial insuficiente (2023-05-03 -> IS 1455 velas)),,,,,,,,,,,,,,DESCARTADA
+RSR,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+IOTA,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+IMX,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+GALA,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+SEI,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+CYBER,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+FXS,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+POLYX,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+FET,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+AI,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+ZRO,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+SCR,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+MOODENG,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+ILV,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA
+BLUR,DESCARTADA 2026-10-01 (sin datos),,,,,,,,,,,,,,DESCARTADA

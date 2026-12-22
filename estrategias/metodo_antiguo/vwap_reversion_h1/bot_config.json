@@ -1,0 +1,29 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "VWAP_Institucional_Mean_Reversion_H1",
+  "timeframe": "1h",
+  "indicators": {
+    "vwap": "VWAP de sesi\u00f3n diaria (ancla 00:00 UTC, reset por d\u00eda); typical_price=(H+L+C)/3, cum_pv/cum_vol acumulado intra-sesi\u00f3n",
+    "bands": "VWAP \u00b1 k*stdev; stdev = sqrt(E[tp^2]-E[tp]^2) ponderada por volumen, acumulada intra-sesi\u00f3n (misma f\u00f3rmula que el indicador VWAP con bandas de TradingView)",
+    "atr": "ATR(14) RMA/Wilder (tr.ewm(alpha=1/14, adjust=False).mean())",
+    "trend_filter": "EMA(200) opcional por moneda (use_trend), a favor de tendencia (evita comprar el dip en tendencia bajista fuerte / vender el rally en alcista fuerte)",
+    "entry_signal": "LONG: low <= banda_inferior (toque/cruce) y close > banda_inferior (cierre de vuelta dentro). SHORT: sim\u00e9trico en banda_superior. Entrada al open de la barra siguiente al cierre de la se\u00f1al.",
+    "exit": "SL siempre por ATR14. TP parametrizable por moneda (tp_mode): 'atr' = nivel fijo Entrada\u2213tp_mult*ATR14; 'vwap' = din\u00e1mico, cierra cuando el precio vuelve a tocar el VWAP de la barra actual (la tesis de reversi\u00f3n a la media)."
+  },
+  "scan_interval_minutes": 60,
+  "commission_rate_side": 0.0008,
+  "audit_version": "v2_risk_filter_2026-08-28",
+  "metodologia": "Selecci\u00f3n de par\u00e1metros por moneda SOLO con m\u00e9tricas IS (hist\u00f3rico previo a los \u00faltimos 365 d\u00edas); OOS es prueba ciega genuina nunca vista por el optimizador. Filtro de Riesgo Institucional v2: N_OOS>=20, N_IS>=30, WR_OOS>=38%, MaxDD_OOS<=8R, MaxStreak_OOS<=6, Calmar_OOS>=1.5, PF_OOS>=1.10, PnL_OOS>0.",
+  "nota_notion": "Fila #33: 'VWAP Institucional en Crypto', H1, Mean Reversion. Veredicto Notion hist\u00f3rico: Descartada, sin script recuperado -- reconstruida desde cero sobre las 35 monedas del watchlist maestro.",
+  "total_monedas": 35,
+  "monedas_validadas_riskfilter": 0,
+  "monedas_breakeven": 0,
+  "monedas_muestra_insuficiente": 1,
+  "monedas_descartadas_riskfilter": 34,
+  "total_pnl_oos_validadas_r": 0,
+  "wr_medio_oos_validadas": 0.0,
+  "max_dd_medio_oos_validadas_r": 0.0,
+  "calmar_medio_oos_validadas": 0.0,
+  "coins": [],
+  "status": "DISABLED"
+}

@@ -1,0 +1,119 @@
+{
+ "strategy_name": "Pre-FOMC drift (1H)",
+ "timeframe": "1H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "variante": "48h",
+ "resultados": {
+  "24h": {
+   "BTC": {
+    "train": {
+     "n": 37,
+     "media_pct": 1.621,
+     "total_pct": 60.0,
+     "ganadoras": 70.3,
+     "azar_media_pct": 0.057,
+     "percentil": 99.8
+    },
+    "val": {
+     "n": 8,
+     "media_pct": 0.13,
+     "total_pct": 1.0,
+     "ganadoras": 50.0,
+     "azar_media_pct": -0.04,
+     "percentil": 58.0
+    },
+    "test": {
+     "n": 7,
+     "media_pct": -1.344,
+     "total_pct": -9.4,
+     "ganadoras": 28.6,
+     "azar_media_pct": -0.123,
+     "percentil": 5.6
+    }
+   },
+   "CESTA": {
+    "train": {
+     "n": 37,
+     "media_pct": 1.893,
+     "total_pct": 70.0,
+     "ganadoras": 73.0,
+     "azar_media_pct": 0.167,
+     "percentil": 98.8
+    },
+    "val": {
+     "n": 8,
+     "media_pct": -0.399,
+     "total_pct": -3.2,
+     "ganadoras": 50.0,
+     "azar_media_pct": -0.154,
+     "percentil": 46.0
+    },
+    "test": {
+     "n": 7,
+     "media_pct": -1.56,
+     "total_pct": -10.9,
+     "ganadoras": 14.3,
+     "azar_media_pct": -0.215,
+     "percentil": 13.8
+    }
+   }
+  },
+  "48h": {
+   "BTC": {
+    "train": {
+     "n": 37,
+     "media_pct": 1.622,
+     "total_pct": 60.0,
+     "ganadoras": 75.7,
+     "azar_media_pct": 0.214,
+     "percentil": 97.6
+    },
+    "val": {
+     "n": 8,
+     "media_pct": 0.985,
+     "total_pct": 7.9,
+     "ganadoras": 50.0,
+     "azar_media_pct": -0.002,
+     "percentil": 81.4
+    },
+    "test": {
+     "n": 7,
+     "media_pct": -1.187,
+     "total_pct": -8.3,
+     "ganadoras": 28.6,
+     "azar_media_pct": -0.216,
+     "percentil": 17.0
+    }
+   },
+   "CESTA": {
+    "train": {
+     "n": 37,
+     "media_pct": 2.27,
+     "total_pct": 84.0,
+     "ganadoras": 75.7,
+     "azar_media_pct": 0.429,
+     "percentil": 97.2
+    },
+    "val": {
+     "n": 8,
+     "media_pct": -0.77,
+     "total_pct": -6.2,
+     "ganadoras": 50.0,
+     "azar_media_pct": -0.306,
+     "percentil": 41.6
+    },
+    "test": {
+     "n": 7,
+     "media_pct": -1.338,
+     "total_pct": -9.4,
+     "ganadoras": 28.6,
+     "azar_media_pct": -0.407,
+     "percentil": 28.4
+    }
+   }
+  }
+ },
+ "aprobada": false,
+ "status": "DISABLED"
+}

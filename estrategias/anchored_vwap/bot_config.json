@@ -1,0 +1,183 @@
+{
+ "strategy_name": "Anchored VWAP desde un giro (4H y D1)",
+ "timeframe": "4H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "K": 10,
+  "ambos": true
+ },
+ "configuracion_elegida": "4H K=10 ambos=True",
+ "resultados": {
+  "train": {
+   "n": 5866,
+   "r": 306.42,
+   "r_op": 0.0522,
+   "wr": 44.9,
+   "pf": 1.11,
+   "dd": 46.95,
+   "racha": 16,
+   "calmar": 6.53,
+   "azar_r_op": -0.0122,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 995,
+   "r": -45.74,
+   "r_op": -0.046,
+   "wr": 41.1,
+   "pf": 0.91,
+   "dd": 53.65,
+   "racha": 16,
+   "calmar": -0.85,
+   "azar_r_op": -0.0335,
+   "gana_al_azar": 8
+  },
+  "test": {
+   "n": 1052,
+   "r": -5.36,
+   "r_op": -0.0051,
+   "wr": 42.7,
+   "pf": 0.99,
+   "dd": 48.74,
+   "racha": 18,
+   "calmar": -0.11,
+   "azar_r_op": -0.0178,
+   "gana_al_azar": 14
+  }
+ },
+ "vecinos_test_positivos_pct": 43,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "AAVE",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "ADA",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "ALGO",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "APT",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "ARB",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "ATOM",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "AVAX",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "BCH",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "BNB",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "BTC",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "DOGE",
+   "estado_oos": "DESCARTADA / EN OBSERVACIÓN (Drawdown Excesivo > 8R)"
+  },
+  {
+   "symbol": "DOT",
+   "estado_oos": "BREAKEVEN / EN OBSERVACIÓN (Calmar < 1.5)"
+  },
+  {
+   "symbol": "DYDX",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "ETH",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "FIL",
+   "estado_oos": "BREAKEVEN / EN OBSERVACIÓN (Calmar < 1.5)"
+  },
+  {
+   "symbol": "HBAR",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "INJ",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "LINK",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "LTC",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "NEAR",
+   "estado_oos": "BREAKEVEN / EN OBSERVACIÓN (Calmar < 1.5)"
+  },
+  {
+   "symbol": "OP",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "POL",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "RENDER",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "RUNE",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SAND",
+   "estado_oos": "VALIDADA (Robusta — Risk Filter v2.1)"
+  },
+  {
+   "symbol": "SNX",
+   "estado_oos": "VALIDADA (Robusta — Risk Filter v2.1)"
+  },
+  {
+   "symbol": "SOL",
+   "estado_oos": "DESCARTADA (Racha de Pérdidas > 6)"
+  },
+  {
+   "symbol": "STX",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SUI",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "TAO",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "UNI",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "XRP",
+   "estado_oos": "BREAKEVEN / EN OBSERVACIÓN (Calmar < 1.5)"
+  }
+ ],
+ "status": "DISABLED"
+}

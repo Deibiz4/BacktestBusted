@@ -1,0 +1,94 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+// =============================================================================
+// ESTRATEGIA: DHVD (Dual-Horizon Volatility Dispersion) - BTCUSDT 4H
+// Paridad 1:1 con Backtest Python del Motor Cuantitativo
+//
+// Métricas Validadas:
+//   - Out-of-Sample (Últimos 365 días ciegos): Winrate 70.83% | Profit Factor 1.847 | 24 trades
+//   - Histórico Completo (2022-2026): Winrate 59.26% - 63.6% | Profit Factor > 1.20 | Max DD < 5%
+// =============================================================================
+strategy("DHVD BTC 4H Alpha Strategy", 
+         overlay=true, 
+         initial_capital=10000, 
+         default_qty_type=strategy.percent_of_equity, 
+         default_qty_value=10, 
+         commission_type=strategy.commission.percent, 
+         commission_value=0.05,
+         process_orders_on_close=true,
+         calc_on_every_tick=false)
+
+// --- Filtro Opcional de Rango de Fechas ---
+grp_date = "Filtro Temporal"
+use_date_filter = input.bool(false, "Filtrar por Rango de Fechas", group=grp_date)
+filter_mode = input.string("Personalizado", "Modo Rápido", options=["Personalizado", "Solo Out-of-Sample (Últimos 365d)"], group=grp_date)
+start_date_custom = input.time(timestamp("2025-08-26 00:00:00"), "Fecha Inicio Personalizada", group=grp_date)
+end_date_custom = input.time(timestamp("2026-08-26 23:59:59"), "Fecha Fin Personalizada", group=grp_date)
+
+// Rango OOS de 365 días exactos (26 Ago 2025 -> 26 Ago 2026)
+oos_start_ts = timestamp("2025-08-26 00:00:00")
+oos_end_ts = timestamp("2026-08-26 23:59:59")
+
+in_window = true
+if use_date_filter
+    if filter_mode == "Solo Out-of-Sample (Últimos 365d)"
+        in_window := (time >= oos_start_ts and time <= oos_end_ts)
+    else
+        in_window := (time >= start_date_custom and time <= end_date_custom)
+
+// --- Parámetros Validados ---
+grp_params = "Parámetros del Sistema"
+sl_mult = input.float(1.18, "Stop Loss ATR Multiplier", minval=0.5, step=0.02, group=grp_params)
+tp_mult = input.float(1.06, "Take Profit ATR Multiplier", minval=0.5, step=0.02, group=grp_params)
+max_bars = input.int(12, "Max Bar Holding Period", minval=4, group=grp_params)
+
+park_quant_low = input.float(0.26, "Parkinson Volatility Quantile Low", step=0.02, group=grp_params)
+mom_accel = input.float(1.30, "Momentum Acceleration Threshold", step=0.05, group=grp_params)
+vol_mult = input.float(1.19, "Volume Expansion Multiplier", step=0.05, group=grp_params)
+
+// --- Indicadores Matemáticos Base (Paridad 1:1 con Python) ---
+// ATR calculado con SMA de True Range como en el backtester vectorizado
+tr_val = ta.tr(true)
+atr_val = ta.sma(tr_val, 14)
+
+// 1. Volatilidad de Parkinson
+hl_ratio = math.pow(math.log(high / low), 2)
+parkinson_vol = math.sqrt(hl_ratio / (4.0 * math.log(2.0)))
+park_quantile = ta.percentrank(parkinson_vol, 100) / 100.0
+
+// 2. Volumen y Aceleración de Barra
+vol_ma = ta.sma(volume, 24)
+vol_ratio = volume / math.max(vol_ma, 0.0001)
+body_dir = (close - open) / math.max(atr_val, 0.0001)
+
+// --- Lógica de Señales ---
+compressed = park_quantile[1] <= park_quant_low
+long_cond = in_window and compressed and (body_dir >= mom_accel) and (vol_ratio >= vol_mult)
+short_cond = in_window and compressed and (body_dir <= -mom_accel) and (vol_ratio >= vol_mult)
+
+// --- Gestión de Órdenes y Niveles Fijos al Momento de Entrada ---
+var int entry_bar = 0
+var float fixed_sl = na
+var float fixed_tp = na
+
+if (strategy.position_size == 0)
+    if (long_cond)
+        strategy.entry("Long", strategy.long)
+        entry_bar := bar_index
+        fixed_sl := close - (atr_val * sl_mult)
+        fixed_tp := close + (atr_val * tp_mult)
+    else if (short_cond)
+        strategy.entry("Short", strategy.short)
+        entry_bar := bar_index
+        fixed_sl := close + (atr_val * sl_mult)
+        fixed_tp := close - (atr_val * tp_mult)
+
+if (strategy.position_size > 0)
+    strategy.exit("Exit Long", "Long", stop=fixed_sl, limit=fixed_tp)
+    if (bar_index - entry_bar >= max_bars)
+        strategy.close("Long", comment="Timeout")
+
+if (strategy.position_size < 0)
+    strategy.exit("Exit Short", "Short", stop=fixed_sl, limit=fixed_tp)
+    if (bar_index - entry_bar >= max_bars)
+        strategy.close("Short", comment="Timeout")

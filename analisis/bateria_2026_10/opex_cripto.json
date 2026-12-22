@@ -1,0 +1,117 @@
+{
+ "estrategia": "Vencimiento de opciones cripto — opex (4H)",
+ "elegido": "solo largo",
+ "marco": "4H",
+ "resultados": {
+  "solo largo": {
+   "BTC": {
+    "train": {
+     "n": 69,
+     "media_pct": -0.28,
+     "total_pct": -19.3,
+     "ganadoras": 46.4,
+     "azar_media_pct": 0.56,
+     "percentil": 16.8
+    },
+    "val": {
+     "n": 12,
+     "media_pct": -1.292,
+     "total_pct": -15.5,
+     "ganadoras": 33.3,
+     "azar_media_pct": 0.089,
+     "percentil": 16.6
+    },
+    "test": {
+     "n": 12,
+     "media_pct": -0.763,
+     "total_pct": -9.2,
+     "ganadoras": 41.7,
+     "azar_media_pct": -0.3,
+     "percentil": 34.2
+    }
+   },
+   "CESTA": {
+    "train": {
+     "n": 69,
+     "media_pct": -0.652,
+     "total_pct": -45.0,
+     "ganadoras": 44.9,
+     "azar_media_pct": 0.944,
+     "percentil": 7.4
+    },
+    "val": {
+     "n": 12,
+     "media_pct": -1.671,
+     "total_pct": -20.1,
+     "ganadoras": 41.7,
+     "azar_media_pct": -0.464,
+     "percentil": 31.6
+    },
+    "test": {
+     "n": 12,
+     "media_pct": -1.058,
+     "total_pct": -12.7,
+     "ganadoras": 33.3,
+     "azar_media_pct": -0.314,
+     "percentil": 33.8
+    }
+   }
+  },
+  "largo + corto": {
+   "BTC": {
+    "train": {
+     "n": 138,
+     "media_pct": -0.996,
+     "total_pct": -137.4,
+     "ganadoras": 42.8,
+     "azar_media_pct": -0.228,
+     "percentil": 12.6
+    },
+    "val": {
+     "n": 24,
+     "media_pct": -1.026,
+     "total_pct": -24.6,
+     "ganadoras": 37.5,
+     "azar_media_pct": -0.032,
+     "percentil": 18.2
+    },
+    "test": {
+     "n": 24,
+     "media_pct": 1.147,
+     "total_pct": 27.5,
+     "ganadoras": 45.8,
+     "azar_media_pct": -0.005,
+     "percentil": 88.8
+    }
+   },
+   "CESTA": {
+    "train": {
+     "n": 138,
+     "media_pct": -1.664,
+     "total_pct": -229.6,
+     "ganadoras": 40.6,
+     "azar_media_pct": -0.339,
+     "percentil": 7.6
+    },
+    "val": {
+     "n": 24,
+     "media_pct": -0.235,
+     "total_pct": -5.6,
+     "ganadoras": 50.0,
+     "azar_media_pct": 0.116,
+     "percentil": 44.0
+    },
+    "test": {
+     "n": 24,
+     "media_pct": 1.105,
+     "total_pct": 26.5,
+     "ganadoras": 41.7,
+     "azar_media_pct": 0.041,
+     "percentil": 79.4
+    }
+   }
+  }
+ },
+ "otras_positivas_test_pct": 100.0,
+ "aprobada": false
+}

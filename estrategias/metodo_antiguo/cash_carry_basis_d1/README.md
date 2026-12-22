@@ -1,0 +1,51 @@
+> **AVISO: método antiguo (hasta septiembre de 2026).** Los resultados y los «validada», «ACTIVE» o «aprobada» de esta ficha **no son fiables**: los parámetros se elegían moneda a moneda y varios motores tenían errores. Ver [qué falló](../../../docs/ERRORES.md). No se ha repetido con el método nuevo.
+
+# #20: Cash & Carry Arbitrage (Basis Trade) (D1)
+
+## Resumen de Auditoría Cuantitativa (Risk Filter v2.1)
+- **Categoría:** Estadístico / Quant
+- **Timeframe:** D1
+- **Lógica:** estrategia de rendimiento delta-neutral (sin riesgo direccional de precio) usando el índice de prima perp-spot cacheado. Posición sintética short-perp/long-spot cuando la prima media rodante (3 días) supera 0.0008, mantenida 5 días, capturando la convergencia de la base. PnL = base capturada - coste de ejecución (0.0016), normalizado a R con el umbral de entrada como unidad de riesgo.
+- **Cobertura de datos:** 34/35 monedas del watchlist tienen índice de prima cacheado (`scratch/data_1h_futures_premium`); el resto quedó fuera por falta de histórico.
+- **Pares Validados (Double Gate):** `0/34` (Ninguno)
+
+---
+
+## Tabla de Resultados Detallada
+
+| Moneda | Estado | Direccion | Config | IS Trades | IS WR (%) | IS PF | IS PnL (R) | IS MaxDD (R) | IS MaxStreak | IS Calmar | OOS Trades | OOS WR (%) | OOS PF | OOS PnL(R) | OOS MaxDD(R) | OOS MaxStreak | OOS Calmar | Veredicto |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| BTC | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 54 | 7.41 | 0.02 | -39.1 | 38.16 | 26 | -1.02 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| ETH | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 64 | 10.94 | 0.06 | -40.63 | 39.64 | 21 | -1.02 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| SOL | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 43 | 11.63 | 0.07 | -26.66 | 26.12 | 27 | -1.02 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| BNB | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 52 | 11.54 | 0.15 | -29.89 | 30.81 | 17 | -0.97 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| XRP | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 71 | 15.49 | 0.14 | -36.45 | 36.57 | 26 | -1.0 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| DOGE | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 45 | 15.56 | 0.24 | -21.05 | 20.25 | 27 | -1.04 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| ADA | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 63 | 17.46 | 0.16 | -31.85 | 32.13 | 25 | -0.99 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| AVAX | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 39 | 17.95 | 0.21 | -19.44 | 19.14 | 25 | -1.02 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| LINK | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 63 | 14.29 | 0.12 | -35.29 | 34.76 | 25 | -1.02 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| SUI | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 13 | 0.0 | 0.0 | -10.09 | 9.19 | 13 | -1.1 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| DOT | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 47 | 23.4 | 0.27 | -20.49 | 20.71 | 21 | -0.99 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| NEAR | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 50 | 10.0 | 0.1 | -31.16 | 30.63 | 31 | -1.02 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| APT | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 14 | 0.0 | 0.0 | -9.97 | 9.14 | 14 | -1.09 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| LTC | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 67 | 17.91 | 0.16 | -37.58 | 36.71 | 22 | -1.02 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| UNI | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 45 | 22.22 | 0.24 | -21.4 | 20.42 | 21 | -1.05 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| TAO | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| RENDER | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 1 | 0.0 | 0.0 | -0.98 | 0.0 | 1 | 0.0 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| FIL | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 47 | 14.89 | 0.16 | -25.03 | 25.28 | 27 | -0.99 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| ATOM | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 65 | 16.92 | 0.17 | -33.49 | 35.07 | 22 | -0.95 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| HBAR | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 31 | 9.68 | 0.14 | -19.28 | 20.75 | 25 | -0.93 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| ARB | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 15 | 0.0 | 0.0 | -11.42 | 10.45 | 15 | -1.09 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| OP | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 19 | 0.0 | 0.0 | -15.65 | 14.75 | 19 | -1.06 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| INJ | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 17 | 0.0 | 0.0 | -12.68 | 11.78 | 17 | -1.08 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| AAVE | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 43 | 27.91 | 0.38 | -13.88 | 17.4 | 18 | -0.8 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| SAND | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 40 | 15.0 | 0.3 | -16.45 | 19.71 | 26 | -0.83 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| MANA | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 29 | 13.79 | 0.16 | -15.89 | 17.47 | 22 | -0.91 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| THETA | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 50 | 14.0 | 0.32 | -20.79 | 21.56 | 28 | -0.96 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| DYDX | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 22 | 0.0 | 0.0 | -16.82 | 15.86 | 22 | -1.06 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| SNX | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 42 | 26.19 | 0.37 | -15.64 | 17.68 | 20 | -0.88 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| ALGO | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 56 | 14.29 | 0.12 | -29.36 | 28.41 | 25 | -1.03 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| STX | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 21 | 0.0 | 0.0 | -16.45 | 15.46 | 21 | -1.06 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| BCH | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 54 | 11.11 | 0.1 | -31.59 | 30.66 | 19 | -1.03 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| POL | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |
+| RUNE | MUESTRA INSUFICIENTE (Sin Confianza) | Delta-Neutral (Short Perp / Long Spot sintético) | Basis rolling 3d > 0.0008, hold 5d, coste 0.0016 | 39 | 20.51 | 0.26 | -17.27 | 18.46 | 23 | -0.94 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0 | 0.0 | SIN CONFIANZA (N Bajo) |

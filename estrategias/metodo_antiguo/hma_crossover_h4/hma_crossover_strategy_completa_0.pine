@@ -1,0 +1,39 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Hull Moving Average (HMA) Crossover Strategy (H4)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE PARÁMETROS HMA
+// ============================================================================
+
+var int fast_len = 12
+var int slow_len = 36
+var float sl_m = 1.5
+var float tp_m = 3.0
+var int max_bars = 40
+
+hma_fast = ta.hma(close, fast_len)
+hma_slow = ta.hma(close, slow_len)
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+long_sig = ta.crossover(hma_fast, hma_slow)
+short_sig = ta.crossunder(hma_fast, hma_slow)
+
+if valid_sl
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 40b")
+
+plot(hma_fast, "HMA Fast", color=color.green, linewidth=2)
+plot(hma_slow, "HMA Slow", color=color.red, linewidth=2)

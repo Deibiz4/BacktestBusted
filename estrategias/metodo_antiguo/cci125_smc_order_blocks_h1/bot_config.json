@@ -1,0 +1,16 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "CCI125_SMC_ORDER_BLOCKS",
+  "timeframe": "1h",
+  "status": "ACTIVE",
+  "coins": [
+    {
+      "symbol": "HBAR",
+      "cci_threshold": 50.0,
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 3.5,
+      "timeout_bars": 30,
+      "direction": "Ambos (Longs + Shorts)"
+    }
+  ]
+}

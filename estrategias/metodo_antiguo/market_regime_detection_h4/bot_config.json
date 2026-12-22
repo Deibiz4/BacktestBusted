@@ -1,0 +1,8 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "Market_Regime_Detection_H4",
+  "timeframe": "4h",
+  "status": "DISABLED",
+  "audit_version": "v2_1_double_gate",
+  "coins": []
+}

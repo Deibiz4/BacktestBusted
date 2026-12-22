@@ -1,0 +1,31 @@
+nombre: DaviddTech 6 · Supercycle Surge
+descripcion: 'Tuit de @DaviddTech (3-nov-2026), n.º 6 «Supercycle Surge» (AVAX 1h, dice +130 %): Super Smoother de Ehlers
+  como tendencia, Schaff Trend Cycle como gatillo, Choppiness y ADX como filtros.'
+marco:
+- 1H
+- 4H
+lados: ambos
+largos:
+  entrada:
+  - stc() cruza_arriba 25
+  - cierre > super_suave(n)
+  - chop(14) < 50
+  - adx(14) > 20
+cortos:
+  entrada:
+  - stc() cruza_abajo 75
+  - cierre < super_suave(n)
+  - chop(14) < 50
+  - adx(14) > 20
+stop: 1.5 * atr(14)
+objetivo_r: obj
+calentamiento: 300
+variables:
+  n:
+  - 20
+  - 40
+  - 80
+  obj:
+  - 1.5
+  - 2
+  - 3

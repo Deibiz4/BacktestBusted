@@ -1,0 +1,4 @@
+Ratio,Activo Operado,Activo Base,Estado,N Ventana (barras H4),K Bandas (std),SL Extra (std),Max Barras,IS Trades,IS PF,IS WR (%),IS PnL (R),OOS Trades,OOS WR,OOS PF,OOS PnL(R),OOS MaxDD(R),OOS MaxStreak,OOS Calmar,Veredicto
+ETH/BTC,ETH,BTC,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),60,1.5,1.5,12,749,0.37,37.2,-295.1,105,42.9,0.33,-46.3,47.5,5,-0.97,FALLO (IS Deficitario)
+SOL/BTC,SOL,BTC,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),60,1.5,1.5,8,500,0.67,47.6,-66.5,119,47.9,0.6,-23.2,26.3,5,-0.88,FALLO (IS Deficitario)
+BNB/BTC,BNB,BTC,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),60,1.5,1.5,16,711,0.45,40.9,-229.8,97,39.2,0.36,-41.6,45.1,8,-0.92,FALLO (IS Deficitario)

@@ -1,0 +1,8 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "OPEN_INTEREST_DIVERGENCE",
+  "timeframe": "4h",
+  "status": "DISABLED",
+  "reason": "DATA_RETENTION_LIMITATION_API",
+  "coins": []
+}

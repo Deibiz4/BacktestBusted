@@ -1,0 +1,83 @@
+{
+ "clave": "h4_order_blocks_osc",
+ "estrategia": "Order Blocks + CCI(125) / MACD (4H)",
+ "pares_elegidos": {
+  "GBPJPY": "4H filtro=macd"
+ },
+ "n_pares": 1,
+ "tramos": {
+  "train": {
+   "n": 577,
+   "r": 21.26,
+   "r_op": 0.0368,
+   "wr": 36.0,
+   "pf": 1.06,
+   "dd": 28.05,
+   "racha": 11,
+   "calmar": 0.76,
+   "azar_r_op": -0.0355,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 80,
+   "r": -18.72,
+   "r_op": -0.234,
+   "wr": 27.5,
+   "pf": 0.69,
+   "dd": 17.68,
+   "racha": 7,
+   "calmar": -1.06,
+   "azar_r_op": -0.1174,
+   "gana_al_azar": 7
+  },
+  "test": {
+   "n": 66,
+   "r": -15.68,
+   "r_op": -0.2375,
+   "wr": 27.3,
+   "pf": 0.69,
+   "dd": 19.36,
+   "racha": 8,
+   "calmar": -0.81,
+   "azar_r_op": -0.1012,
+   "gana_al_azar": 2
+  }
+ },
+ "segunda_test_r": -6.0,
+ "anios_train_positivos": "5/9",
+ "aprobada": false,
+ "por_par": {
+  "GBPJPY": {
+   "train": {
+    "n": 577,
+    "r": 21.26,
+    "r_op": 0.0368,
+    "wr": 36.0,
+    "pf": 1.06,
+    "dd": 28.05,
+    "racha": 11,
+    "calmar": 0.76
+   },
+   "val": {
+    "n": 80,
+    "r": -18.72,
+    "r_op": -0.234,
+    "wr": 27.5,
+    "pf": 0.69,
+    "dd": 17.68,
+    "racha": 7,
+    "calmar": -1.06
+   },
+   "test": {
+    "n": 66,
+    "r": -15.68,
+    "r_op": -0.2375,
+    "wr": 27.3,
+    "pf": 0.69,
+    "dd": 19.36,
+    "racha": 8,
+    "calmar": -0.81
+   }
+  }
+ }
+}

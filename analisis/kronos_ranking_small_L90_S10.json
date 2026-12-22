@@ -1,0 +1,145 @@
+{
+ "config": "small_L90_S10",
+ "monedas_semana_media": 38.9,
+ "kronos": {
+  "val": {
+   "semanas": 52,
+   "ic": 0.0063,
+   "ic_t": 0.2,
+   "neto_sem_pct": -0.026,
+   "total_pct": -1.4,
+   "semanas_ganadoras_pct": 52.0,
+   "peor_pct": -21.3,
+   "azar_media_pct": -0.163,
+   "gana_a_azar_de_20": 12,
+   "percentil": 63.8
+  },
+  "test": {
+   "semanas": 51,
+   "ic": 0.0089,
+   "ic_t": 0.3,
+   "neto_sem_pct": -0.593,
+   "total_pct": -30.3,
+   "semanas_ganadoras_pct": 43.0,
+   "peor_pct": -21.1,
+   "azar_media_pct": -0.107,
+   "gana_a_azar_de_20": 1,
+   "percentil": 12.4
+  }
+ },
+ "ridge": {
+  "val": {
+   "semanas": 52,
+   "ic": 0.1629,
+   "ic_t": 3.38,
+   "neto_sem_pct": 0.716,
+   "total_pct": 37.2,
+   "semanas_ganadoras_pct": 69.0,
+   "peor_pct": -12.9,
+   "azar_media_pct": -0.163,
+   "gana_a_azar_de_20": 20,
+   "percentil": 98.6
+  },
+  "test": {
+   "semanas": 51,
+   "ic": 0.1389,
+   "ic_t": 3.26,
+   "neto_sem_pct": 0.686,
+   "total_pct": 35.0,
+   "semanas_ganadoras_pct": 63.0,
+   "peor_pct": -6.0,
+   "azar_media_pct": -0.107,
+   "gana_a_azar_de_20": 20,
+   "percentil": 96.6
+  }
+ },
+ "mezcla": {
+  "val": {
+   "semanas": 52,
+   "ic": 0.1142,
+   "ic_t": 3.17,
+   "neto_sem_pct": 0.416,
+   "total_pct": 21.6,
+   "semanas_ganadoras_pct": 56.0,
+   "peor_pct": -15.2,
+   "azar_media_pct": -0.163,
+   "gana_a_azar_de_20": 19,
+   "percentil": 92.6
+  },
+  "test": {
+   "semanas": 51,
+   "ic": 0.1014,
+   "ic_t": 3.32,
+   "neto_sem_pct": -0.242,
+   "total_pct": -12.3,
+   "semanas_ganadoras_pct": 53.0,
+   "peor_pct": -14.7,
+   "azar_media_pct": -0.107,
+   "gana_a_azar_de_20": 5,
+   "percentil": 39.2
+  }
+ },
+ "kronos_baja_vol": {
+  "val": {
+   "semanas": 52,
+   "ic": 0.0578,
+   "ic_t": 1.59,
+   "neto_sem_pct": -0.256,
+   "total_pct": -13.3,
+   "semanas_ganadoras_pct": 60.0,
+   "peor_pct": -22.1,
+   "azar_media_pct": -0.163,
+   "gana_a_azar_de_20": 7,
+   "percentil": 42.0
+  },
+  "test": {
+   "semanas": 51,
+   "ic": 0.0533,
+   "ic_t": 1.54,
+   "neto_sem_pct": -0.749,
+   "total_pct": -38.2,
+   "semanas_ganadoras_pct": 51.0,
+   "peor_pct": -17.9,
+   "azar_media_pct": -0.107,
+   "gana_a_azar_de_20": 0,
+   "percentil": 5.4
+  }
+ },
+ "reversion_7d": {
+  "val": {
+   "semanas": 52,
+   "ic": -0.0155,
+   "ic_t": -0.43,
+   "neto_sem_pct": 0.089,
+   "total_pct": 4.6,
+   "semanas_ganadoras_pct": 56.0,
+   "peor_pct": -7.8,
+   "azar_media_pct": -0.163,
+   "gana_a_azar_de_20": 16,
+   "percentil": 73.4
+  },
+  "test": {
+   "semanas": 51,
+   "ic": 0.0308,
+   "ic_t": 0.97,
+   "neto_sem_pct": -0.34,
+   "total_pct": -17.3,
+   "semanas_ganadoras_pct": 49.0,
+   "peor_pct": -10.2,
+   "azar_media_pct": -0.107,
+   "gana_a_azar_de_20": 2,
+   "percentil": 29.0
+  }
+ },
+ "parecido": {
+  "ridge": -0.018,
+  "r7": -0.333,
+  "r28": -0.49,
+  "vol28": -0.066,
+  "dist_max": -0.294,
+  "kronos_vol~vol28": 0.47
+ },
+ "prevision_media_pct": 0.591,
+ "prevision_positiva_pct": 52.7,
+ "real_media_pct": 0.111
+}

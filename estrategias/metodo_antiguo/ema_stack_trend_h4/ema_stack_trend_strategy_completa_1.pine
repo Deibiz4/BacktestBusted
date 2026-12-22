@@ -1,0 +1,112 @@
+// ============================================================================
+// EMA Stack Trend — Estrategia H4 con Perfiles de Riesgo v2
+// ============================================================================
+// Stack de 3 EMAs (8/20/50, 9/21/55 o 10/25/60 según activo). Señal: el cruce
+// que FORMA el stack -- EMA_fast cruza sobre EMA_mid estando ya EMA_mid>EMA_slow
+// -> LONG (espejo para SHORT). NO se opera solo por "estar en stack" (evita señal
+// continua). Entrada al open de la barra siguiente al cierre de la señal.
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("EMA Stack Trend [Auto Activos H4 — Risk v2]", overlay = true,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_ema_combo = input.string("9_21_55", "Combo de EMAs", options = ["8_20_50", "9_21_55", "10_25_60"], group = GRP_MAN)
+manual_sl_mult   = input.float(2.0, "Multiplicador SL (xATR14)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_tp_mult   = input.float(3.0, "Multiplicador TP (xATR14)", minval = 1.0, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_b = input.int(0, "Timeout en Barras H4 (0 = Sin Timeout)", minval = 0, maxval = 100, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+// ── DETECCIÓN EXACTA DE ACTIVO (Sin fragilidad de substrings) ─────────────────
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+float sl_m       = manual_sl_mult
+float tp_m       = manual_tp_mult
+int   to_b       = manual_timeout_b
+string ema_combo = manual_ema_combo
+string d_m       = manual_dir_mode
+
+sym_key = use_auto_profile ? syminfo.basecurrency : "__MANUAL__"
+
+switch sym_key
+    "RENDER" =>
+        sl_m := 1.5, tp_m := 3.5, to_b := 20, ema_combo := "9_21_55", d_m := "Solo SHORTS"
+    => na  // sin perfil auto para este activo -> quedan los valores manuales
+
+// ── INDICADORES (9 longitudes de EMA fijas -- ta.ema exige simple int) ───────
+ema8  = ta.ema(close, 8)
+ema9  = ta.ema(close, 9)
+ema10 = ta.ema(close, 10)
+ema20 = ta.ema(close, 20)
+ema21 = ta.ema(close, 21)
+ema25 = ta.ema(close, 25)
+ema50 = ta.ema(close, 50)
+ema55 = ta.ema(close, 55)
+ema60 = ta.ema(close, 60)
+atr_14 = ta.atr(14)
+
+float ema_f = ema_combo == "8_20_50" ? ema8  : ema_combo == "9_21_55" ? ema9  : ema10
+float ema_m = ema_combo == "8_20_50" ? ema20 : ema_combo == "9_21_55" ? ema21 : ema25
+float ema_s = ema_combo == "8_20_50" ? ema50 : ema_combo == "9_21_55" ? ema55 : ema60
+
+plot(ema_f, "EMA Fast", color = color.aqua,   linewidth = 1)
+plot(ema_m, "EMA Mid",  color = color.orange, linewidth = 1)
+plot(ema_s, "EMA Slow", color = color.purple, linewidth = 2)
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+// Señal: el cruce que FORMA el stack (no "estar en stack")
+cross_up = ta.crossover(ema_f, ema_m)
+cross_dn = ta.crossunder(ema_f, ema_m)
+
+bullish_sig = cross_up and (ema_m > ema_s)
+bearish_sig = cross_dn and (ema_m < ema_s)
+
+long_sig  = allow_l and bullish_sig[1] and (strategy.position_size == 0)  // señal cerrada en la barra anterior, entrada en open actual
+short_sig = allow_s and bearish_sig[1] and (strategy.position_size == 0)
+
+// ── DOBLE GUARDA DE STOP LOSS (Inferior > 0 y Superior <= 25% Precio) ────────
+sl_dist  = sl_m * atr_14
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+
+var float entry_atr = na
+
+if long_sig and valid_sl
+    entry_atr := atr_14
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("EMA_Stack_Long", strategy.long, qty = qty_l)
+
+if short_sig and valid_sl
+    entry_atr := atr_14
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("EMA_Stack_Short", strategy.short, qty = qty_s)
+
+// ── GESTIÓN DE SALIDA ANCLADA AL PRECIO REAL DE EJECUCIÓN ────────────────────
+if strategy.position_size > 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Long", "EMA_Stack_Long", limit = avg_p + (tp_m * eff_atr), stop = avg_p - (sl_m * eff_atr))
+
+if strategy.position_size < 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Short", "EMA_Stack_Short", limit = avg_p - (tp_m * eff_atr), stop = avg_p + (sl_m * eff_atr))
+
+if to_b > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_b)
+        strategy.close_all(comment = "TIMEOUT")

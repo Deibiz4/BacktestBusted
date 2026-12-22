@@ -1,0 +1,29 @@
+nombre: DaviddTech 3 · Ergo-Flex
+descripcion: 'Tuit de @DaviddTech (3-nov-2026), n.º 3 «Ergo-Flex» (ETH 51m): Supertrend + Waddah Attar Explosion, stop ATR
+  3,6 y riesgo/beneficio 2,8 (los únicos números que da). Gatillo: las barras del WAE superan la línea de explosión.'
+marco:
+- 1H
+- 4H
+lados: ambos
+largos:
+  entrada:
+  - supertrend(10, k) > 0
+  - wae_fuerza() cruza_arriba wae_explosion()
+  - wae_explosion() > wae_zona()
+cortos:
+  entrada:
+  - supertrend(10, k) < 0
+  - -wae_fuerza() cruza_arriba wae_explosion()
+  - wae_explosion() > wae_zona()
+stop: 3.6 * atr(14)
+objetivo_r: obj
+calentamiento: 300
+variables:
+  k:
+  - 2
+  - 3
+  - 4
+  obj:
+  - 2
+  - 2.8
+  - 3.5

@@ -1,0 +1,116 @@
+{
+ "clave": "h4_vwap",
+ "estrategia": "Reversión al VWAP diario (4H)",
+ "pares_elegidos": {
+  "GBPUSD": "4H z=2.5 SL1.5",
+  "USDCHF": "4H z=2.5 SL1.5"
+ },
+ "n_pares": 2,
+ "tramos": {
+  "train": {
+   "n": 2536,
+   "r": 31.85,
+   "r_op": 0.0126,
+   "wr": 61.0,
+   "pf": 1.05,
+   "dd": 23.03,
+   "racha": 9,
+   "calmar": 1.38,
+   "azar_r_op": -0.0158,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 282,
+   "r": 2.86,
+   "r_op": 0.0101,
+   "wr": 63.8,
+   "pf": 1.04,
+   "dd": 9.52,
+   "racha": 5,
+   "calmar": 0.3,
+   "azar_r_op": -0.011,
+   "gana_al_azar": 15
+  },
+  "test": {
+   "n": 274,
+   "r": 7.41,
+   "r_op": 0.027,
+   "wr": 63.1,
+   "pf": 1.11,
+   "dd": 10.22,
+   "racha": 8,
+   "calmar": 0.72,
+   "azar_r_op": 0.0059,
+   "gana_al_azar": 17
+  }
+ },
+ "segunda_test_r": 1.84,
+ "anios_train_positivos": "5/9",
+ "aprobada": false,
+ "por_par": {
+  "GBPUSD": {
+   "train": {
+    "n": 1225,
+    "r": 8.93,
+    "r_op": 0.0073,
+    "wr": 59.6,
+    "pf": 1.03,
+    "dd": 23.4,
+    "racha": 6,
+    "calmar": 0.38
+   },
+   "val": {
+    "n": 149,
+    "r": -3.79,
+    "r_op": -0.0254,
+    "wr": 63.1,
+    "pf": 0.91,
+    "dd": 11.62,
+    "racha": 4,
+    "calmar": -0.33
+   },
+   "test": {
+    "n": 141,
+    "r": 4.24,
+    "r_op": 0.0301,
+    "wr": 66.7,
+    "pf": 1.12,
+    "dd": 7.2,
+    "racha": 5,
+    "calmar": 0.59
+   }
+  },
+  "USDCHF": {
+   "train": {
+    "n": 1311,
+    "r": 22.91,
+    "r_op": 0.0175,
+    "wr": 62.3,
+    "pf": 1.07,
+    "dd": 20.96,
+    "racha": 8,
+    "calmar": 1.09
+   },
+   "val": {
+    "n": 133,
+    "r": 6.65,
+    "r_op": 0.05,
+    "wr": 64.7,
+    "pf": 1.21,
+    "dd": 6.54,
+    "racha": 6,
+    "calmar": 1.02
+   },
+   "test": {
+    "n": 133,
+    "r": 3.17,
+    "r_op": 0.0238,
+    "wr": 59.4,
+    "pf": 1.09,
+    "dd": 6.3,
+    "racha": 7,
+    "calmar": 0.5
+   }
+  }
+ }
+}

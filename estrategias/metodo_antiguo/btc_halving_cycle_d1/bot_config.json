@@ -1,0 +1,7 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "BTC_HALVING_CYCLE",
+  "timeframe": "1d",
+  "status": "DISABLED",
+  "coins": []
+}

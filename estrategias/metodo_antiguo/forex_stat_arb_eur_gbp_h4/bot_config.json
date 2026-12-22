@@ -1,0 +1,7 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "FOREX_STAT_ARB_EUR_GBP",
+  "timeframe": "4h",
+  "status": "DISABLED",
+  "coins": []
+}

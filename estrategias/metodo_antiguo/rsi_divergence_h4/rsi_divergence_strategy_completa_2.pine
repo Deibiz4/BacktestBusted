@@ -1,0 +1,143 @@
+// ============================================================================
+// RSI Divergencia — Estrategia H4 con Perfiles de Riesgo v2
+// ============================================================================
+// Divergencia RSI(14) RMA/Wilder clásica (regular) contra el pivote inmediatamente
+// anterior del mismo tipo, ventana <= 60 barras. Bullish: low mas bajo + RSI mas alto
+// -> LONG. Bearish: high mas alto + RSI mas bajo -> SHORT. Pivote confirmado L barras
+// despues de formarse (ta.pivotlow/pivothigh). Entrada al open de la barra siguiente
+// al cierre de la señal de confirmación.
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("RSI Divergencia [Auto Activos H4 — Risk v2]", overlay = true,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_pivot_l   = input.int(5, "Lookback Pivote (barras)", options = [3, 5, 7], group = GRP_MAN)
+manual_use_trend = input.bool(false, "Filtro Tendencia EMA200 (contra-tendencia)", group = GRP_MAN)
+manual_sl_mult   = input.float(2.0, "Multiplicador SL (xATR14)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_tp_mult   = input.float(3.0, "Multiplicador TP (xATR14)", minval = 1.0, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_b = input.int(0, "Timeout en Barras H4 (0 = Sin Timeout)", minval = 0, maxval = 100, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+// ── DETECCIÓN EXACTA DE ACTIVO (Sin fragilidad de substrings) ─────────────────
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+float sl_m       = manual_sl_mult
+float tp_m       = manual_tp_mult
+int   to_b       = manual_timeout_b
+int   pivot_l    = manual_pivot_l
+bool  use_trend  = manual_use_trend
+string d_m       = manual_dir_mode
+
+sym_key = use_auto_profile ? syminfo.basecurrency : "__MANUAL__"
+
+switch sym_key
+    "ALGO" =>
+        sl_m := 1.5, tp_m := 2.5, to_b := 0, pivot_l := 3, use_trend := false, d_m := "Ambos (Longs + Shorts)"
+    "HBAR" =>
+        sl_m := 2.5, tp_m := 3.5, to_b := 0, pivot_l := 3, use_trend := false, d_m := "Ambos (Longs + Shorts)"
+    => na  // sin perfil auto para este activo -> quedan los valores manuales
+
+// ── INDICADORES (RSI(14) RMA/Wilder nativo, EMA200, ATR(14)) ─────────────────
+rsi14  = ta.rsi(close, 14)
+ema200 = ta.ema(close, 200)
+atr_14 = ta.atr(14)
+
+// ── PIVOTES CONFIRMADOS (3 lookbacks posibles -- pivot_l exige "simple int") ─
+pl3 = ta.pivotlow(low, 3, 3)
+pl5 = ta.pivotlow(low, 5, 5)
+pl7 = ta.pivotlow(low, 7, 7)
+ph3 = ta.pivothigh(high, 3, 3)
+ph5 = ta.pivothigh(high, 5, 5)
+ph7 = ta.pivothigh(high, 7, 7)
+
+float pl = pivot_l == 3 ? pl3 : pivot_l == 5 ? pl5 : pl7
+float ph = pivot_l == 3 ? ph3 : pivot_l == 5 ? ph5 : ph7
+
+// RSI en la barra del pivote (pivot_l barras atrás desde la confirmación actual)
+float rsiAtPivotL = pivot_l == 3 ? rsi14[3] : pivot_l == 5 ? rsi14[5] : rsi14[7]
+
+var float prevPL    = na
+var int   prevPLBar = na
+var float prevPLRsi = na
+var float prevPH    = na
+var int   prevPHBar = na
+var float prevPHRsi = na
+
+bullish_sig = false
+bearish_sig = false
+
+if not na(pl)
+    int curBar = bar_index - pivot_l
+    if not na(prevPL) and (curBar - prevPLBar) <= 60
+        if pl < prevPL and rsiAtPivotL > prevPLRsi
+            bullish_sig := true
+    prevPL    := pl
+    prevPLBar := curBar
+    prevPLRsi := rsiAtPivotL
+
+if not na(ph)
+    int curBar = bar_index - pivot_l
+    if not na(prevPH) and (curBar - prevPHBar) <= 60
+        if ph > prevPH and rsiAtPivotL < prevPHRsi
+            bearish_sig := true
+    prevPH    := ph
+    prevPHBar := curBar
+    prevPHRsi := rsiAtPivotL
+
+// Filtro de tendencia (opcional, contra-tendencia): bullish solo si close<EMA200,
+// bearish solo si close>EMA200 -- coherente con la premisa de agotamiento de la
+// divergencia (NO es un filtro "a favor de tendencia" como en EMA Stack/CCI).
+bullish_ok = bullish_sig and (not use_trend or close < ema200)
+bearish_ok = bearish_sig and (not use_trend or close > ema200)
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+long_sig  = allow_l and bullish_ok[1] and (strategy.position_size == 0)  // señal cerrada en la barra anterior, entrada en open actual
+short_sig = allow_s and bearish_ok[1] and (strategy.position_size == 0)
+
+// ── DOBLE GUARDA DE STOP LOSS (Inferior > 0 y Superior <= 25% Precio) ────────
+sl_dist  = sl_m * atr_14
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+
+var float entry_atr = na
+
+if long_sig and valid_sl
+    entry_atr := atr_14
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("RSI_Div_Long", strategy.long, qty = qty_l)
+
+if short_sig and valid_sl
+    entry_atr := atr_14
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("RSI_Div_Short", strategy.short, qty = qty_s)
+
+// ── GESTIÓN DE SALIDA ANCLADA AL PRECIO REAL DE EJECUCIÓN ────────────────────
+if strategy.position_size > 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Long", "RSI_Div_Long", limit = avg_p + (tp_m * eff_atr), stop = avg_p - (sl_m * eff_atr))
+
+if strategy.position_size < 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Short", "RSI_Div_Short", limit = avg_p - (tp_m * eff_atr), stop = avg_p + (sl_m * eff_atr))
+
+if to_b > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_b)
+        strategy.close_all(comment = "TIMEOUT")

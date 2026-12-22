@@ -1,0 +1,7 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "ALTCOIN_SEASON_INDEX_TIMING",
+  "timeframe": "1d",
+  "status": "DISABLED",
+  "coins": []
+}

@@ -1,0 +1,7 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "SMC_ORDER_BLOCKS_BOS",
+  "timeframe": "1h",
+  "status": "DISABLED",
+  "coins": []
+}

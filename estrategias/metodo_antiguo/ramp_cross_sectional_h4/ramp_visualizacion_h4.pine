@@ -1,0 +1,152 @@
+// © deibiz4 — RAMP (Risk-Adjusted Momentum Percentile), visualización H4
+//@version=5
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+indicator("RAMP v4 — Visualización H4 (aprox.)", overlay=true, max_lines_count=20, max_labels_count=50)
+
+// ══════════════════════════════════════════════════════════════════════════════════════════
+// AVISO IMPORTANTE — LEER ANTES DE USAR
+//
+// El motor real de RAMP (scripts/divisas/hyperliquid_ramp_signals.py, el que ejecuta el bot)
+// calcula el percentil de RAMP de CADA MONEDA FRENTE A LAS OTRAS ~35 DEL UNIVERSO EN LA MISMA
+// BARRA. Pine Script, en un indicador de un solo símbolo, no puede replicar eso de forma fiel
+// sin traer datos de las 35 monedas con request.security() (posible, pero pesado y con límites
+// de Pine que obligan a recortar el universo).
+//
+// Este script es una APROXIMACIÓN para visualizar sobre el gráfico: en vez del percentil
+// cruzado real, usa el percentil del RAMP de ESTA moneda frente a SU PROPIO historial reciente
+// (percentrank). Es la misma idea (momentum ajustado por volatilidad, en el extremo) pero NO es
+// idéntico al motor de producción — puede marcar entradas que el bot real no tomaría (porque
+// esta moneda no estaba entre las más extremas del universo ESE día) y viceversa.
+//
+// Válido para: ver visualmente dónde habría estado el SL/TP/parcial de una señal.
+// NO válido para: contar cuántas señales genera, ni para backtestear con el Strategy Tester de
+// TradingView — esos números NO coincidirán con los del backtest real (estrategias/
+// ramp_cross_sectional_h4/README.md), porque falta el filtro cruzado y el cap de concurrencia.
+// ══════════════════════════════════════════════════════════════════════════════════════════
+
+// ── Parámetros (idénticos al motor real) ─────────────────────────────────────────────────────
+roc_len       = input.int(20, "ROC (barras)", group="RAMP")
+atr_len       = input.int(20, "ATR% (barras)", group="RAMP")
+ema_len       = input.int(100, "EMA tendencia propia", group="RAMP")
+pctl_len      = input.int(200, "Ventana del percentil aproximado (barras propias)", group="RAMP",
+               tooltip="El motor real compara contra 35 monedas EN LA MISMA BARRA. Aquí se aproxima comparando contra el historial de la propia moneda -- no es lo mismo, ver aviso arriba.")
+top_pctl      = input.float(85.0, "Percentil LONG >=", group="RAMP")
+bot_pctl      = input.float(15.0, "Percentil SHORT <=", group="RAMP")
+sl_mult       = input.float(2.0, "SL (x ATR14)", group="Salida")
+tp_mult       = input.float(3.0, "TP (x ATR14)", group="Salida")
+partial_frac  = input.float(0.67, "Parcial: fracción del camino al TP", group="Salida",
+               tooltip="Validado: reduce el drawdown ~25-30% manteniendo el beneficio neto (ver README, sección scale-out).")
+max_bars      = input.int(20, "Timeout (barras H4 = horas/4)", group="Salida")
+regime_ema_d1 = input.int(200, "EMA régimen BTC (D1)", group="Régimen")
+bos_pivot     = input.int(8, "BOS pivot_len", group="Confirmación (desempate visual)")
+bos_window    = input.int(15, "BOS ventana reciente", group="Confirmación (desempate visual)")
+
+// ── RAMP = ROC / ATR% ─────────────────────────────────────────────────────────────────────────
+roc = ta.roc(close, roc_len)
+tr  = ta.tr(true)
+atr_pct = ta.sma(tr, atr_len) / close * 100.0
+ramp = roc / (atr_pct + 1e-9)
+
+// Percentil APROXIMADO frente al propio historial (ver aviso) -- percentrank da 0-100
+pctl = ta.percentrank(ramp, pctl_len)
+
+ema_trend = ta.ema(close, ema_len)
+atr14 = ta.atr(14)
+
+// ── Régimen BTC D1 (dato real, vía request.security) ────────────────────────────────────────
+btc_close_d1 = request.security("BINANCE:BTCUSDT", "D", close[1], lookahead=barmerge.lookahead_off)
+btc_ema_d1   = request.security("BINANCE:BTCUSDT", "D", ta.ema(close, regime_ema_d1)[1], lookahead=barmerge.lookahead_off)
+regime_bull  = btc_close_d1 > btc_ema_d1
+
+// ── BOS (Break of Structure) reciente, como desempate visual (nunca filtro, igual que el motor real) ──
+ph = ta.pivothigh(high, bos_pivot, bos_pivot)
+pl = ta.pivotlow(low, bos_pivot, bos_pivot)
+var float last_ph = na
+var float last_pl = na
+if not na(ph)
+    last_ph := ph
+if not na(pl)
+    last_pl := pl
+bull_break = not na(last_ph) and close > last_ph
+bear_break = not na(last_pl) and close < last_pl
+bull_bos = ta.barssince(not bull_break) <= bos_window
+bear_bos = ta.barssince(not bear_break) <= bos_window
+
+// ── Señal ────────────────────────────────────────────────────────────────────────────────────
+long_sig  = pctl >= top_pctl and close > ema_trend and regime_bull
+short_sig = pctl <= bot_pctl and close < ema_trend and not regime_bull
+
+var float entry_p = na
+var float sl_p = na
+var float tp_p = na
+var float tp_partial_p = na
+var int   entry_bar = na
+var string dir = na
+var bool partial_hit = na
+var line  sl_line = na
+var line  tp_line = na
+var line  tp_partial_line = na
+var label entry_lbl = na
+
+in_trade = not na(dir)
+
+// nueva entrada: solo si no hay una operacion visual en curso (para no amontonar señales)
+if (long_sig or short_sig) and not in_trade
+    dir := long_sig ? "LONG" : "SHORT"
+    entry_p := close
+    entry_bar := bar_index
+    risk = sl_mult * atr14
+    sl_p := long_sig ? close - risk : close + risk
+    tp_p := long_sig ? close + tp_mult * atr14 : close - tp_mult * atr14
+    tp_partial_p := long_sig ? close + tp_mult * atr14 * partial_frac : close - tp_mult * atr14 * partial_frac
+    partial_hit := false
+
+    line.delete(sl_line)
+    line.delete(tp_line)
+    line.delete(tp_partial_line)
+    label.delete(entry_lbl)
+
+    sl_line := line.new(bar_index, sl_p, bar_index + max_bars, sl_p, color=color.red, width=1, style=line.style_dashed)
+    tp_line := line.new(bar_index, tp_p, bar_index + max_bars, tp_p, color=color.green, width=1, style=line.style_dashed)
+    tp_partial_line := line.new(bar_index, tp_partial_p, bar_index + max_bars, tp_partial_p, color=color.yellow, width=1, style=line.style_dotted)
+    entry_lbl := label.new(bar_index, entry_p, (long_sig ? "▲ RAMP LONG (aprox.)" : "▼ RAMP SHORT (aprox.)")
+       + "\nBOS: " + (long_sig ? str.tostring(bull_bos) : str.tostring(bear_bos)),
+       style=long_sig ? label.style_label_up : label.style_label_down,
+       color=long_sig ? color.new(color.green, 20) : color.new(color.red, 20),
+       textcolor=color.white, size=size.small)
+
+// gestión de la operación visual en curso
+if in_trade
+    is_long = dir == "LONG"
+    bars_held = bar_index - entry_bar
+
+    // cierre parcial (visual)
+    if not partial_hit
+        touched_partial = is_long ? high >= tp_partial_p : low <= tp_partial_p
+        if touched_partial
+            partial_hit := true
+            label.new(bar_index, tp_partial_p, "🟡 parcial 50%", style=label.style_label_down,
+               color=color.new(color.yellow, 30), textcolor=color.black, size=size.tiny)
+
+    hit_tp  = is_long ? high >= tp_p : low <= tp_p
+    hit_sl  = is_long ? low <= sl_p : high >= sl_p
+    hit_time = bars_held >= max_bars
+
+    if hit_tp or hit_sl or hit_time
+        txt = hit_tp ? "✅ TP" : hit_sl ? "❌ SL" : "⏱ TIMEOUT"
+        label.new(bar_index, is_long ? low : high, txt, style=is_long ? label.style_label_up : label.style_label_down,
+           color=color.new(color.gray, 20), textcolor=color.white, size=size.tiny)
+        dir := na
+        entry_p := na
+
+// ── Plots ────────────────────────────────────────────────────────────────────────────────────
+plot(ema_trend, "EMA tendencia propia", color=color.new(color.blue, 40))
+plotshape(long_sig and not in_trade[1], title="Señal LONG", style=shape.triangleup, location=location.belowbar,
+   color=color.green, size=size.tiny)
+plotshape(short_sig and not in_trade[1], title="Señal SHORT", style=shape.triangledown, location=location.abovebar,
+   color=color.red, size=size.tiny)
+
+// panel inferior: RAMP y su percentil aproximado (para depurar visualmente el filtro)
+// (usar en un panel separado si se prefiere: quitar overlay=true de arriba)
+
+bgcolor(regime_bull ? color.new(color.green, 96) : color.new(color.red, 96), title="Régimen BTC D1")

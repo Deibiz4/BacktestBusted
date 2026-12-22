@@ -1,0 +1,2 @@
+﻿Moneda,Estado,Timeframe,Config,IS Trades,IS WR (%),IS PF,IS PnL (R),IS MaxDD (R),IS MaxStreak,IS Calmar,OOS Trades,OOS WR (%),OOS PF,OOS PnL(R),OOS MaxDD(R),OOS MaxStreak,OOS Calmar,Veredicto
+BTC,MUESTRA INSUFICIENTE (Sin Confianza),4H,4H piv=5 tol=0.25 TP2R,105,36.2,0.99,-0.88,26.88,13,-0.03,17,52.9,2.03,8.76,4.29,4,2.04,Solo informativo: el veredicto es de cartera (ver README)

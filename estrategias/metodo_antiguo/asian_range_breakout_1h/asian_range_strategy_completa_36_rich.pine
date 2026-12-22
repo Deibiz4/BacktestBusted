@@ -1,0 +1,690 @@
+// ============================================================================
+// Asian Range Breakout [Live Metrics + Profiles] — 1H
+// ============================================================================
+// A session-range breakout strategy: measures the high/low range formed
+// during the Asian trading session (configurable UTC window, wraps midnight)
+// and enters on a breakout of that range within a separate entry-hours
+// window, with an optional EMA trend filter. SL is anchored to the opposite
+// side of the Asian range; TP is a multiple of the range size. Real
+// strategy() — opens and closes actual trades, reporting PF / Win Rate / Max
+// Drawdown / profitable years from trades ACTUALLY closed on the chart.
+//
+// Per-asset profiles: 35 coins passed the Risk Filter v2 institutional risk
+// audit (WR>=38%, MaxStreak<=6, MaxDD<=8R, Calmar>=1.5) after walk-forward
+// validation on 365 days out-of-sample. If the chart's asset matches one of
+// them, its audited Asian/entry windows and parameters load automatically
+// via `switch(sym)`; any other asset falls back to the manual inputs. Note:
+// one coin (HYPE) in this family is a Hyperliquid perp with no "USDT" spot
+// suffix — is_sym() still matches it via basecurrency.
+//
+// Logic: 1) Range — high/low accumulated while inside the Asian UTC window,
+//           frozen once the session ends.
+//        2) Breakout trigger — inside the entry window, high > asia_high
+//           (longs) / low < asia_low (shorts), at most once per UTC day.
+//        3) Optional trend filter — Close vs EMA(N) (EMA period 0 = off).
+//        4) Management — SL at the opposite range edge, TP = entry +-
+//           (TP multiplier x range size); unlike the other 5 families this
+//           risk distance is NOT ATR-based, matching the audited logic.
+// ============================================================================
+
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Asian Range Breakout [Live Metrics + Profiles, 35 Assets]",
+          overlay = true,
+          initial_capital       = 10000,
+          default_qty_type      = strategy.percent_of_equity,
+          default_qty_value     = 1,
+          commission_type       = strategy.commission.percent,
+          commission_value      = 0.08,
+          pyramiding            = 0,
+          process_orders_on_close = true,
+          calc_on_every_tick = true,
+          max_lines_count  = 300,
+          max_labels_count = 300,
+          max_boxes_count  = 100)
+
+// ── INPUTS ───────────────────────────────────────────────────────────────────
+var GRP_DIR = "Operating Mode"
+var GRP_MAN = "Manual Parameters (Fallback)"
+var GRP_ATR = "Risk Management"
+var GRP_VIS = "Visualization & Tables"
+
+use_profile = input.bool(true, "Use automatic per-asset profile", group = GRP_DIR,
+                         tooltip = "If the chart's asset matches one of the 35 validated (Risk Filter v2, OOS-tested) coins, its audited parameters load automatically. Otherwise the manual inputs below are used as a fallback.")
+manual_dir_mode = input.string("Ambos (Longs + Shorts)", "Signal Direction (manual)",
+                          options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"],
+                          group   = GRP_DIR)
+
+manual_asia_start  = input.int(22, "Asian Session Start (UTC, manual)", minval = 0, maxval = 23, group = GRP_MAN)
+manual_asia_end    = input.int(2,  "Asian Session End (UTC, manual)",   minval = 0, maxval = 23, group = GRP_MAN)
+manual_entry_start = input.int(7,  "Entry Window Start (UTC, manual)",  minval = 0, maxval = 23, group = GRP_MAN)
+manual_entry_end   = input.int(20, "Entry Window End (UTC, manual)",    minval = 0, maxval = 23, group = GRP_MAN)
+manual_ema_len     = input.int(100,"Trend EMA Period, 0=off (manual)",  minval = 0, maxval = 300, group = GRP_MAN)
+manual_tp_mult     = input.float(3.0, "TP Multiplier x Asian Range (manual)", minval = 0.5, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout     = input.int(0, "Timeout in H1 bars, 0=off (manual)", minval = 0, maxval = 100, group = GRP_MAN)
+
+risk_pct_equity = input.float(1.0, "Risk per trade (% equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_ATR,
+                           tooltip = "Each trade risks this % of capital if it hits the SL — the definition of '1R' used throughout the metrics table.")
+
+show_sltp  = input.bool(true,  "Show SL/TP boxes and lines", group = GRP_VIS)
+show_bg    = input.bool(true,  "Background by trend/state",  group = GRP_VIS)
+show_table = input.bool(true,  "Show status table",          group = GRP_VIS)
+show_stats = input.bool(true,  "Show live metrics",          group = GRP_VIS)
+
+// ── EXACT ASSET DETECTION (basecurrency + ticker suffix variants) ───────────
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+sym = base_sym
+
+// ── PER-ASSET PROFILES — generated from the audited bot_config.json ─────────
+// Risk Filter v2 methodology (institutional risk audit): WR>=38%, MaxStreak<=6,
+// MaxDD<=8R, Calmar>=1.5. Multicriteria optimization on IS data, validated on
+// 365-day OOS. Only coins that passed the filter are profiled here; any other
+// asset falls back to the manual inputs above.
+// switch (not if/else if) is used deliberately: each branch is a one-line
+// expression with no nested block to mis-indent (see CHANGELOG.md, "Fix
+// post-despliegue: 4 Pine Scripts de Risk v2 no compilaban").
+eff_a_start = switch
+    not use_profile => manual_asia_start
+    sym == "DYDX" => 0
+    sym == "DOT" => 22
+    sym == "BNB" => 0
+    sym == "NEAR" => 22
+    sym == "UNI" => 0
+    sym == "LINK" => 0
+    sym == "SHIB" => 22
+    sym == "HBAR" => 0
+    sym == "ETH" => 22
+    sym == "INJ" => 0
+    sym == "NEO" => 0
+    sym == "POL" => 0
+    sym == "LTC" => 22
+    sym == "SAND" => 22
+    sym == "SNX" => 22
+    sym == "OP" => 22
+    sym == "THETA" => 22
+    sym == "ADA" => 0
+    sym == "SOL" => 22
+    sym == "FIL" => 22
+    sym == "STX" => 0
+    sym == "AVAX" => 0
+    sym == "SUI" => 22
+    sym == "AAVE" => 22
+    sym == "ATOM" => 0
+    sym == "TAO" => 22
+    sym == "RUNE" => 0
+    sym == "DOGE" => 22
+    sym == "XRP" => 22
+    sym == "ARB" => 0
+    sym == "MANA" => 22
+    sym == "RENDER" => 22
+    sym == "BCH" => 0
+    sym == "ALGO" => 0
+    sym == "HYPE" => 22
+    => manual_asia_start
+eff_a_end = switch
+    not use_profile => manual_asia_end
+    sym == "DYDX" => 6
+    sym == "DOT" => 2
+    sym == "BNB" => 6
+    sym == "NEAR" => 2
+    sym == "UNI" => 8
+    sym == "LINK" => 6
+    sym == "SHIB" => 2
+    sym == "HBAR" => 6
+    sym == "ETH" => 2
+    sym == "INJ" => 8
+    sym == "NEO" => 8
+    sym == "POL" => 8
+    sym == "LTC" => 2
+    sym == "SAND" => 2
+    sym == "SNX" => 2
+    sym == "OP" => 2
+    sym == "THETA" => 2
+    sym == "ADA" => 8
+    sym == "SOL" => 2
+    sym == "FIL" => 2
+    sym == "STX" => 8
+    sym == "AVAX" => 8
+    sym == "SUI" => 2
+    sym == "AAVE" => 2
+    sym == "ATOM" => 6
+    sym == "TAO" => 2
+    sym == "RUNE" => 8
+    sym == "DOGE" => 2
+    sym == "XRP" => 2
+    sym == "ARB" => 6
+    sym == "MANA" => 2
+    sym == "RENDER" => 2
+    sym == "BCH" => 6
+    sym == "ALGO" => 8
+    sym == "HYPE" => 2
+    => manual_asia_end
+eff_e_start = switch
+    not use_profile => manual_entry_start
+    sym == "DYDX" => 7
+    sym == "DOT" => 8
+    sym == "BNB" => 7
+    sym == "NEAR" => 8
+    sym == "UNI" => 7
+    sym == "LINK" => 8
+    sym == "SHIB" => 8
+    sym == "HBAR" => 7
+    sym == "ETH" => 8
+    sym == "INJ" => 7
+    sym == "NEO" => 7
+    sym == "POL" => 8
+    sym == "LTC" => 8
+    sym == "SAND" => 7
+    sym == "SNX" => 8
+    sym == "OP" => 7
+    sym == "THETA" => 7
+    sym == "ADA" => 7
+    sym == "SOL" => 7
+    sym == "FIL" => 7
+    sym == "STX" => 7
+    sym == "AVAX" => 7
+    sym == "SUI" => 7
+    sym == "AAVE" => 7
+    sym == "ATOM" => 7
+    sym == "TAO" => 7
+    sym == "RUNE" => 8
+    sym == "DOGE" => 7
+    sym == "XRP" => 8
+    sym == "ARB" => 8
+    sym == "MANA" => 8
+    sym == "RENDER" => 7
+    sym == "BCH" => 8
+    sym == "ALGO" => 7
+    sym == "HYPE" => 7
+    => manual_entry_start
+eff_e_end = switch
+    not use_profile => manual_entry_end
+    sym == "DYDX" => 20
+    sym == "DOT" => 18
+    sym == "BNB" => 20
+    sym == "NEAR" => 18
+    sym == "UNI" => 20
+    sym == "LINK" => 18
+    sym == "SHIB" => 18
+    sym == "HBAR" => 20
+    sym == "ETH" => 18
+    sym == "INJ" => 20
+    sym == "NEO" => 20
+    sym == "POL" => 18
+    sym == "LTC" => 18
+    sym == "SAND" => 20
+    sym == "SNX" => 18
+    sym == "OP" => 20
+    sym == "THETA" => 20
+    sym == "ADA" => 20
+    sym == "SOL" => 20
+    sym == "FIL" => 20
+    sym == "STX" => 20
+    sym == "AVAX" => 20
+    sym == "SUI" => 20
+    sym == "AAVE" => 20
+    sym == "ATOM" => 20
+    sym == "TAO" => 20
+    sym == "RUNE" => 18
+    sym == "DOGE" => 20
+    sym == "XRP" => 18
+    sym == "ARB" => 18
+    sym == "MANA" => 18
+    sym == "RENDER" => 20
+    sym == "BCH" => 18
+    sym == "ALGO" => 20
+    sym == "HYPE" => 20
+    => manual_entry_end
+eff_ema_len = switch
+    not use_profile => manual_ema_len
+    sym == "DYDX" => 200
+    sym == "DOT" => 100
+    sym == "BNB" => 100
+    sym == "NEAR" => 100
+    sym == "UNI" => 50
+    sym == "LINK" => 100
+    sym == "SHIB" => 50
+    sym == "HBAR" => 50
+    sym == "ETH" => 50
+    sym == "INJ" => 200
+    sym == "NEO" => 0
+    sym == "POL" => 100
+    sym == "LTC" => 0
+    sym == "SAND" => 100
+    sym == "SNX" => 0
+    sym == "OP" => 50
+    sym == "THETA" => 50
+    sym == "ADA" => 200
+    sym == "SOL" => 100
+    sym == "FIL" => 50
+    sym == "STX" => 50
+    sym == "AVAX" => 50
+    sym == "SUI" => 200
+    sym == "AAVE" => 100
+    sym == "ATOM" => 100
+    sym == "TAO" => 100
+    sym == "RUNE" => 50
+    sym == "DOGE" => 200
+    sym == "XRP" => 0
+    sym == "ARB" => 200
+    sym == "MANA" => 200
+    sym == "RENDER" => 100
+    sym == "BCH" => 50
+    sym == "ALGO" => 100
+    sym == "HYPE" => 0
+    => manual_ema_len
+eff_tp_mult = switch
+    not use_profile => manual_tp_mult
+    sym == "DYDX" => 2.5
+    sym == "DOT" => 3.5
+    sym == "BNB" => 4.0
+    sym == "NEAR" => 4.0
+    sym == "UNI" => 3.5
+    sym == "LINK" => 4.0
+    sym == "SHIB" => 4.0
+    sym == "HBAR" => 2.5
+    sym == "ETH" => 4.0
+    sym == "INJ" => 2.0
+    sym == "NEO" => 3.0
+    sym == "POL" => 1.5
+    sym == "LTC" => 4.0
+    sym == "SAND" => 1.5
+    sym == "SNX" => 3.5
+    sym == "OP" => 2.5
+    sym == "THETA" => 4.0
+    sym == "ADA" => 1.5
+    sym == "SOL" => 4.0
+    sym == "FIL" => 2.5
+    sym == "STX" => 3.0
+    sym == "AVAX" => 1.5
+    sym == "SUI" => 2.0
+    sym == "AAVE" => 4.0
+    sym == "ATOM" => 1.5
+    sym == "TAO" => 2.5
+    sym == "RUNE" => 3.5
+    sym == "DOGE" => 2.5
+    sym == "XRP" => 3.0
+    sym == "ARB" => 1.5
+    sym == "MANA" => 3.5
+    sym == "RENDER" => 4.0
+    sym == "BCH" => 1.5
+    sym == "ALGO" => 2.0
+    sym == "HYPE" => 1.5
+    => manual_tp_mult
+eff_to = switch
+    not use_profile => manual_timeout
+    sym == "DYDX" => 0
+    sym == "DOT" => 0
+    sym == "BNB" => 0
+    sym == "NEAR" => 0
+    sym == "UNI" => 0
+    sym == "LINK" => 0
+    sym == "SHIB" => 0
+    sym == "HBAR" => 0
+    sym == "ETH" => 0
+    sym == "INJ" => 24
+    sym == "NEO" => 0
+    sym == "POL" => 0
+    sym == "LTC" => 0
+    sym == "SAND" => 0
+    sym == "SNX" => 0
+    sym == "OP" => 0
+    sym == "THETA" => 0
+    sym == "ADA" => 0
+    sym == "SOL" => 0
+    sym == "FIL" => 0
+    sym == "STX" => 0
+    sym == "AVAX" => 0
+    sym == "SUI" => 0
+    sym == "AAVE" => 0
+    sym == "ATOM" => 0
+    sym == "TAO" => 0
+    sym == "RUNE" => 0
+    sym == "DOGE" => 0
+    sym == "XRP" => 0
+    sym == "ARB" => 0
+    sym == "MANA" => 0
+    sym == "RENDER" => 0
+    sym == "BCH" => 8
+    sym == "ALGO" => 0
+    sym == "HYPE" => 0
+    => manual_timeout
+eff_dir = switch
+    not use_profile => manual_dir_mode
+    sym == "DYDX" => "Solo SHORTS"
+    sym == "DOT" => "Solo SHORTS"
+    sym == "BNB" => "Ambos (Longs + Shorts)"
+    sym == "NEAR" => "Ambos (Longs + Shorts)"
+    sym == "UNI" => "Ambos (Longs + Shorts)"
+    sym == "LINK" => "Ambos (Longs + Shorts)"
+    sym == "SHIB" => "Solo SHORTS"
+    sym == "HBAR" => "Ambos (Longs + Shorts)"
+    sym == "ETH" => "Ambos (Longs + Shorts)"
+    sym == "INJ" => "Solo LONGS"
+    sym == "NEO" => "Ambos (Longs + Shorts)"
+    sym == "POL" => "Solo SHORTS"
+    sym == "LTC" => "Ambos (Longs + Shorts)"
+    sym == "SAND" => "Solo SHORTS"
+    sym == "SNX" => "Ambos (Longs + Shorts)"
+    sym == "OP" => "Ambos (Longs + Shorts)"
+    sym == "THETA" => "Solo SHORTS"
+    sym == "ADA" => "Ambos (Longs + Shorts)"
+    sym == "SOL" => "Solo SHORTS"
+    sym == "FIL" => "Ambos (Longs + Shorts)"
+    sym == "STX" => "Ambos (Longs + Shorts)"
+    sym == "AVAX" => "Ambos (Longs + Shorts)"
+    sym == "SUI" => "Solo SHORTS"
+    sym == "AAVE" => "Solo SHORTS"
+    sym == "ATOM" => "Solo SHORTS"
+    sym == "TAO" => "Solo SHORTS"
+    sym == "RUNE" => "Ambos (Longs + Shorts)"
+    sym == "DOGE" => "Solo SHORTS"
+    sym == "XRP" => "Ambos (Longs + Shorts)"
+    sym == "ARB" => "Solo SHORTS"
+    sym == "MANA" => "Solo SHORTS"
+    sym == "RENDER" => "Solo SHORTS"
+    sym == "BCH" => "Solo SHORTS"
+    sym == "ALGO" => "Solo SHORTS"
+    sym == "HYPE" => "Solo LONGS"
+    => manual_dir_mode
+
+// ── AUDITED VALIDATION DATA (per asset, for the status table) ───────────────
+var array<string> audit_sym    = array.from("DYDX", "DOT", "BNB", "NEAR", "UNI", "LINK", "SHIB", "HBAR", "ETH", "INJ", "NEO", "POL", "LTC", "SAND", "SNX", "OP", "THETA", "ADA", "SOL", "FIL", "STX", "AVAX", "SUI", "AAVE", "ATOM", "TAO", "RUNE", "DOGE", "XRP", "ARB", "MANA", "RENDER", "BCH", "ALGO", "HYPE")
+var array<string> audit_dir    = array.from("Solo SHORTS", "Solo SHORTS", "Ambos (Longs + Shorts)", "Ambos (Longs + Shorts)", "Ambos (Longs + Shorts)", "Ambos (Longs + Shorts)", "Solo SHORTS", "Ambos (Longs + Shorts)", "Ambos (Longs + Shorts)", "Solo LONGS", "Ambos (Longs + Shorts)", "Solo SHORTS", "Ambos (Longs + Shorts)", "Solo SHORTS", "Ambos (Longs + Shorts)", "Ambos (Longs + Shorts)", "Solo SHORTS", "Ambos (Longs + Shorts)", "Solo SHORTS", "Ambos (Longs + Shorts)", "Ambos (Longs + Shorts)", "Ambos (Longs + Shorts)", "Solo SHORTS", "Solo SHORTS", "Solo SHORTS", "Solo SHORTS", "Ambos (Longs + Shorts)", "Solo SHORTS", "Ambos (Longs + Shorts)", "Solo SHORTS", "Solo SHORTS", "Solo SHORTS", "Solo SHORTS", "Solo SHORTS", "Solo LONGS")
+var array<float>  audit_oos_pf = array.from(1.65, 1.66, 2.2, 1.61, 2.17, 1.72, 1.7, 1.51, 1.66, 1.31, 1.62, 1.42, 1.49, 1.28, 1.47, 1.28, 1.86, 1.2, 1.27, 1.23, 1.5, 1.28, 1.23, 1.5, 1.21, 1.24, 1.69, 1.26, 1.24, 1.19, 1.39, 1.31, 1.15, 1.18, 1.72)
+var array<float>  audit_oos_wr = array.from(45.7, 42.4, 47.4, 40.6, 52.4, 38.0, 41.7, 47.0, 42.2, 47.3, 42.6, 54.5, 38.9, 58.6, 45.3, 49.1, 47.2, 53.1, 38.6, 46.3, 40.0, 51.9, 51.2, 41.3, 54.5, 42.5, 41.4, 47.6, 43.8, 51.7, 44.7, 38.3, 45.0, 44.0, 62.5)
+var array<float>  audit_oos_r  = array.from(29.72, 26.38, 25.55, 24.54, 24.2, 23.63, 20.58, 19.0, 18.4, 18.01, 17.96, 17.54, 17.4, 17.39, 17.11, 17.05, 17.04, 16.42, 16.22, 15.74, 15.62, 15.09, 14.72, 13.98, 12.49, 12.4, 12.14, 11.87, 11.26, 11.22, 10.7, 9.31, 8.82, 8.81, 7.19)
+var array<float>  audit_oos_dd = array.from(7.35, 7.88, 5.29, 7.33, 5.13, 6.41, 4.21, 5.49, 6.91, 7.82, 4.32, 5.43, 6.57, 6.29, 6.09, 7.3, 4.14, 7.5, 7.73, 7.01, 6.53, 7.26, 6.61, 5.33, 6.67, 8.0, 5.25, 5.97, 6.14, 7.38, 5.26, 5.97, 5.68, 5.33, 4.44)
+var array<int>    audit_oos_n  = array.from(81, 66, 38, 64, 42, 50, 48, 66, 45, 129, 47, 88, 54, 140, 64, 112, 36, 162, 88, 123, 50, 106, 121, 46, 121, 87, 29, 82, 80, 118, 47, 47, 200, 84, 24)
+var array<float>  audit_calmar = array.from(4.04, 3.35, 4.83, 3.35, 4.72, 3.69, 4.88, 3.46, 2.66, 2.3, 4.15, 3.23, 2.65, 2.77, 2.81, 2.34, 4.12, 2.19, 2.1, 2.25, 2.39, 2.08, 2.23, 2.62, 1.87, 1.55, 2.31, 1.99, 1.84, 1.52, 2.04, 1.56, 1.55, 1.65, 1.62)
+
+audit_idx   = array.indexof(audit_sym, sym)
+has_profile = audit_idx >= 0
+validated   = has_profile and use_profile
+
+// ── ASIAN SESSION RANGE CALCULATION ──────────────────────────────────────────
+cur_h = hour(time, "UTC")
+cur_d = dayofmonth(time, "UTC")
+
+is_asia_bar = (eff_a_start > eff_a_end) ? (cur_h >= eff_a_start or cur_h < eff_a_end) : (cur_h >= eff_a_start and cur_h < eff_a_end)
+
+var float asia_high      = na
+var float asia_low       = na
+var float range_size     = na
+var int   last_trade_day = -1
+
+new_asia_session = is_asia_bar and not is_asia_bar[1]
+
+if new_asia_session
+    asia_high := high
+    asia_low  := low
+else if is_asia_bar
+    asia_high := math.max(nz(asia_high, high), high)
+    asia_low  := math.min(nz(asia_low, low), low)
+
+if not is_asia_bar and is_asia_bar[1]
+    range_size := asia_high - asia_low
+
+ema_val  = eff_ema_len > 0 ? ta.ema(close, eff_ema_len) : na
+trend_up = eff_ema_len > 0 ? (close > ema_val) : true
+trend_dn = eff_ema_len > 0 ? (close < ema_val) : true
+
+atr_val = ta.atr(14)  // informational only (this family's risk is range-based, not ATR-based)
+
+in_entry_window  = (cur_h >= eff_e_start and cur_h <= eff_e_end)
+can_trade_today  = (last_trade_day != cur_d)
+valid_range      = not na(asia_high) and not na(asia_low) and not na(range_size) and (range_size > 0)
+
+plot(eff_ema_len > 0 ? ema_val : na, "Trend EMA", color = color.new(color.orange, 15), linewidth = 2)
+plot(valid_range ? asia_high : na, "Asian High", color = color.new(color.aqua, 40), style = plot.style_circles)
+plot(valid_range ? asia_low  : na, "Asian Low",  color = color.new(color.aqua, 40), style = plot.style_circles)
+
+// ── REAL TRADE EXECUTION — range-based SL/TP, qty sized by % equity risk ────
+// This family's SL is the opposite edge of the Asian range (not ATR-based),
+// matching the audited logic. SL/TP are still computed once at signal time
+// and then re-anchored to strategy.position_avg_price for management,
+// consistent with the rest of the portfolio.
+allow_l = (eff_dir == "Solo LONGS" or eff_dir == "Ambos (Longs + Shorts)")
+allow_s = (eff_dir == "Solo SHORTS" or eff_dir == "Ambos (Longs + Shorts)")
+
+raw_long  = in_entry_window and valid_range and can_trade_today and (high > asia_high) and trend_up and allow_l
+raw_short = in_entry_window and valid_range and can_trade_today and (low < asia_low)   and trend_dn and allow_s
+
+long_sig  = raw_long  and (strategy.position_size == 0)
+short_sig = raw_short and (strategy.position_size == 0)
+
+var float risk_dist = na
+var float sl_dist   = na
+var int   entry_bar = na
+eff_rr = 1.0  // shown for table/box compatibility; real R:R varies bar to bar with range_size
+
+if long_sig
+    sl_p = asia_low
+    tp_p = close + (eff_tp_mult * range_size)
+    sl_dist := close - sl_p
+    // Double SL guard: distance must be positive AND not disproportionate vs price
+    if sl_dist > 0 and sl_dist <= (close * 0.25)
+        risk_dist := sl_dist
+        entry_bar := bar_index
+        last_trade_day := cur_d
+        qty_l = (strategy.equity * (risk_pct_equity / 100.0)) / sl_dist
+        strategy.entry("Long", strategy.long, qty = qty_l)
+        strategy.exit("Exit_Long", "Long", limit = tp_p, stop = sl_p)
+
+if short_sig
+    sl_p = asia_high
+    tp_p = close - (eff_tp_mult * range_size)
+    sl_dist := sl_p - close
+    // Double SL guard: distance must be positive AND not disproportionate vs price
+    if sl_dist > 0 and sl_dist <= (close * 0.25)
+        risk_dist := sl_dist
+        entry_bar := bar_index
+        last_trade_day := cur_d
+        qty_s = (strategy.equity * (risk_pct_equity / 100.0)) / sl_dist
+        strategy.entry("Short", strategy.short, qty = qty_s)
+        strategy.exit("Exit_Short", "Short", limit = tp_p, stop = sl_p)
+
+if eff_to > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= eff_to
+        strategy.close_all(comment = "Timeout")
+
+// ── SL / TP PROJECTION BOXES & LINES (visual, at signal time) ───────────────
+// TP here is entry +- (multiplier x Asian range size), not xATR — matches
+// the exec block above and the audited backtest logic for this family.
+if show_sltp
+    proj_bars = eff_to > 0 ? eff_to : 24
+
+    if long_sig
+        entry_p  = close
+        sl_p     = asia_low
+        tp_p     = close + (eff_tp_mult * range_size)
+        end_idx  = bar_index + proj_bars
+        box.new(bar_index, tp_p, end_idx, sl_p,
+                border_color = color.new(color.lime, 60), bgcolor = color.new(color.lime, 93), border_width = 1)
+        line.new(bar_index, entry_p, end_idx, entry_p, color = color.new(color.yellow, 20), width = 1, style = line.style_dotted)
+        line.new(bar_index, sl_p, end_idx, sl_p, color = color.new(color.red, 10), width = 2)
+        label.new(end_idx, sl_p, "SL: " + str.tostring(sl_p, format.mintick),
+                  xloc = xloc.bar_index, yloc = yloc.price, color = color.new(color.red, 20), textcolor = color.white,
+                  style = label.style_label_left, size = size.tiny)
+        line.new(bar_index, tp_p, end_idx, tp_p, color = color.new(color.lime, 10), width = 2)
+        label.new(end_idx, tp_p, "TP: " + str.tostring(tp_p, format.mintick),
+                  xloc = xloc.bar_index, yloc = yloc.price, color = color.new(color.lime, 20), textcolor = color.black,
+                  style = label.style_label_left, size = size.tiny)
+
+    if short_sig
+        entry_p  = close
+        sl_p     = asia_high
+        tp_p     = close - (eff_tp_mult * range_size)
+        end_idx  = bar_index + proj_bars
+        box.new(bar_index, sl_p, end_idx, tp_p,
+                border_color = color.new(color.red, 60), bgcolor = color.new(color.red, 93), border_width = 1)
+        line.new(bar_index, entry_p, end_idx, entry_p, color = color.new(color.yellow, 20), width = 1, style = line.style_dotted)
+        line.new(bar_index, sl_p, end_idx, sl_p, color = color.new(color.red, 10), width = 2)
+        label.new(end_idx, sl_p, "SL: " + str.tostring(sl_p, format.mintick),
+                  xloc = xloc.bar_index, yloc = yloc.price, color = color.new(color.red, 20), textcolor = color.white,
+                  style = label.style_label_left, size = size.tiny)
+        line.new(bar_index, tp_p, end_idx, tp_p, color = color.new(color.lime, 10), width = 2)
+        label.new(end_idx, tp_p, "TP: " + str.tostring(tp_p, format.mintick),
+                  xloc = xloc.bar_index, yloc = yloc.price, color = color.new(color.lime, 20), textcolor = color.black,
+                  style = label.style_label_left, size = size.tiny)
+
+if long_sig
+    label.new(bar_index, low - (close * 0.003),
+              "🟢 LONG " + str.tostring(close, format.mintick),
+              xloc = xloc.bar_index, yloc = yloc.price, color = color.new(color.lime, 10), textcolor = color.black,
+              style = label.style_label_up, size = size.small)
+
+if short_sig
+    label.new(bar_index, high + (close * 0.003),
+              "🔴 SHORT " + str.tostring(close, format.mintick),
+              xloc = xloc.bar_index, yloc = yloc.price, color = color.new(color.red, 10), textcolor = color.white,
+              style = label.style_label_down, size = size.small)
+
+bgcolor(show_bg ? (is_asia_bar ? color.new(color.aqua, 92) : na) : na, title = "Asian Session Background")
+
+// ── R-MULTIPLE RESULTS TRACKING (for the live metrics table) ────────────────
+var int             last_closed_count = 0
+var array<float>    rHistory          = array.new_float(0)
+var map<int, float> yearR             = map.new<int, float>()
+
+if strategy.closedtrades > last_closed_count
+    idx         = strategy.closedtrades - 1
+    entry_price = strategy.closedtrades.entry_price(idx)
+    exit_price  = strategy.closedtrades.exit_price(idx)
+    trade_size  = strategy.closedtrades.size(idx)
+    exit_time   = strategy.closedtrades.exit_time(idx)
+
+    price_diff = exit_price - entry_price
+    trade_r    = (na(risk_dist) or risk_dist == 0) ? na : (trade_size > 0 ? price_diff / risk_dist : -price_diff / risk_dist)
+
+    if not na(trade_r)
+        array.push(rHistory, trade_r)
+        yr   = year(exit_time)
+        prev = map.contains(yearR, yr) ? map.get(yearR, yr) : 0.0
+        map.put(yearR, yr, prev + trade_r)
+
+    last_closed_count := strategy.closedtrades
+
+// ── LIVE STATUS TABLE ─────────────────────────────────────────────────────────
+if show_table and barstate.islast
+    var tbl = table.new(position.top_right, 2, 10,
+                        bgcolor      = color.new(color.black, 40),
+                        border_color = color.new(color.gray, 60),
+                        border_width = 1,
+                        frame_color  = color.new(color.gray, 40),
+                        frame_width  = 1)
+
+    table.cell(tbl, 0, 0, syminfo.ticker + " Asian Range", text_color = color.white, text_size = size.small,
+               bgcolor = color.new(color.navy, 20), text_halign = text.align_left)
+    table.cell(tbl, 1, 0, timeframe.period, text_color = color.silver, text_size = size.small,
+               bgcolor = color.new(color.navy, 20), text_halign = text.align_right)
+
+    table.cell(tbl, 0, 1, "Asian Window (UTC)", text_color = color.silver, text_size = size.tiny, text_halign = text.align_left)
+    table.cell(tbl, 1, 1, str.tostring(eff_a_start) + "h-" + str.tostring(eff_a_end) + "h", text_color = color.white, text_size = size.tiny, text_halign = text.align_right)
+
+    table.cell(tbl, 0, 2, "Entry Window (UTC)", text_color = color.silver, text_size = size.tiny, text_halign = text.align_left)
+    table.cell(tbl, 1, 2, str.tostring(eff_e_start) + "h-" + str.tostring(eff_e_end) + "h", text_color = color.white, text_size = size.tiny, text_halign = text.align_right)
+
+    table.cell(tbl, 0, 3, "Asian Range", text_color = color.silver, text_size = size.tiny, text_halign = text.align_left)
+    table.cell(tbl, 1, 3, valid_range ? str.tostring(range_size, format.mintick) : "—", text_color = color.aqua, text_size = size.tiny, text_halign = text.align_right)
+
+    table.cell(tbl, 0, 4, "Session State", text_color = color.silver, text_size = size.tiny, text_halign = text.align_left)
+    table.cell(tbl, 1, 4, is_asia_bar ? "🌙 In Asian session" : in_entry_window ? "☀️ In entry window" : "Waiting", text_color = is_asia_bar ? color.aqua : in_entry_window ? color.yellow : color.gray, text_size = size.tiny, text_halign = text.align_right)
+
+    status_str = validated ? "✅ VALIDATED (OOS)" : (has_profile ? "⚙️ Manual (profile OFF)" : "❌ NOT VALIDATED")
+    status_col = validated ? color.lime : (has_profile ? color.gray : color.red)
+    table.cell(tbl, 0, 5, "Asset Status", text_color = color.silver, text_size = size.tiny, text_halign = text.align_left)
+    table.cell(tbl, 1, 5, status_str, text_color = status_col, text_size = size.small, text_halign = text.align_right)
+
+    pfwr_str = validated ? "PF " + str.tostring(array.get(audit_oos_pf, audit_idx), "#.##") + " · WR " + str.tostring(array.get(audit_oos_wr, audit_idx), "#.0") + "% (N=" + str.tostring(array.get(audit_oos_n, audit_idx)) + ")" : "—"
+    table.cell(tbl, 0, 6, "Audited OOS PF/WR", text_color = color.silver, text_size = size.tiny, text_halign = text.align_left)
+    table.cell(tbl, 1, 6, pfwr_str, text_color = color.yellow, text_size = size.tiny, text_halign = text.align_right)
+
+    hist_str = validated ? "+" + str.tostring(array.get(audit_oos_r, audit_idx), "#.#") + "R · MaxDD " + str.tostring(array.get(audit_oos_dd, audit_idx), "#.#") + "R · Calmar " + str.tostring(array.get(audit_calmar, audit_idx), "#.##") : "—"
+    table.cell(tbl, 0, 7, "OOS History", text_color = color.silver, text_size = size.tiny, text_halign = text.align_left)
+    table.cell(tbl, 1, 7, hist_str, text_color = color.yellow, text_size = size.tiny, text_halign = text.align_right)
+
+    dirto_str = validated ? array.get(audit_dir, audit_idx) + " · " + (eff_to > 0 ? "Timeout " + str.tostring(eff_to) : "No Timeout") : "—"
+    table.cell(tbl, 0, 8, "Direction / Timeout", text_color = color.silver, text_size = size.tiny, text_halign = text.align_left)
+    table.cell(tbl, 1, 8, dirto_str, text_color = color.orange, text_size = size.tiny, text_halign = text.align_right)
+
+    pos_str = strategy.position_size > 0 ? "▶  IN LONG" : strategy.position_size < 0 ? "▶  IN SHORT" : (long_sig ? "▶  LONG (new)" : short_sig ? "▶  SHORT (new)" : "—  HOLD")
+    pos_col = strategy.position_size > 0 or long_sig ? color.lime : strategy.position_size < 0 or short_sig ? color.red : color.gray
+    table.cell(tbl, 0, 9, "Current Signal", text_color = color.silver, text_size = size.tiny, text_halign = text.align_left)
+    table.cell(tbl, 1, 9, pos_str, text_color = pos_col, text_size = size.normal, text_halign = text.align_right)
+
+// ── LIVE METRICS TABLE (calculated from trades ACTUALLY closed on this chart) ─
+if show_stats and barstate.islast
+    var stats = table.new(position.bottom_right, 2, 6,
+                          bgcolor      = color.new(color.black, 40),
+                          border_color = color.new(color.gray, 60),
+                          border_width = 1)
+
+    n_trades     = array.size(rHistory)
+    wins         = 0
+    gross_profit = 0.0
+    gross_loss   = 0.0
+    total_r      = 0.0
+    cum          = 0.0
+    peak         = 0.0
+    max_dd       = 0.0
+
+    for i = 0 to n_trades - 1
+        r = array.get(rHistory, i)
+        total_r += r
+        if r > 0
+            wins += 1
+            gross_profit += r
+        else
+            gross_loss += -r
+        cum += r
+        if cum > peak
+            peak := cum
+        dd = peak - cum
+        if dd > max_dd
+            max_dd := dd
+
+    win_rate      = n_trades > 0 ? (wins / n_trades) * 100.0 : na
+    profit_factor = gross_loss > 0 ? gross_profit / gross_loss : na
+
+    years_total    = map.size(yearR)
+    years_positive = 0
+    for [k, v] in yearR
+        if v > 0
+            years_positive += 1
+
+    table.cell(stats, 0, 0, "Live Metrics", text_color = color.white,  text_size = size.tiny, bgcolor = color.new(color.navy, 30))
+    table.cell(stats, 1, 0, syminfo.ticker + " · " + timeframe.period, text_color = color.silver, text_size = size.tiny, bgcolor = color.new(color.navy, 30))
+
+    table.cell(stats, 0, 1, "Total Profit", text_color = color.silver, text_size = size.tiny)
+    table.cell(stats, 1, 1, (total_r >= 0 ? "+" : "") + str.tostring(total_r, "#.0") + " R",
+               text_color = total_r >= 0 ? color.lime : color.red, text_size = size.small)
+
+    table.cell(stats, 0, 2, "Profit Factor (PF)", text_color = color.silver, text_size = size.tiny)
+    table.cell(stats, 1, 2, na(profit_factor) ? "N/A" : str.tostring(profit_factor, "#.##"),
+               text_color = color.lime, text_size = size.tiny)
+
+    table.cell(stats, 0, 3, "Win Rate", text_color = color.silver, text_size = size.tiny)
+    table.cell(stats, 1, 3, na(win_rate) ? "N/A (N=0)" : str.tostring(win_rate, "#.0") + "% (N=" + str.tostring(n_trades) + ")",
+               text_color = color.white, text_size = size.tiny)
+
+    table.cell(stats, 0, 4, "Max Drawdown", text_color = color.silver, text_size = size.tiny)
+    table.cell(stats, 1, 4, "-" + str.tostring(max_dd, "#.0") + " R",
+               text_color = color.orange, text_size = size.tiny)
+
+    table.cell(stats, 0, 5, "Profitable Years", text_color = color.silver, text_size = size.tiny)
+    table.cell(stats, 1, 5, years_total > 0 ? str.tostring(years_positive) + " / " + str.tostring(years_total) + " years (" + str.tostring(years_positive / years_total * 100, "#.0") + "%)" : "N/A",
+               text_color = color.lime, text_size = size.tiny)
+
+// ── ALERTS FOR AUTOMATION ─────────────────────────────────────────────────────
+alertcondition(long_sig,  title = "Asian Range — OPEN LONG",  message = "{{ticker}} Asian Range LONG @ {{close}}")
+alertcondition(short_sig, title = "Asian Range — OPEN SHORT", message = "{{ticker}} Asian Range SHORT @ {{close}}")
+alertcondition(long_sig or short_sig, title = "Asian Range — Any Signal", message = "{{ticker}} Asian Range Signal @ {{close}}")
+
+// ── HIDDEN PLOTS FOR ALERT READING ───────────────────────────────────────────
+plot(long_sig ? close - sl_dist : short_sig ? close + sl_dist : na, "SL price", color = na, display = display.none)

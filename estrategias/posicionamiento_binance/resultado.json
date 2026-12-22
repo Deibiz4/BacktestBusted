@@ -1,0 +1,108 @@
+{
+ "A": {
+  "elegido": "A n60 k1.5 v3",
+  "tramos": {
+   "train": {
+    "n": 1010,
+    "r": 58.82,
+    "r_op": 0.0582,
+    "wr": 51.8,
+    "pf": 1.29,
+    "dd": 12.63,
+    "racha": 13,
+    "calmar": 4.66,
+    "azar_r_op": -0.0104,
+    "gana_al_azar": 20
+   },
+   "val": {
+    "n": 416,
+    "r": 14.58,
+    "r_op": 0.035,
+    "wr": 47.8,
+    "pf": 1.16,
+    "dd": 15.82,
+    "racha": 9,
+    "calmar": 0.92,
+    "azar_r_op": -0.0115,
+    "gana_al_azar": 18
+   },
+   "test": {
+    "n": 429,
+    "r": -8.25,
+    "r_op": -0.0192,
+    "wr": 44.5,
+    "pf": 0.91,
+    "dd": 19.48,
+    "racha": 11,
+    "calmar": -0.42,
+    "azar_r_op": -0.0127,
+    "gana_al_azar": 6
+   }
+  },
+  "vecinos_test_positivos_pct": 9,
+  "anios_train_positivos": "3/3",
+  "aprobada": false
+ },
+ "B": {
+  "elegido": "B n14 k1.5 v7",
+  "tramos": {
+   "train": {
+    "n": 415,
+    "r": 30.93,
+    "r_op": 0.0745,
+    "wr": 51.8,
+    "pf": 1.25,
+    "dd": 19.25,
+    "racha": 8,
+    "calmar": 1.61,
+    "azar_r_op": 0.0065,
+    "gana_al_azar": 19
+   },
+   "val": {
+    "n": 226,
+    "r": -25.6,
+    "r_op": -0.1133,
+    "wr": 44.2,
+    "pf": 0.69,
+    "dd": 29.5,
+    "racha": 12,
+    "calmar": -0.87,
+    "azar_r_op": -0.0124,
+    "gana_al_azar": 1
+   },
+   "test": {
+    "n": 237,
+    "r": -17.96,
+    "r_op": -0.0758,
+    "wr": 44.3,
+    "pf": 0.8,
+    "dd": 20.69,
+    "racha": 8,
+    "calmar": -0.87,
+    "azar_r_op": -0.0172,
+    "gana_al_azar": 2
+   }
+  },
+  "vecinos_test_positivos_pct": 27,
+  "anios_train_positivos": "2/3",
+  "aprobada": false
+ },
+ "C": {
+  "K": 5,
+  "tramos": {
+   "train": {
+    "media_pct_sem": -0.082,
+    "gana_azar": "9"
+   },
+   "val": {
+    "media_pct_sem": 2.193,
+    "gana_azar": "20"
+   },
+   "test": {
+    "media_pct_sem": 0.07,
+    "gana_azar": "13"
+   }
+  },
+  "aprobada": false
+ }
+}

@@ -1,0 +1,6 @@
+Par,Activo Operado,Estado,Roll Window (barras H4),Z Entry,Mult SL,Mult TP,Max Barras,IS Trades,IS PF,IS WR (%),IS PnL (R),OOS Trades,OOS WR,OOS PF,OOS PnL(R),OOS MaxDD(R),OOS MaxStreak,OOS Calmar,Veredicto
+BTC/ETH,ETH,DESCARTADA / EN OBSERVACIÓN (Drawdown Excesivo > 8R),120,2.5,1.5,4.0,12,182,1.52,47.3,42.6,36,44.4,1.01,0.2,9.6,5,0.02,FALLO (MaxDD > 8R)
+SOL/AVAX,AVAX,DESCARTADA / EN OBSERVACIÓN (Drawdown Excesivo > 8R),90,2.5,1.0,3.0,12,188,1.05,34.0,5.9,36,33.3,1.25,5.8,8.5,7,0.69,FALLO (MaxDD > 8R)
+LTC/BCH,BCH,BREAKEVEN / EN OBSERVACIÓN (Calmar < 1.5),120,2.5,1.5,2.0,16,183,1.28,52.5,22.7,24,50.0,1.17,2.1,3.9,3,0.53,BREAKEVEN (Calmar Bajo)
+ARB/OP,OP,DESCARTADA (Pérdida en Ciego / Alto Riesgo),60,2.5,1.0,4.0,16,104,1.15,29.8,11.2,36,30.6,0.93,-1.8,7.2,4,-0.24,FALLO (Pérdida OOS)
+SAND/MANA,MANA,BREAKEVEN / EN OBSERVACIÓN (Calmar < 1.5),60,2.5,2.0,3.0,16,146,1.34,52.7,19.6,35,48.6,1.23,3.7,6.9,5,0.54,BREAKEVEN (Calmar Bajo)

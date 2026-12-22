@@ -1,0 +1,82 @@
+{
+ "strategy_name": "Pánico en opciones — DVOL (1D)",
+ "timeframe": "1D",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "z0": 1.5,
+  "velas": 5,
+  "sentido": "ambos",
+  "sl": 2.0,
+  "tp": 3.5
+ },
+ "configuracion_elegida": "1D z0=1.5 K=5 ambos",
+ "resultados": {
+  "train": {
+   "n": 341,
+   "r": 52.0,
+   "r_op": 0.1525,
+   "wr": 58.9,
+   "pf": 1.67,
+   "dd": 7.68,
+   "racha": 7,
+   "calmar": 6.77,
+   "azar_r_op": -0.0159,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 121,
+   "r": 1.82,
+   "r_op": 0.0151,
+   "wr": 51.2,
+   "pf": 1.05,
+   "dd": 8.11,
+   "racha": 8,
+   "calmar": 0.22,
+   "azar_r_op": -0.0178,
+   "gana_al_azar": 15
+  },
+  "test": {
+   "n": 123,
+   "r": -8.92,
+   "r_op": -0.0725,
+   "wr": 44.7,
+   "pf": 0.79,
+   "dd": 14.12,
+   "racha": 8,
+   "calmar": -0.63,
+   "azar_r_op": 0.0117,
+   "gana_al_azar": 0
+  }
+ },
+ "vecinos_test_positivos_pct": 0,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "BNB",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "BTC",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "ETH",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "LTC",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SOL",
+   "estado_oos": "BREAKEVEN / EN OBSERVACIÓN (Calmar < 1.5)"
+  },
+  {
+   "symbol": "XRP",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+nombre: DaviddTech 7 · AI vs Ninja Turtle
+descripcion: 'Tuit de @DaviddTech (3-nov-2026), n.º 7 «AI vs Ninja Turtle» (BTC 76m, dice +115 %): ruptura tortuga + T3 +
+  Keltner + MACD de retraso cero + TDFI.'
+marco:
+- 1H
+- 4H
+lados: ambos
+largos:
+  entrada:
+  - cierre cruza_arriba mas_alto(ruptura)[1]
+  - t3(8) > t3(8)[1]
+  - cierre > keltner_alto(20, 1.5)
+  - macd_cero() > macd_cero_senal()
+  - tdfi() > 0.05
+cortos:
+  entrada:
+  - cierre cruza_abajo mas_bajo(ruptura)[1]
+  - t3(8) < t3(8)[1]
+  - cierre < keltner_bajo(20, 1.5)
+  - macd_cero() < macd_cero_senal()
+  - tdfi() < -0.05
+stop: 1.5 * atr(14)
+objetivo_r: obj
+calentamiento: 300
+variables:
+  ruptura:
+  - 20
+  - 40
+  - 55
+  obj:
+  - 1.5
+  - 2
+  - 3

@@ -1,0 +1,94 @@
+{
+ "strategy_name": "Fear & Greed real, contrario (1D)",
+ "timeframe": "1D",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "u": 25,
+  "velas": 5,
+  "sentido": "largos",
+  "sl": 1.5,
+  "tp": 2.5
+ },
+ "configuracion_elegida": "1D u=25 K=5 largos",
+ "resultados": {
+  "train": {
+   "n": 612,
+   "r": 0.36,
+   "r_op": 0.0006,
+   "wr": 48.0,
+   "pf": 1.0,
+   "dd": 42.56,
+   "racha": 16,
+   "calmar": 0.01,
+   "azar_r_op": 0.0144,
+   "gana_al_azar": 3
+  },
+  "val": {
+   "n": 24,
+   "r": -1.06,
+   "r_op": -0.0443,
+   "wr": 45.8,
+   "pf": 0.91,
+   "dd": 4.69,
+   "racha": 4,
+   "calmar": -0.23,
+   "azar_r_op": 0.0036,
+   "gana_al_azar": 0
+  },
+  "test": {
+   "n": 224,
+   "r": -25.03,
+   "r_op": -0.1117,
+   "wr": 44.2,
+   "pf": 0.71,
+   "dd": 32.21,
+   "racha": 22,
+   "calmar": -0.78,
+   "azar_r_op": -0.0773,
+   "gana_al_azar": 0
+  }
+ },
+ "vecinos_test_positivos_pct": 0,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "ADA",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "BNB",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "BTC",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "DOGE",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ETH",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  },
+  {
+   "symbol": "FIL",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "LTC",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SOL",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "XRP",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  }
+ ]
+}

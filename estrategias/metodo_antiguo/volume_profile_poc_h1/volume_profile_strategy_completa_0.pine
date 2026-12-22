@@ -1,0 +1,49 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Volume Profile POC / Value Area Strategy (H1)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE VOLUME PROFILE
+// ============================================================================
+
+bool filter_valid_pairs = input.bool(false, "Solo operar pares validados")
+float sl_m = input.float(1.5, "Multiplicador SL (ATR)")
+float tp_m = input.float(2.5, "Multiplicador TP (ATR)")
+int max_bars = input.int(24, "Timeout Máximo (Barras H1)")
+
+string sym = syminfo.ticker
+bool is_valid_pair = (false)
+bool can_trade = not filter_valid_pairs or is_valid_pair
+
+// Niveles diarios de referencia (D1)
+[prev_h, prev_l, prev_c] = request.security(syminfo.tickerid, "D", [high[1], low[1], close[1]])
+
+poc_proxy = (prev_h + prev_l + prev_c) / 3.0
+vah_proxy = prev_c + (prev_h - prev_l) * 0.35
+val_proxy = prev_c - (prev_h - prev_l) * 0.35
+
+atr_v = ta.atr(14)
+
+long_sig = (low < val_proxy) and (close > val_proxy) and (close > close[1])
+short_sig = (high > vah_proxy) and (close < vah_proxy) and (close < close[1])
+
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+if can_trade and strategy.position_size == 0 and valid_sl
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + tp_m * atr_v)
+
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - tp_m * atr_v)
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 24b")
+
+plot(poc_proxy, "POC Proxy", color=color.yellow)
+plot(vah_proxy, "VAH Proxy (70%)", color=color.red)
+plot(val_proxy, "VAL Proxy (70%)", color=color.green)

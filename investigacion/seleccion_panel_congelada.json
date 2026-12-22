@@ -1,0 +1,85 @@
+{
+ "congelada_en": "2026-12-14T15:22+00:00",
+ "regla": "Panel de 35 monedas: CANDIDATA en panel.py + WF panel PF>=1.15 y >=4/6 ventanas. Fijada antes de ver el test. Listón: PF test>1.3, DD cartera<20R, n>=30.",
+ "elegidas": {
+  "H93_asimetria_4h_30dias": {
+   "params": {
+    "q": 0.5,
+    "K": 7
+   },
+   "wf": {
+    "n": 786,
+    "r_op": 0.1487,
+    "r": 116.8,
+    "pf": 1.49,
+    "wr": 50.6,
+    "dd": 24.9,
+    "bruto_op": 0.1761,
+    "ventanas_pos": "5/6"
+   }
+  },
+  "H85_residuo_sol_btc_vuelve": {
+   "params": {
+    "n": 10,
+    "z": 1.5
+   },
+   "wf": {
+    "n": 890,
+    "r_op": 0.1977,
+    "r": 176.0,
+    "pf": 1.35,
+    "wr": 39.9,
+    "dd": 23.9,
+    "bruto_op": 0.3008,
+    "ventanas_pos": "5/6"
+   }
+  },
+  "H92_asimetria_y_volumen_verde": {
+   "params": {
+    "q": 0.5,
+    "u": 0.6
+   },
+   "wf": {
+    "n": 1508,
+    "r_op": 0.0476,
+    "r": 71.8,
+    "pf": 1.25,
+    "wr": 51.1,
+    "dd": 17.5,
+    "bruto_op": 0.0658,
+    "ventanas_pos": "5/6"
+   }
+  },
+  "H80_fin_de_semana_sin_bolsa": {
+   "params": {
+    "x": 1.5
+   },
+   "wf": {
+    "n": 1237,
+    "r_op": 0.0914,
+    "r": 113.1,
+    "pf": 1.21,
+    "wr": 45.2,
+    "dd": 36.0,
+    "bruto_op": 0.1311,
+    "ventanas_pos": "4/6"
+   }
+  },
+  "H94_volumen_verde_4h": {
+   "params": {
+    "n": 36,
+    "u": 0.65
+   },
+   "wf": {
+    "n": 6055,
+    "r_op": 0.0828,
+    "r": 501.5,
+    "pf": 1.18,
+    "wr": 44.5,
+    "dd": 41.5,
+    "bruto_op": 0.1274,
+    "ventanas_pos": "5/6"
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+﻿Moneda,Estado,Timeframe,Config,IS Trades,IS WR (%),IS PF,IS PnL (R),IS MaxDD (R),IS MaxStreak,IS Calmar,OOS Trades,OOS WR (%),OOS PF,OOS PnL(R),OOS MaxDD(R),OOS MaxStreak,OOS Calmar,Veredicto
+AUDUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H TP3.0,2196,44.0,0.99,-7.61,53.89,10,-0.14,97,40.2,0.65,-17.25,18.98,6,-0.91,Solo informativo: el veredicto es de cartera (ver README)
+EURGBP,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H TP3.0,1624,36.6,0.84,-172.15,180.56,17,-0.95,90,24.4,0.39,-45.51,50.76,15,-0.9,Solo informativo: el veredicto es de cartera (ver README)
+EURJPY,DESCARTADA (Alto Riesgo OOS),FX1H,FX1H TP3.0,1798,44.1,1.1,82.88,42.48,14,1.95,89,38.2,0.68,-14.99,21.41,6,-0.7,Solo informativo: el veredicto es de cartera (ver README)
+EURUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H TP3.0,2256,36.3,0.93,-99.13,129.77,12,-0.76,120,45.8,1.12,7.82,12.68,6,0.62,Solo informativo: el veredicto es de cartera (ver README)
+GBPJPY,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H TP3.0,1682,41.0,1.0,-3.8,55.37,11,-0.07,85,41.2,0.97,-0.96,8.49,5,-0.11,Solo informativo: el veredicto es de cartera (ver README)
+GBPUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H TP3.0,2289,37.9,0.95,-64.01,121.41,14,-0.53,106,31.1,0.52,-35.27,43.66,18,-0.81,Solo informativo: el veredicto es de cartera (ver README)
+NZDUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H TP3.0,2017,40.4,0.88,-121.73,146.1,12,-0.83,91,39.6,0.97,-1.23,16.32,7,-0.08,Solo informativo: el veredicto es de cartera (ver README)
+USDCAD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H TP3.0,2200,34.2,0.84,-222.65,240.19,18,-0.93,105,34.3,0.69,-23.12,28.42,8,-0.81,Solo informativo: el veredicto es de cartera (ver README)
+USDCHF,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H TP3.0,2273,34.4,0.82,-262.11,284.98,19,-0.92,107,35.5,0.71,-20.26,24.06,7,-0.84,Solo informativo: el veredicto es de cartera (ver README)
+USDJPY,DESCARTADA (Alto Riesgo OOS),FX1H,FX1H TP3.0,2138,43.8,1.06,57.7,58.48,10,0.99,125,40.8,0.8,-10.5,17.92,7,-0.59,Solo informativo: el veredicto es de cartera (ver README)

@@ -1,0 +1,13 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+ "strategy_name": "CPR_Camarilla_H1",
+ "timeframe": "1h",
+ "status": "EN_ESPERA_RETEST",
+ "audit_version": "v2_1_double_gate",
+ "coins": [
+  "XRP",
+  "SAND",
+  "BCH"
+ ],
+ "status_nota": "6-oct-2026: Validada solo con el metodo antiguo (moneda a moneda, agosto). Sin señales hasta el retest honesto (bateria 1H / 4H, oct-2026)."
+}

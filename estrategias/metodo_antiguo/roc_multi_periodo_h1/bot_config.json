@@ -1,0 +1,7 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "ROC_MULTI_PERIODO",
+  "timeframe": "1h",
+  "status": "DISABLED",
+  "coins": []
+}

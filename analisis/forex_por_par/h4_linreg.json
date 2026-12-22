@@ -1,0 +1,116 @@
+{
+ "clave": "h4_linreg",
+ "estrategia": "Canal de regresión (4H)",
+ "pares_elegidos": {
+  "USDCAD": "4H SL1.5",
+  "NZDUSD": "4H SL2.5"
+ },
+ "n_pares": 2,
+ "tramos": {
+  "train": {
+   "n": 873,
+   "r": 20.52,
+   "r_op": 0.0235,
+   "wr": 43.2,
+   "pf": 1.04,
+   "dd": 35.07,
+   "racha": 15,
+   "calmar": 0.59,
+   "azar_r_op": -0.0099,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 103,
+   "r": 7.9,
+   "r_op": 0.0767,
+   "wr": 42.7,
+   "pf": 1.14,
+   "dd": 7.92,
+   "racha": 8,
+   "calmar": 1.0,
+   "azar_r_op": 0.0053,
+   "gana_al_azar": 19
+  },
+  "test": {
+   "n": 101,
+   "r": -15.65,
+   "r_op": -0.155,
+   "wr": 38.6,
+   "pf": 0.75,
+   "dd": 25.96,
+   "racha": 20,
+   "calmar": -0.6,
+   "azar_r_op": -0.0842,
+   "gana_al_azar": 0
+  }
+ },
+ "segunda_test_r": -10.51,
+ "anios_train_positivos": "3/9",
+ "aprobada": false,
+ "por_par": {
+  "USDCAD": {
+   "train": {
+    "n": 479,
+    "r": 17.62,
+    "r_op": 0.0368,
+    "wr": 36.5,
+    "pf": 1.06,
+    "dd": 23.65,
+    "racha": 10,
+    "calmar": 0.75
+   },
+   "val": {
+    "n": 60,
+    "r": 1.22,
+    "r_op": 0.0203,
+    "wr": 33.3,
+    "pf": 1.03,
+    "dd": 7.21,
+    "racha": 8,
+    "calmar": 0.17
+   },
+   "test": {
+    "n": 61,
+    "r": -16.86,
+    "r_op": -0.2764,
+    "wr": 27.9,
+    "pf": 0.63,
+    "dd": 22.74,
+    "racha": 14,
+    "calmar": -0.74
+   }
+  },
+  "NZDUSD": {
+   "train": {
+    "n": 394,
+    "r": 2.9,
+    "r_op": 0.0074,
+    "wr": 51.3,
+    "pf": 1.02,
+    "dd": 17.12,
+    "racha": 7,
+    "calmar": 0.17
+   },
+   "val": {
+    "n": 43,
+    "r": 6.68,
+    "r_op": 0.1554,
+    "wr": 55.8,
+    "pf": 1.38,
+    "dd": 3.03,
+    "racha": 3,
+    "calmar": 2.21
+   },
+   "test": {
+    "n": 40,
+    "r": 1.21,
+    "r_op": 0.0302,
+    "wr": 55.0,
+    "pf": 1.07,
+    "dd": 6.14,
+    "racha": 6,
+    "calmar": 0.2
+   }
+  }
+ }
+}

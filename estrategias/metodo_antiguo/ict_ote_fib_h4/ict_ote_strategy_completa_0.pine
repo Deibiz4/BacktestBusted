@@ -1,0 +1,84 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("ICT OTE (Optimal Trade Entry) Strategy (H4)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE PARÁMETROS Y CONTROL DE PARES
+// ============================================================================
+
+bool filter_valid_pairs = input.bool(false, "Solo operar pares validados (BTC, OP)")
+int pivot_len = input.int(5, "Longitud del Pivote Fractal (Barras)")
+float tp_m = input.float(2.5, "Multiplicador Take Profit (R:R)")
+int max_bars = input.int(40, "Timeout Máximo de Posición (Barras H4)")
+
+string sym = syminfo.ticker
+bool is_valid_pair = (sym == "BTC" or sym == "BTCUSDT" or sym == "BTC=X" or sym == "FX:BTC" or syminfo.basecurrency == "BTC" or sym == "OP" or sym == "OPUSDT" or sym == "OP=X" or sym == "FX:OP" or syminfo.basecurrency == "OP")
+bool can_trade = not filter_valid_pairs or is_valid_pair
+
+// ============================================================================
+// DETECCIÓN DE PIVOTES FRACTALES (SIN LOOKAHEAD)
+// ============================================================================
+
+ph = ta.pivothigh(high, pivot_len, pivot_len)
+pl = ta.pivotlow(low, pivot_len, pivot_len)
+
+var float last_sh = na
+var float last_sl = na
+var int last_sh_bar = 0
+var int last_sl_bar = 0
+
+if not na(ph)
+    last_sh := ph
+    last_sh_bar := bar_index - pivot_len
+
+if not na(pl)
+    last_sl := pl
+    last_sl_bar := bar_index - pivot_len
+
+// Impulso y Zonas OTE Direccionales
+bool is_bull_leg = not na(last_sh) and not na(last_sl) and (last_sh > last_sl)
+bool is_bear_leg = not na(last_sh) and not na(last_sl) and (last_sh > last_sl)
+
+impulse = last_sh - last_sl
+ote_min_long = last_sh - 0.79 * impulse
+ote_max_long = last_sh - 0.62 * impulse
+
+ote_min_short = last_sl + 0.62 * impulse
+ote_max_short = last_sl + 0.79 * impulse
+
+// Condiciones de Entrada
+long_sig = is_bull_leg and impulse > 0 and (low <= ote_max_long) and (close >= ote_min_long) and (close > close[1])
+short_sig = is_bear_leg and impulse > 0 and (high >= ote_min_short) and (close <= ote_max_short) and (close < close[1])
+
+atr_v = ta.atr(14)
+
+// ============================================================================
+// EJECUCIÓN DE ÓRDENES
+// ============================================================================
+
+if can_trade and strategy.position_size == 0
+    if long_sig
+        sl_p = last_sl - 0.2 * atr_v
+        sl_dist = close - sl_p
+        if sl_dist > 0 and sl_dist <= close * 0.25
+            strategy.entry("Long", strategy.long)
+            strategy.exit("Exit Long", from_entry="Long", stop=sl_p, limit=close + tp_m * sl_dist)
+
+    if short_sig
+        sl_p = last_sh + 0.2 * atr_v
+        sl_dist = sl_p - close
+        if sl_dist > 0 and sl_dist <= close * 0.25
+            strategy.entry("Short", strategy.short)
+            strategy.exit("Exit Short", from_entry="Short", stop=sl_p, limit=close - tp_m * sl_dist)
+
+// Cierre por Timeout
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 40b")
+
+// Visualización de Niveles OTE
+plot(ote_max_long, "OTE 0.62 (Long Entry)", color=color.new(color.green, 20), style=plot.style_linebr)
+plot(ote_min_long, "OTE 0.79 (Long Max Disc)", color=color.new(color.teal, 20), style=plot.style_linebr)
+plot(ote_min_short, "OTE 0.62 (Short Entry)", color=color.new(color.red, 20), style=plot.style_linebr)
+plot(ote_max_short, "OTE 0.79 (Short Max Prem)", color=color.new(color.maroon, 20), style=plot.style_linebr)

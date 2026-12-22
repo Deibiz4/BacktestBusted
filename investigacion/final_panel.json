@@ -1,0 +1,246 @@
+{
+ "H93_asimetria_4h_30dias": {
+  "params": {
+   "q": 0.5,
+   "K": 7
+  },
+  "train": {
+   "n": 1200,
+   "r_op": 0.1182,
+   "r": 141.8,
+   "pf": 1.37,
+   "wr": 48.8,
+   "dd": 13.3,
+   "bruto_op": 0.1418
+  },
+  "val": {
+   "n": 409,
+   "r_op": 0.1877,
+   "r": 76.8,
+   "pf": 1.65,
+   "wr": 54.3,
+   "dd": 5.9,
+   "bruto_op": 0.211
+  },
+  "test": {
+   "n": 417,
+   "r_op": -0.0642,
+   "r": -26.8,
+   "pf": 0.83,
+   "wr": 43.9,
+   "dd": 35.7,
+   "bruto_op": -0.0364
+  },
+  "dd_cartera_R": 9.4,
+  "concurrencia": 5.8,
+  "r_cartera_total": -4.6,
+  "gana_azar": 3,
+  "azar_media": -0.0217,
+  "monedas_pos": "13/35",
+  "sol_test": {
+   "n": 11,
+   "r_op": 0.3632,
+   "r": 4.0,
+   "pf": 2.92,
+   "wr": 72.7,
+   "dd": 1.0,
+   "bruto_op": 0.3969
+  },
+  "cumple": false
+ },
+ "H85_residuo_sol_btc_vuelve": {
+  "params": {
+   "n": 10,
+   "z": 1.5
+  },
+  "train": {
+   "n": 973,
+   "r_op": 0.1086,
+   "r": 105.7,
+   "pf": 1.19,
+   "wr": 39.8,
+   "dd": 34.9,
+   "bruto_op": 0.2
+  },
+  "val": {
+   "n": 416,
+   "r_op": 0.2275,
+   "r": 94.6,
+   "pf": 1.4,
+   "wr": 40.9,
+   "dd": 17.4,
+   "bruto_op": 0.3212
+  },
+  "test": {
+   "n": 359,
+   "r_op": 0.3646,
+   "r": 130.9,
+   "pf": 1.69,
+   "wr": 44.0,
+   "dd": 8.8,
+   "bruto_op": 0.4874
+  },
+  "dd_cartera_R": 3.3,
+  "concurrencia": 6.1,
+  "r_cartera_total": 21.5,
+  "gana_azar": 20,
+  "azar_media": 0.0534,
+  "monedas_pos": "26/33",
+  "sol_test": {
+   "n": 12,
+   "r_op": -0.1127,
+   "r": -1.4,
+   "pf": 0.84,
+   "wr": 33.3,
+   "dd": 3.9,
+   "bruto_op": 0.0519
+  },
+  "cumple": true
+ },
+ "H92_asimetria_y_volumen_verde": {
+  "params": {
+   "q": 0.5,
+   "u": 0.6
+  },
+  "train": {
+   "n": 1695,
+   "r_op": 0.0889,
+   "r": 150.7,
+   "pf": 1.47,
+   "wr": 50.1,
+   "dd": 11.1,
+   "bruto_op": 0.1056
+  },
+  "val": {
+   "n": 670,
+   "r_op": 0.0316,
+   "r": 21.2,
+   "pf": 1.16,
+   "wr": 48.4,
+   "dd": 10.2,
+   "bruto_op": 0.0472
+  },
+  "test": {
+   "n": 744,
+   "r_op": -0.0155,
+   "r": -11.6,
+   "pf": 0.94,
+   "wr": 43.1,
+   "dd": 40.1,
+   "bruto_op": 0.0032
+  },
+  "dd_cartera_R": 14.1,
+  "concurrencia": 4.9,
+  "r_cartera_total": -2.3,
+  "gana_azar": 9,
+  "azar_media": -0.0097,
+  "monedas_pos": "13/35",
+  "sol_test": {
+   "n": 26,
+   "r_op": -0.0396,
+   "r": -1.0,
+   "pf": 0.86,
+   "wr": 34.6,
+   "dd": 4.7,
+   "bruto_op": -0.0194
+  },
+  "cumple": false
+ },
+ "H80_fin_de_semana_sin_bolsa": {
+  "params": {
+   "x": 1.5
+  },
+  "train": {
+   "n": 1490,
+   "r_op": 0.0521,
+   "r": 77.7,
+   "pf": 1.12,
+   "wr": 43.1,
+   "dd": 21.2,
+   "bruto_op": 0.0856
+  },
+  "val": {
+   "n": 652,
+   "r_op": 0.0686,
+   "r": 44.7,
+   "pf": 1.16,
+   "wr": 46.9,
+   "dd": 23.4,
+   "bruto_op": 0.1039
+  },
+  "test": {
+   "n": 637,
+   "r_op": -0.395,
+   "r": -251.6,
+   "pf": 0.35,
+   "wr": 28.1,
+   "dd": 254.3,
+   "bruto_op": -0.3521
+  },
+  "dd_cartera_R": 115.7,
+  "concurrencia": 2.2,
+  "r_cartera_total": -114.9,
+  "gana_azar": 0,
+  "azar_media": -0.0138,
+  "monedas_pos": "2/35",
+  "sol_test": {
+   "n": 14,
+   "r_op": -0.5489,
+   "r": -7.7,
+   "pf": 0.18,
+   "wr": 28.6,
+   "dd": 7.9,
+   "bruto_op": -0.4994
+  },
+  "cumple": false
+ },
+ "H94_volumen_verde_4h": {
+  "params": {
+   "n": 36,
+   "u": 0.65
+  },
+  "train": {
+   "n": 7358,
+   "r_op": 0.0603,
+   "r": 443.7,
+   "pf": 1.13,
+   "wr": 42.7,
+   "dd": 93.3,
+   "bruto_op": 0.0992
+  },
+  "val": {
+   "n": 2791,
+   "r_op": 0.1329,
+   "r": 370.8,
+   "pf": 1.29,
+   "wr": 45.7,
+   "dd": 19.5,
+   "bruto_op": 0.1727
+  },
+  "test": {
+   "n": 3048,
+   "r_op": -0.0074,
+   "r": -22.4,
+   "pf": 0.99,
+   "wr": 40.5,
+   "dd": 88.7,
+   "bruto_op": 0.0407
+  },
+  "dd_cartera_R": 14.3,
+  "concurrencia": 15.9,
+  "r_cartera_total": -1.4,
+  "gana_azar": 4,
+  "azar_media": 0.0149,
+  "monedas_pos": "18/35",
+  "sol_test": {
+   "n": 91,
+   "r_op": -0.0554,
+   "r": -5.0,
+   "pf": 0.9,
+   "wr": 37.4,
+   "dd": 14.4,
+   "bruto_op": -0.0032
+  },
+  "cumple": false
+ }
+}

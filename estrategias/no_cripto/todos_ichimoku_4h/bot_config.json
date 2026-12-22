@@ -1,0 +1,75 @@
+{
+ "strategy_name": "Ichimoku 4H (reglas de cripto) — todos (dex xyz de Hyperliquid)",
+ "timeframe": "NC4H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "sl": 2.0,
+  "tp": 6.0
+ },
+ "configuracion_elegida": "NC4H SL2.0/TP6.0",
+ "resultados": {
+  "train": {
+   "n": 1052,
+   "r": 16.23,
+   "r_op": 0.0154,
+   "wr": 35.2,
+   "pf": 1.02,
+   "dd": 36.93,
+   "racha": 14,
+   "calmar": 0.44,
+   "azar_r_op": -0.1153,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 113,
+   "r": -2.46,
+   "r_op": -0.0218,
+   "wr": 32.7,
+   "pf": 0.97,
+   "dd": 19.35,
+   "racha": 11,
+   "calmar": -0.13,
+   "azar_r_op": -0.0592,
+   "gana_al_azar": 12
+  },
+  "test": {
+   "n": 111,
+   "r": -10.74,
+   "r_op": -0.0967,
+   "wr": 27.9,
+   "pf": 0.87,
+   "dd": 17.91,
+   "racha": 9,
+   "calmar": -0.6,
+   "azar_r_op": -0.0975,
+   "gana_al_azar": 10
+  }
+ },
+ "vecinos_test_positivos_pct": 0,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "CL",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "GOLD",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SILVER",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "SP500",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "XYZ100",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("CCI(125) + Volume Surge Strategy (H1)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true)
+
+// ============================================================================
+// Estrategia Momentum + Volumen: CCI(125) + Volume Surge (H1)
+// ============================================================================
+
+sl_m = input.float(1.5, "SL Multiplicador ATR")
+tp_m = input.float(3.0, "TP Multiplicador ATR")
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+plot(close, "Precio", color=color.purple)

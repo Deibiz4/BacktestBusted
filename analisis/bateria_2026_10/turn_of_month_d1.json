@@ -1,0 +1,171 @@
+{
+ "estrategia": "Turn of the Month (D1)",
+ "elegido": "D=4",
+ "marco": "1D",
+ "resultados": {
+  "D=2": {
+   "BTC": {
+    "train": {
+     "n": 81,
+     "media_pct": 0.539,
+     "total_pct": 43.7,
+     "ganadoras": 51.9,
+     "azar_media_pct": 0.198,
+     "percentil": 68.2
+    },
+    "val": {
+     "n": 12,
+     "media_pct": 0.786,
+     "total_pct": 9.4,
+     "ganadoras": 58.3,
+     "azar_media_pct": 0.077,
+     "percentil": 77.2
+    },
+    "test": {
+     "n": 12,
+     "media_pct": -0.462,
+     "total_pct": -5.5,
+     "ganadoras": 58.3,
+     "azar_media_pct": -0.136,
+     "percentil": 36.8
+    }
+   },
+   "CESTA": {
+    "train": {
+     "n": 81,
+     "media_pct": 1.503,
+     "total_pct": 121.7,
+     "ganadoras": 58.0,
+     "azar_media_pct": 0.486,
+     "percentil": 87.8
+    },
+    "val": {
+     "n": 12,
+     "media_pct": 0.171,
+     "total_pct": 2.1,
+     "ganadoras": 58.3,
+     "azar_media_pct": -0.31,
+     "percentil": 60.6
+    },
+    "test": {
+     "n": 12,
+     "media_pct": 0.624,
+     "total_pct": 7.5,
+     "ganadoras": 66.7,
+     "azar_media_pct": -0.215,
+     "percentil": 70.6
+    }
+   }
+  },
+  "D=3": {
+   "BTC": {
+    "train": {
+     "n": 81,
+     "media_pct": 0.691,
+     "total_pct": 56.0,
+     "ganadoras": 49.4,
+     "azar_media_pct": 0.294,
+     "percentil": 71.6
+    },
+    "val": {
+     "n": 12,
+     "media_pct": 0.566,
+     "total_pct": 6.8,
+     "ganadoras": 66.7,
+     "azar_media_pct": 0.127,
+     "percentil": 65.0
+    },
+    "test": {
+     "n": 12,
+     "media_pct": -0.637,
+     "total_pct": -7.6,
+     "ganadoras": 66.7,
+     "azar_media_pct": -0.139,
+     "percentil": 32.0
+    }
+   },
+   "CESTA": {
+    "train": {
+     "n": 81,
+     "media_pct": 1.759,
+     "total_pct": 142.5,
+     "ganadoras": 56.8,
+     "azar_media_pct": 0.666,
+     "percentil": 86.8
+    },
+    "val": {
+     "n": 12,
+     "media_pct": -0.212,
+     "total_pct": -2.5,
+     "ganadoras": 41.7,
+     "azar_media_pct": -0.375,
+     "percentil": 53.4
+    },
+    "test": {
+     "n": 12,
+     "media_pct": 0.62,
+     "total_pct": 7.4,
+     "ganadoras": 75.0,
+     "azar_media_pct": -0.207,
+     "percentil": 68.8
+    }
+   }
+  },
+  "D=4": {
+   "BTC": {
+    "train": {
+     "n": 81,
+     "media_pct": 0.488,
+     "total_pct": 39.5,
+     "ganadoras": 54.3,
+     "azar_media_pct": 0.416,
+     "percentil": 55.0
+    },
+    "val": {
+     "n": 12,
+     "media_pct": 0.236,
+     "total_pct": 2.8,
+     "ganadoras": 58.3,
+     "azar_media_pct": 0.167,
+     "percentil": 53.0
+    },
+    "test": {
+     "n": 12,
+     "media_pct": -0.669,
+     "total_pct": -8.0,
+     "ganadoras": 66.7,
+     "azar_media_pct": -0.179,
+     "percentil": 34.0
+    }
+   },
+   "CESTA": {
+    "train": {
+     "n": 81,
+     "media_pct": 1.788,
+     "total_pct": 144.8,
+     "ganadoras": 66.7,
+     "azar_media_pct": 0.9,
+     "percentil": 78.2
+    },
+    "val": {
+     "n": 12,
+     "media_pct": -1.591,
+     "total_pct": -19.1,
+     "ganadoras": 33.3,
+     "azar_media_pct": -0.528,
+     "percentil": 32.4
+    },
+    "test": {
+     "n": 12,
+     "media_pct": -0.217,
+     "total_pct": -2.6,
+     "ganadoras": 66.7,
+     "azar_media_pct": -0.244,
+     "percentil": 50.4
+    }
+   }
+  }
+ },
+ "otras_positivas_test_pct": 100.0,
+ "aprobada": false
+}

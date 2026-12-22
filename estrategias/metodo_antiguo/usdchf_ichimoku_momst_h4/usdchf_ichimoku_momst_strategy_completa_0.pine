@@ -1,0 +1,60 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("USDCHF — MomST + Ichimoku OR_NE Strategy (H4)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE PARÁMETROS Y MONEDAS VALIDADAS (RISK FILTER V2.1)
+// ============================================================================
+
+string sym = syminfo.ticker
+bool is_valid_pair = (sym == "USDCHF" or sym == "USDCHF=X" or sym == "FX:USDCHF" or (syminfo.basecurrency == "USD" and syminfo.currency == "CHF"))
+
+var float sl_m = 1.5
+var float tp_m = 2.5
+var int max_bars = 60
+
+// Supertrend
+[supertrend, direction] = ta.supertrend(3.0, 10)
+roc_v = ta.roc(close, 7)
+
+mom_l = (roc_v > 0) and (direction < 0)
+mom_s = (roc_v < 0) and (direction > 0)
+
+// Ichimoku Cloud
+tenkan = (ta.highest(high, 9) + ta.lowest(low, 9)) / 2.0
+kijun = (ta.highest(high, 26) + ta.lowest(low, 26)) / 2.0
+senkou_a = (tenkan + kijun) / 2.0
+senkou_b = (ta.highest(high, 52) + ta.lowest(low, 52)) / 2.0
+
+ich_l = (close > senkou_a) and (close > senkou_b) and (tenkan > kijun)
+ich_s = (close < senkou_a) and (close < senkou_b) and (tenkan < kijun)
+
+// OR_NE Logic
+long_sig = (mom_l and not ich_s) or (ich_l and not mom_s)
+short_sig = (mom_s and not ich_l) or (ich_s and not mom_l)
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+// Filtro Horario: Solo Martes, Miércoles y Jueves
+tue_wed_thu = (dayofweek == dayofweek.tuesday or dayofweek == dayofweek.wednesday or dayofweek == dayofweek.thursday)
+
+if valid_sl and is_valid_pair and tue_wed_thu
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+// Timeout de seguridad
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 60b")
+
+plot(direction < 0 ? supertrend : na, "Supertrend Bull", color=color.green, style=plot.style_linebr)
+plot(direction > 0 ? supertrend : na, "Supertrend Bear", color=color.red, style=plot.style_linebr)
+plot(senkou_a, "Senkou A", color=color.aqua)
+plot(senkou_b, "Senkou B", color=color.maroon)

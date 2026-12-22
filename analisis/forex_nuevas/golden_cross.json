@@ -1,0 +1,8 @@
+{
+ "clave": "golden_cross",
+ "estrategia": "Golden Cross 50/200 (diario)",
+ "pares_elegidos": {},
+ "n_pares": 0,
+ "aprobada": false,
+ "motivo": "ningún par gana en entrenamiento"
+}

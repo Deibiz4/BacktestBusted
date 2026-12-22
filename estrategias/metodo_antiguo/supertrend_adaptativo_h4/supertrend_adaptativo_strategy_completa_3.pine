@@ -1,0 +1,134 @@
+// ============================================================================
+// Supertrend Adaptativo — Estrategia H4 con Perfiles de Riesgo v2
+// ============================================================================
+// Supertrend clásico (bandas = hl2 +/- mult*ATR(N), ratchet estándar) con
+// multiplicador adaptativo: mult_eff = mult_base * (1 + clip(ATR/SMA(ATR,50)-1,
+// -0.5, 0.5)). Señal: el FLIP de dirección del Supertrend. Filtro de tendencia
+// EMA200 opcional por perfil (use_trend). Entrada al open de la barra siguiente
+// al cierre de la señal. Salida: SL/TP fijo por ATR(14) RMA (ver README, motivo
+// de no usar la línea ST como trailing en esta auditoría).
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Supertrend Adaptativo [Auto Activos H4 — Risk v2]", overlay = true,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_atr_period = input.int(10, "Periodo ATR Supertrend", options = [10, 14], group = GRP_MAN)
+manual_mult_base = input.float(3.0, "Multiplicador Base Supertrend", minval = 1.0, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_use_trend = input.bool(false, "Filtro de Tendencia EMA200", group = GRP_MAN)
+manual_sl_mult   = input.float(2.0, "Multiplicador SL (xATR14)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_tp_mult   = input.float(3.0, "Multiplicador TP (xATR14)", minval = 1.0, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_b = input.int(0, "Timeout en Barras H4 (0 = Sin Timeout)", minval = 0, maxval = 100, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+// ── DETECCIÓN EXACTA DE ACTIVO (Sin fragilidad de substrings) ─────────────────
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+float sl_m        = manual_sl_mult
+float tp_m        = manual_tp_mult
+int   to_b        = manual_timeout_b
+int   atr_p       = manual_atr_period
+float mult_b      = manual_mult_base
+bool  use_trend_f = manual_use_trend
+string d_m        = manual_dir_mode
+
+sym_key = use_auto_profile ? syminfo.basecurrency : "__MANUAL__"
+
+switch sym_key
+    "DYDX" =>
+        sl_m := 1.5, tp_m := 2.5, to_b := 0, atr_p := 10, mult_b := 2.0, use_trend_f := false, d_m := "Ambos (Longs + Shorts)"
+    "DOGE" =>
+        sl_m := 1.5, tp_m := 3.5, to_b := 0, atr_p := 14, mult_b := 3.0, use_trend_f := true, d_m := "Ambos (Longs + Shorts)"
+    "HYPE" =>
+        sl_m := 2.5, tp_m := 3.5, to_b := 20, atr_p := 10, mult_b := 2.0, use_trend_f := false, d_m := "Ambos (Longs + Shorts)"
+    => na  // sin perfil auto para este activo -> quedan los valores manuales
+
+// ── INDICADORES (2 periodos de ATR fijos -- ta.atr exige simple int) ─────────
+atr10 = ta.atr(10)
+atr14 = ta.atr(14)
+ema200 = ta.ema(close, 200)
+
+float atr_n = atr_p == 10 ? atr10 : atr14
+
+// ── ATR ADAPTATIVO (SMA(ATR,50) + clip simétrico +/-50%) ─────────────────────
+atr_sma50 = ta.sma(atr_n, 50)
+float rel_vol = atr_sma50 > 0 ? (atr_n / atr_sma50) - 1.0 : 0.0
+float rel_clip = math.max(math.min(rel_vol, 0.5), -0.5)
+float mult_eff = mult_b * (1.0 + rel_clip)
+
+// ── SUPERTREND MANUAL (bandas + ratchet + flip, idéntico al backtest Python) ─
+float hl2v = (high + low) / 2.0
+float up_basic = hl2v + mult_eff * atr_n
+float dn_basic = hl2v - mult_eff * atr_n
+
+var float final_upper = na
+var float final_lower = na
+var bool  is_uptrend  = true
+
+float prev_final_upper = nz(final_upper, up_basic)
+float prev_final_lower = nz(final_lower, dn_basic)
+bool  prev_uptrend     = is_uptrend
+
+final_upper := (up_basic < prev_final_upper or close[1] > prev_final_upper) ? up_basic : prev_final_upper
+final_lower := (dn_basic > prev_final_lower or close[1] < prev_final_lower) ? dn_basic : prev_final_lower
+
+is_uptrend := prev_uptrend ? (close >= final_lower) : (close > final_upper)
+
+plot(is_uptrend ? final_lower : final_upper, "Supertrend", color = is_uptrend ? color.green : color.red, linewidth = 2)
+
+bullish_sig = is_uptrend and not prev_uptrend
+bearish_sig = (not is_uptrend) and prev_uptrend
+
+bullish_final = use_trend_f ? (bullish_sig and close > ema200) : bullish_sig
+bearish_final = use_trend_f ? (bearish_sig and close < ema200) : bearish_sig
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+long_sig  = allow_l and bullish_final[1] and (strategy.position_size == 0)  // señal cerrada en la barra anterior, entrada en open actual
+short_sig = allow_s and bearish_final[1] and (strategy.position_size == 0)
+
+// ── DOBLE GUARDA DE STOP LOSS (Inferior > 0 y Superior <= 25% Precio) ────────
+sl_dist  = sl_m * atr14
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+
+var float entry_atr = na
+
+if long_sig and valid_sl
+    entry_atr := atr14
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("ST_Adapt_Long", strategy.long, qty = qty_l)
+
+if short_sig and valid_sl
+    entry_atr := atr14
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("ST_Adapt_Short", strategy.short, qty = qty_s)
+
+// ── GESTIÓN DE SALIDA ANCLADA AL PRECIO REAL DE EJECUCIÓN ────────────────────
+if strategy.position_size > 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr14 : entry_atr
+    strategy.exit("Exit_Long", "ST_Adapt_Long", limit = avg_p + (tp_m * eff_atr), stop = avg_p - (sl_m * eff_atr))
+
+if strategy.position_size < 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr14 : entry_atr
+    strategy.exit("Exit_Short", "ST_Adapt_Short", limit = avg_p - (tp_m * eff_atr), stop = avg_p + (sl_m * eff_atr))
+
+if to_b > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_b)
+        strategy.close_all(comment = "TIMEOUT")

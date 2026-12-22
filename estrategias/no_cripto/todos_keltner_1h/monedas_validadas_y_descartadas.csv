@@ -1,0 +1,6 @@
+﻿Moneda,Estado,Timeframe,Config,IS Trades,IS WR (%),IS PF,IS PnL (R),IS MaxDD (R),IS MaxStreak,IS Calmar,OOS Trades,OOS WR (%),OOS PF,OOS PnL(R),OOS MaxDD(R),OOS MaxStreak,OOS Calmar,Veredicto
+CL,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),NC1H,NC1H SL3.0/TP6.0,670,35.5,0.96,-16.75,39.42,11,-0.42,70,38.6,1.1,4.51,9.42,8,0.48,Solo informativo: el veredicto es de cartera (ver README)
+GOLD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),NC1H,NC1H SL3.0/TP6.0,596,37.1,0.86,-61.83,74.44,12,-0.83,62,41.9,1.19,7.55,13.5,9,0.56,Solo informativo: el veredicto es de cartera (ver README)
+SILVER,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),NC1H,NC1H SL3.0/TP6.0,468,37.8,1.03,9.17,35.28,11,0.26,54,48.1,1.7,20.12,5.75,4,3.5,Solo informativo: el veredicto es de cartera (ver README)
+SP500,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),NC1H,NC1H SL3.0/TP6.0,634,37.7,0.88,-58.42,71.58,11,-0.82,70,32.9,0.69,-17.51,16.3,6,-1.07,Solo informativo: el veredicto es de cartera (ver README)
+XYZ100,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),NC1H,NC1H SL3.0/TP6.0,687,37.6,0.95,-26.72,38.29,12,-0.7,82,34.1,0.83,-10.73,16.8,10,-0.64,Solo informativo: el veredicto es de cartera (ver README)

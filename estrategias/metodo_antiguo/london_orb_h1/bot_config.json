@@ -1,0 +1,25 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "London_Session_Breakout_H1",
+  "timeframe": "1h",
+  "indicators": {
+    "range": "Rango (high/low) de las 2 primeras velas H1 de la sesi\u00f3n de Londres (07:00-08:59 UTC)",
+    "trend_filter": "EMA(200) opcional por moneda (use_trend)",
+    "entry_signal": "Cierre H1 fuera del rango de Londres (+ filtro EMA200 si use_trend). Entrada al open de la barra siguiente al cierre de la se\u00f1al. Ventana operativa 09:00-15:59 UTC, m\u00e1x 1 trade/d\u00eda."
+  },
+  "scan_interval_minutes": 60,
+  "commission_rate_side": 0.0008,
+  "audit_version": "v2_risk_filter_2026-08-27",
+  "metodologia": "Selecci\u00f3n de par\u00e1metros por moneda SOLO con m\u00e9tricas IS (hist\u00f3rico previo a los \u00faltimos 365 d\u00edas); OOS es prueba ciega genuina nunca vista por el optimizador. Filtro de Riesgo Institucional v2: N_OOS>=20, N_IS>=30, WR_OOS>=38%, MaxDD_OOS<=8R, MaxStreak_OOS<=6, Calmar_OOS>=1.5, PF_OOS>=1.10, PnL_OOS>0.",
+  "total_monedas": 34,
+  "monedas_validadas_riskfilter": 0,
+  "monedas_breakeven": 0,
+  "monedas_muestra_insuficiente": 0,
+  "monedas_descartadas_riskfilter": 34,
+  "total_pnl_oos_validadas_r": 0,
+  "wr_medio_oos_validadas": 0.0,
+  "max_dd_medio_oos_validadas_r": 0.0,
+  "calmar_medio_oos_validadas": 0.0,
+  "coins": [],
+  "status": "DISABLED"
+}

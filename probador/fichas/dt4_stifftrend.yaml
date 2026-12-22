@@ -1,0 +1,21 @@
+nombre: DaviddTech 4 · StiffTrend
+descripcion: "Tuit de @DaviddTech (3-nov-2026), n.º 4 «StiffTrend» (XRP 30m, dice PF 1,79 en vivo): T3 + ADX + Stiffness.
+  Gatillo: el cierre cruza la T3 con tendencia firme (Stiffness > 90) y ADX > 20."
+marco: [1H, 4H]
+lados: ambos
+largos:
+  entrada:
+    - cierre cruza_arriba t3(n)
+    - stiffness() > 90
+    - adx(14) > 20
+cortos:
+  entrada:
+    - cierre cruza_abajo t3(n)
+    - stiffness_baja() > 90
+    - adx(14) > 20
+stop: 1.5 * atr(14)
+objetivo_r: obj
+calentamiento: 300
+variables:
+  n: [5, 8, 13]
+  obj: [1.5, 2, 3]

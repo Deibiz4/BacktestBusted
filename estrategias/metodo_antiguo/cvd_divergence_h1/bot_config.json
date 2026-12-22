@@ -1,0 +1,48 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "CVD_Divergence_H1",
+  "timeframe": "1h",
+  "indicators": {
+    "cvd": "cumsum(2*taker_buy_base_asset_volume - volume) desde el inicio del hist\u00f3rico",
+    "atr": "ATR(14) RMA/Wilder (tr.ewm(alpha=1/14, adjust=False).mean())",
+    "trend_filter": "EMA(200) opcional por moneda (use_trend)",
+    "entry_signal": "Divergencia bajista (precio sube N barras, CVD baja) -> SHORT | Divergencia alcista (precio baja N barras, CVD sube) -> LONG. Entrada al open de la barra siguiente al cierre de la se\u00f1al."
+  },
+  "scan_interval_minutes": 60,
+  "commission_rate_side": 0.0008,
+  "audit_version": "v2_risk_filter_2026-08-27",
+  "metodologia": "Selecci\u00f3n de par\u00e1metros por moneda SOLO con m\u00e9tricas IS (hist\u00f3rico previo a los \u00faltimos 365 d\u00edas); OOS es prueba ciega genuina nunca vista por el optimizador. Filtro de Riesgo Institucional v2: N_OOS>=20, N_IS>=30, WR_OOS>=38%, MaxDD_OOS<=8R, MaxStreak_OOS<=6, Calmar_OOS>=1.5, PF_OOS>=1.10, PnL_OOS>0.",
+  "total_monedas": 35,
+  "monedas_validadas_riskfilter": 1,
+  "monedas_breakeven": 3,
+  "monedas_muestra_insuficiente": 0,
+  "monedas_descartadas_riskfilter": 31,
+  "total_pnl_oos_validadas_r": 10.44,
+  "wr_medio_oos_validadas": 58.8,
+  "max_dd_medio_oos_validadas_r": 4.41,
+  "calmar_medio_oos_validadas": 2.36,
+  "coins": [
+    {
+      "symbol": "ATOM",
+      "binance_pair": "ATOMUSDT",
+      "estado_oos": "VALIDADA (Robusta \u2014 Risk Filter v2)",
+      "direction": "Solo LONGS",
+      "lookback": 10,
+      "min_move": 0.015,
+      "use_trend": false,
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 3.5,
+      "timeout_bars_h1": 20,
+      "is_pf": 1.1,
+      "is_trades": 294,
+      "oos_wr": 58.8,
+      "oos_pf": 1.4,
+      "oos_pnl_r": 10.44,
+      "oos_max_dd_r": 4.41,
+      "oos_max_streak": 3,
+      "oos_calmar": 2.36,
+      "oos_trades": 80
+    }
+  ],
+  "status": "ACTIVE"
+}

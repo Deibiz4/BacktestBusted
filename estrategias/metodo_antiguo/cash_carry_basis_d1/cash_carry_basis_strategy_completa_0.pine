@@ -1,0 +1,7 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+// Cash & Carry / Basis Trade es una posicion delta-neutral (short perp + long spot sintetico) sin
+// direccion de precio -- no representable como estrategia de un unico simbolo en Pine Script standalone.
+// Ver script de auditoria Python para la logica exacta (indice de prima perp-spot + captura de base).
+indicator("Cash and Carry Basis Trade (D1) - Referencia", overlay=false)
+plot(0)

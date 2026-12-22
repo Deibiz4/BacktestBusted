@@ -1,0 +1,102 @@
+{
+ "congelada_en": "2026-12-14T15:06Z",
+ "regla": "WF PF>=1.1 y otros activos >=5/8; una por familia; orden por PF del walk-forward; top 5. Fijada antes de ver el test.",
+ "fuera_por_familia_o_rango": {
+  "H44_lunes_con_trailing": "6.ª (PF WF 1,36)",
+  "H01_continuacion_zscore_4h": "PF WF 1,40, por debajo de la 5.ª",
+  "H18": "misma familia que H42",
+  "H53/H06": "misma familia que H26",
+  "H23": "otros 4/8",
+  "H20": "otros 4/7",
+  "H57": "PF WF 1,25, entrenamiento ~0"
+ },
+ "elegidas": {
+  "H61_eficiencia_intravela_6h": {
+   "familia": "vela eficiente",
+   "params": {
+    "e": 0.75,
+    "m": 0.75
+   },
+   "wf": {
+    "n": 134,
+    "r_op": 0.3947,
+    "r": 52.9,
+    "pf": 2.06,
+    "wr": 45.5,
+    "dd": 8.6,
+    "bruto_op": 0.4386,
+    "ventanas_pos": "5/6"
+   },
+   "otros": "7/8"
+  },
+  "H42_area_valor_salida_ema20": {
+   "familia": "área de valor",
+   "params": {
+    "W": 84
+   },
+   "wf": {
+    "n": 195,
+    "r_op": 0.3328,
+    "r": 64.9,
+    "pf": 2.01,
+    "wr": 41.0,
+    "dd": 7.2,
+    "bruto_op": 0.3772,
+    "ventanas_pos": "6/6"
+   },
+   "otros": "8/8"
+  },
+  "H26_keltner_entrada_salida_ema20": {
+   "familia": "Keltner",
+   "params": {
+    "m": 2.0
+   },
+   "wf": {
+    "n": 107,
+    "r_op": 0.3719,
+    "r": 39.8,
+    "pf": 1.84,
+    "wr": 40.2,
+    "dd": 7.6,
+    "bruto_op": 0.4197,
+    "ventanas_pos": "5/6"
+   },
+   "otros": "8/8"
+  },
+  "H29_btc_adelantado": {
+   "familia": "líder BTC",
+   "params": {
+    "n": 40
+   },
+   "wf": {
+    "n": 101,
+    "r_op": 0.3489,
+    "r": 35.2,
+    "pf": 1.84,
+    "wr": 42.6,
+    "dd": 5.8,
+    "bruto_op": 0.3958,
+    "ventanas_pos": "5/6"
+   },
+   "otros": "5/7"
+  },
+  "H46_votacion_tendencia": {
+   "familia": "votación de entradas",
+   "params": {
+    "min_votos": 2,
+    "v": 1
+   },
+   "wf": {
+    "n": 167,
+    "r_op": 0.2168,
+    "r": 36.2,
+    "pf": 1.5,
+    "wr": 40.1,
+    "dd": 6.5,
+    "bruto_op": 0.2616,
+    "ventanas_pos": "4/6"
+   },
+   "otros": "8/8"
+  }
+ }
+}

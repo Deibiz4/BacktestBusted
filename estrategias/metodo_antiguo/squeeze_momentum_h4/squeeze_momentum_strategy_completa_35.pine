@@ -1,0 +1,114 @@
+// ============================================================================
+// Squeeze Momentum (LazyBear) — Estrategia H4 con Perfiles de Riesgo v2
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Squeeze Momentum [Auto 9 Activos H4 — Risk v2]", overlay = true,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_ema_on    = input.bool(true, "Filtro EMA(200)", group = GRP_MAN)
+manual_sl_mult   = input.float(3.0, "Multiplicador SL (xATR14)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_tp_mult   = input.float(3.5, "Multiplicador TP (xATR14)", minval = 1.0, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_b = input.int(0, "Timeout en Barras H4 (0 = Sin Timeout)", minval = 0, maxval = 100, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+float sl_m   = manual_sl_mult
+float tp_m   = manual_tp_mult
+int   to_b   = manual_timeout_b
+bool  ema_on = manual_ema_on
+string d_m   = manual_dir_mode
+
+if use_auto_profile
+        if is_sym("RENDER")
+            sl_m := 3.0, tp_m := 3.5, to_b := 0, ema_on := false, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("DYDX")
+            sl_m := 3.0, tp_m := 3.5, to_b := 10, ema_on := false, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("BNB")
+            sl_m := 3.0, tp_m := 3.5, to_b := 0, ema_on := false, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("ARB")
+            sl_m := 3.0, tp_m := 3.5, to_b := 10, ema_on := false, d_m := "Solo LONGS"
+        else if is_sym("ATOM")
+            sl_m := 3.0, tp_m := 3.5, to_b := 0, ema_on := true, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("DOT")
+            sl_m := 3.0, tp_m := 3.5, to_b := 20, ema_on := false, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("NEAR")
+            sl_m := 3.0, tp_m := 4.0, to_b := 0, ema_on := true, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("THETA")
+            sl_m := 3.0, tp_m := 3.5, to_b := 30, ema_on := true, d_m := "Solo SHORTS"
+        else if is_sym("XRP")
+            sl_m := 3.0, tp_m := 3.5, to_b := 20, ema_on := false, d_m := "Solo LONGS"
+
+// ── INDICADORES ─────────────────────────────────────────────────────────────
+bb_basis = ta.sma(close, 20)
+bb_dev   = 2.0 * ta.stdev(close, 20)
+bb_upper = bb_basis + bb_dev
+bb_lower = bb_basis - bb_dev
+
+atr20    = ta.atr(20)
+atr14    = ta.atr(14)
+kc_upper = bb_basis + 1.5 * atr20
+kc_lower = bb_basis - 1.5 * atr20
+
+squeeze_on = (bb_upper < kc_upper) and (bb_lower > kc_lower)
+release    = squeeze_on[1] and (not squeeze_on)
+mom        = close - close[12]
+ema_200    = ta.ema(close, 200)
+
+plot(bb_upper, "BB Upper", color = color.blue, linewidth = 1)
+plot(bb_lower, "BB Lower", color = color.blue, linewidth = 1)
+plot(kc_upper, "KC Upper", color = color.orange, linewidth = 1)
+plot(kc_lower, "KC Lower", color = color.orange, linewidth = 1)
+plot(ema_200,  "EMA 200",  color = color.purple, linewidth = 2)
+
+trend_up = ema_on ? (close > ema_200) : true
+trend_dn = ema_on ? (close < ema_200) : true
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+long_sig  = allow_l and release and (mom > 0) and trend_up and (strategy.position_size == 0)
+short_sig = allow_s and release and (mom < 0) and trend_dn and (strategy.position_size == 0)
+
+sl_dist = sl_m * atr14
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+var float entry_atr = na
+
+if long_sig and valid_sl
+    entry_atr := atr14
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("SQZ_Long", strategy.long, qty = qty_l)
+
+if short_sig and valid_sl
+    entry_atr := atr14
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("SQZ_Short", strategy.short, qty = qty_s)
+
+if strategy.position_size > 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr14 : entry_atr
+    strategy.exit("Exit_Long", "SQZ_Long", limit = avg_p + (tp_m * eff_atr), stop = avg_p - (sl_m * eff_atr))
+
+if strategy.position_size < 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr14 : entry_atr
+    strategy.exit("Exit_Short", "SQZ_Short", limit = avg_p - (tp_m * eff_atr), stop = avg_p + (sl_m * eff_atr))
+
+if to_b > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_b)
+        strategy.close_all(comment = "TIMEOUT")

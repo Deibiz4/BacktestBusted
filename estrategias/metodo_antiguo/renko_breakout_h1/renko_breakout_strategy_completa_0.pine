@@ -1,0 +1,40 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Renko Breakout Strategy (H1)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE RENKO ATR Y GESTIÓN DE RIESGO
+// ============================================================================
+
+var float sl_m = 1.5
+var float tp_m = 3.0
+var int max_bars = 24
+
+renko_ticker = ticker.renko(syminfo.tickerid, "ATR", 14)
+renko_open = request.security(renko_ticker, timeframe.period, open)
+renko_close = request.security(renko_ticker, timeframe.period, close)
+
+renko_bull = renko_close > renko_open
+renko_bear = renko_close < renko_open
+
+long_sig = renko_bull and renko_bull[1] and not renko_bull[2]
+short_sig = renko_bear and renko_bear[1] and not renko_bear[2]
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+if valid_sl
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 24b")
+
+plot(ta.ema(close, 20), "EMA 20", color=color.blue)

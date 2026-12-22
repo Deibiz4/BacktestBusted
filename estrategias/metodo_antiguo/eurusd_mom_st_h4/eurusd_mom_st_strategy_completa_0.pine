@@ -1,0 +1,49 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("EURUSD — MomST Strategy (H4)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE PARÁMETROS Y MONEDAS VALIDADAS (RISK FILTER V2.1)
+// ============================================================================
+
+string sym = syminfo.ticker
+bool is_valid_pair = (sym == "EURUSD" or sym == "EURUSD=X" or sym == "FX:EURUSD" or (syminfo.basecurrency == "EUR" and syminfo.currency == "USD"))
+
+var float sl_m = 1.0
+var float tp_m = 2.5
+var int max_bars = 50
+
+// Indicadores
+roc_v = ta.roc(close, 7)
+[supertrend, direction] = ta.supertrend(3.0, 10)
+rsi_v = ta.rsi(close, 14)
+atr_v = ta.atr(14)
+
+// ADX
+[plus_di, minus_di, adx_v] = ta.dmi(14, 14)
+
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+// Filtro Lunes
+not_monday = (dayofweek != dayofweek.monday)
+
+long_cond = (roc_v > 0) and (direction < 0) and (adx_v > 25) and (rsi_v > 50) and not_monday
+short_cond = (roc_v < 0) and (direction > 0) and (adx_v > 25) and (rsi_v < 50) and not_monday
+
+if valid_sl and is_valid_pair
+    if long_cond
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if short_cond
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+// Timeout de seguridad
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 50b")
+
+plot(direction < 0 ? supertrend : na, "Supertrend Bull", color=color.green, style=plot.style_linebr)
+plot(direction > 0 ? supertrend : na, "Supertrend Bear", color=color.red, style=plot.style_linebr)

@@ -1,0 +1,77 @@
+{
+ "strategy_name": "LRL Map [Herman] (1H, solo BTC, rejilla ampliada)",
+ "timeframe": "1H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "piv": 8,
+  "tol": 0.5,
+  "tp": 3.0,
+  "htf": [
+   [
+    "4h",
+    2
+   ],
+   [
+    "8h",
+    3
+   ],
+   [
+    "12h",
+    4
+   ]
+  ],
+  "solo": [
+   "BTC"
+  ]
+ },
+ "configuracion_elegida": "1H piv=8 tol=0.5 TP3R",
+ "resultados": {
+  "train": {
+   "n": 67,
+   "r": 5.01,
+   "r_op": 0.0748,
+   "wr": 31.3,
+   "pf": 1.1,
+   "dd": 11.72,
+   "racha": 7,
+   "calmar": 0.43,
+   "azar_r_op": -0.1312,
+   "gana_al_azar": 17
+  },
+  "val": {
+   "n": 23,
+   "r": -1.61,
+   "r_op": -0.0698,
+   "wr": 34.8,
+   "pf": 0.9,
+   "dd": 7.26,
+   "racha": 6,
+   "calmar": -0.22,
+   "azar_r_op": -0.1352,
+   "gana_al_azar": 11
+  },
+  "test": {
+   "n": 25,
+   "r": -8.0,
+   "r_op": -0.3199,
+   "wr": 32.0,
+   "pf": 0.58,
+   "dd": 11.3,
+   "racha": 5,
+   "calmar": -0.71,
+   "azar_r_op": 0.0288,
+   "gana_al_azar": 3
+  }
+ },
+ "vecinos_test_positivos_pct": 73,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "BTC",
+   "estado_oos": "DESCARTADA (Alto Riesgo OOS)"
+  }
+ ]
+}

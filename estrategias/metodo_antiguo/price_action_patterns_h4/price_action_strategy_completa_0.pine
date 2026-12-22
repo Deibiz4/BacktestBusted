@@ -1,0 +1,59 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Price Action Patterns Strategy (H4)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE PARÁMETROS PRICE ACTION
+// ============================================================================
+
+bool filter_valid_pairs = input.bool(false, "Solo operar pares validados")
+float sl_m = input.float(1.5, "Multiplicador SL (ATR)")
+float tp_m = input.float(2.5, "Multiplicador TP (ATR)")
+int max_bars = input.int(24, "Timeout Máximo (Barras H4)")
+
+string sym = syminfo.ticker
+bool is_valid_pair = (sym == "SUI" or sym == "SUIUSDT" or sym == "SUI=X" or sym == "FX:SUI" or syminfo.basecurrency == "SUI" or sym == "SAND" or sym == "SANDUSDT" or sym == "SAND=X" or sym == "FX:SAND" or syminfo.basecurrency == "SAND")
+bool can_trade = not filter_valid_pairs or is_valid_pair
+
+ema200 = ta.ema(close, 200)
+atr_v = ta.atr(14)
+
+body = math.abs(close - open)
+total_range = high - low
+upper_wick = high - math.max(close, open)
+lower_wick = math.min(close, open) - low
+
+// 1. Pin Bar
+bull_pin = (lower_wick >= 2.0 * body) and (lower_wick >= 0.5 * total_range) and (close > ema200)
+bear_pin = (upper_wick >= 2.0 * body) and (upper_wick >= 0.5 * total_range) and (close < ema200)
+
+// 2. Engulfing
+bull_engulf = (close > open) and (close[1] < open[1]) and (close > open[1]) and (open < close[1]) and (close > ema200)
+bear_engulf = (close < open) and (close[1] > open[1]) and (close < open[1]) and (open > close[1]) and (close < ema200)
+
+// 3. Inside Bar
+inside_bar = (high < high[1]) and (low > low[1])
+inside_bull = inside_bar[1] and (close > high[2]) and (close > ema200)
+inside_bear = inside_bar[1] and (close < low[2]) and (close < ema200)
+
+long_sig = bull_pin or bull_engulf or inside_bull
+short_sig = bear_pin or bear_engulf or inside_bear
+
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+if can_trade and strategy.position_size == 0 and valid_sl
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 24b")
+
+plot(ema200, "EMA 200 Trend Filter", color=color.orange)

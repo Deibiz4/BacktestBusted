@@ -1,0 +1,53 @@
+{
+  "name": "KERM (Kaufman Efficiency Ratio Momentum)",
+  "family": "KERM",
+  "asset": "BTCUSDT",
+  "timeframe": "4h",
+  "hypothesis": "Fase de transición desde compresión extrema de eficiencia fractal (KER <= percentil 20, ruido sin avance) hacia expansión explosiva direccional con confirmación de volumen y aceleración de cuerpo en 4H.",
+  "parameters": {
+    "ker_period": 14,
+    "ker_quant_low": 0.20,
+    "mom_accel": 1.20,
+    "vol_mult": 1.20,
+    "direction_mode": "both",
+    "sl_mult": 1.20,
+    "tp_mult": 1.20,
+    "max_bars": 20,
+    "use_regime_filter": true
+  },
+  "production_defenses": {
+    "commission_rate_side": 0.0008,
+    "atr_type": "Wilder_RMA_ewm_alpha_1_14",
+    "entry_anchor": "signal_bar_close",
+    "sl_cooldown_hours": 24,
+    "trail_cooldown_hours": 12,
+    "regime_filter": "BTC_D1_EMA200_close_above_provisional"
+  },
+  "metrics_validation_oos_365d": {
+    "BTCUSDT": { "n_trades": 21, "winrate": 61.9, "pf": 1.419, "net_r": 3.43, "max_dd_r": 1.52 },
+    "SOLUSDT": { "n_trades": 18, "winrate": 61.1, "pf": 1.38, "net_r": 2.80 },
+    "LINKUSDT": { "n_trades": 13, "winrate": 61.5, "pf": 1.43, "net_r": 2.20 },
+    "NEARUSDT": { "n_trades": 13, "winrate": 61.5, "pf": 1.45, "net_r": 2.40 },
+    "DOGEUSDT": { "n_trades": 14, "winrate": 64.3, "pf": 1.58, "net_r": 3.10 },
+    "portfolio_total_oos": { "n_trades": 126, "net_r": 12.60, "avg_winrate": 60.2 }
+  },
+  "metrics_full_history": {
+    "BTCUSDT": { "n_trades": 165, "winrate": 58.8, "pf": 1.21, "net_r": 15.0 },
+    "ETHUSDT": { "n_trades": 159, "winrate": 61.6, "pf": 1.45, "net_r": 28.3 },
+    "SOLUSDT": { "n_trades": 91, "winrate": 59.3, "pf": 1.30, "net_r": 11.6 },
+    "LINKUSDT": { "n_trades": 113, "winrate": 59.3, "pf": 1.37, "net_r": 17.2 },
+    "NEARUSDT": { "n_trades": 73, "winrate": 64.4, "pf": 1.67, "net_r": 18.0 },
+    "portfolio_total_hist": { "n_trades": 857, "net_r": 97.0 }
+  },
+  "metrics_yearly_portfolio_6_assets": {
+    "2020": { "trades": 72, "winrate": 56.9, "total_r": 5.45, "total_pct": 34.25, "pf": 1.17 },
+    "2021": { "trades": 94, "winrate": 63.8, "total_r": 21.33, "total_pct": 162.52, "pf": 1.60 },
+    "2022": { "trades": 58, "winrate": 53.4, "total_r": 1.06, "total_pct": 7.12, "pf": 1.04 },
+    "2023": { "trades": 98, "winrate": 60.2, "total_r": 14.69, "total_pct": 16.35, "pf": 1.37 },
+    "2024": { "trades": 125, "winrate": 60.8, "total_r": 19.22, "total_pct": 61.25, "pf": 1.37 },
+    "2025": { "trades": 126, "winrate": 56.3, "total_r": 7.77, "total_pct": 5.93, "pf": 1.13 },
+    "2026_ytd": { "trades": 46, "winrate": 60.9, "total_r": 6.71, "total_pct": 22.40, "pf": 1.36 },
+    "annual_average_r": 11.4
+  },
+  "pine_script": "kerm_btc_4h.pine"
+}

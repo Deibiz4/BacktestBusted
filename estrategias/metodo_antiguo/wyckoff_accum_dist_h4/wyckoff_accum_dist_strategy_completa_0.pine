@@ -1,0 +1,41 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Wyckoff Accumulation/Distribution (H4)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+var int range_lookback = 30
+var int obv_lookback = 10
+var float sl_m = 1.5
+var float tp_m = 3.0
+var int max_bars = 20
+
+range_high = ta.highest(high, range_lookback)
+range_low = ta.lowest(low, range_lookback)
+range_width = (range_high - range_low) / range_low
+range_width_med = ta.median(range_width, range_lookback * 3)
+
+obv_val = ta.obv
+obv_slope = obv_val - obv_val[obv_lookback]
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+was_range = range_width <= range_width_med * 0.9
+long_sig = was_range and (close > range_high[1]) and (obv_slope > 0)
+short_sig = was_range and (close < range_low[1]) and (obv_slope < 0)
+
+if valid_sl
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 20b")
+
+plot(range_high, "Range High", color=color.green)
+plot(range_low, "Range Low", color=color.red)

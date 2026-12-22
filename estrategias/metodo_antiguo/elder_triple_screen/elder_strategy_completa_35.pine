@@ -1,0 +1,181 @@
+// ============================================================================
+// Triple Screen de Alexander Elder — Estrategia D1-H4-H1 por Activo (v6)
+// ============================================================================
+// Auditada con optimización In-Sample y validación fuera de muestra (OOS 12m).
+// Salidas ancladas a strategy.position_avg_price y dimensionamiento dinámico por riesgo.
+// ============================================================================
+
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Elder Triple Screen [Auto 35 Activos D1-H4-H1]", overlay = true,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_os_lvl    = input.int(30, "Estocástico H4 Sobrevendido (Longs)", minval = 10, maxval = 40, group = GRP_MAN)
+manual_ob_lvl    = input.int(70, "Estocástico H4 Sobrecomprado (Shorts)", minval = 60, maxval = 90, group = GRP_MAN)
+manual_h1_ema    = input.int(0, "Filtro EMA H1 (0 = Sin EMA)", minval = 0, maxval = 100, group = GRP_MAN)
+manual_sl_mult   = input.float(1.5, "Multiplicador SL (xATR H1)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_tp_mult   = input.float(3.0, "Multiplicador TP (xATR H1)", minval = 1.0, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_h = input.int(48, "Timeout en Horas (0 = Sin Timeout)", minval = 0, maxval = 240, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN, tooltip = "El qty se calcula para que el Stop Loss arriesgue este % exacto de la cuenta (metodología en R).")
+
+// ── DETECCIÓN EXACTA DE ACTIVO (Sin fragilidad de substrings) ─────────────────
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+int   os_lvl = manual_os_lvl
+int   ob_lvl = manual_ob_lvl
+int   h1_ema = manual_h1_ema
+float sl_m   = manual_sl_mult
+float tp_m   = manual_tp_mult
+int   to_h   = manual_timeout_h
+string d_m   = manual_dir_mode
+
+if use_auto_profile
+    if is_sym("OP")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 20, sl_m := 1.5, tp_m := 5.0, to_h := 72, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("ADA")
+        os_lvl := 25, ob_lvl := 75, h1_ema := 20, sl_m := 1.0, tp_m := 3.0, to_h := 120, d_m := "Solo LONGS"
+    else if is_sym("DYDX")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 20, sl_m := 1.0, tp_m := 5.0, to_h := 0, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("SUI")
+        os_lvl := 25, ob_lvl := 75, h1_ema := 20, sl_m := 2.0, tp_m := 2.0, to_h := 72, d_m := "Solo SHORTS"
+    else if is_sym("RUNE")
+        os_lvl := 25, ob_lvl := 75, h1_ema := 50, sl_m := 1.5, tp_m := 4.0, to_h := 24, d_m := "Solo LONGS"
+    else if is_sym("BNB")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 50, sl_m := 2.5, tp_m := 5.0, to_h := 0, d_m := "Solo SHORTS"
+    else if is_sym("DOT")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 50, sl_m := 1.5, tp_m := 4.0, to_h := 24, d_m := "Solo SHORTS"
+    else if is_sym("HBAR")
+        os_lvl := 20, ob_lvl := 80, h1_ema := 50, sl_m := 1.0, tp_m := 5.0, to_h := 120, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("NEAR")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 20, sl_m := 1.5, tp_m := 5.0, to_h := 48, d_m := "Solo LONGS"
+    else if is_sym("BTC")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 50, sl_m := 2.0, tp_m := 5.0, to_h := 48, d_m := "Solo LONGS"
+    else if is_sym("MANA")
+        os_lvl := 25, ob_lvl := 75, h1_ema := 20, sl_m := 2.0, tp_m := 4.0, to_h := 120, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("HYPE")
+        os_lvl := 20, ob_lvl := 80, h1_ema := 0, sl_m := 1.0, tp_m := 2.0, to_h := 24, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("SNX")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 20, sl_m := 1.0, tp_m := 5.0, to_h := 0, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("AAVE")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 50, sl_m := 1.0, tp_m := 5.0, to_h := 120, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("APT")
+        os_lvl := 25, ob_lvl := 75, h1_ema := 50, sl_m := 1.0, tp_m := 4.0, to_h := 24, d_m := "Solo LONGS"
+    else if is_sym("SOL")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 50, sl_m := 1.0, tp_m := 5.0, to_h := 0, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("ETH")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 20, sl_m := 1.5, tp_m := 5.0, to_h := 0, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("XRP")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 50, sl_m := 1.0, tp_m := 4.0, to_h := 24, d_m := "Solo LONGS"
+    else if is_sym("BCH")
+        os_lvl := 25, ob_lvl := 75, h1_ema := 50, sl_m := 1.0, tp_m := 5.0, to_h := 0, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("INJ")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 20, sl_m := 1.5, tp_m := 5.0, to_h := 0, d_m := "Solo LONGS"
+    else if is_sym("ARB")
+        os_lvl := 25, ob_lvl := 75, h1_ema := 0, sl_m := 1.0, tp_m := 3.0, to_h := 48, d_m := "Solo SHORTS"
+    else if is_sym("AVAX")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 50, sl_m := 1.0, tp_m := 5.0, to_h := 72, d_m := "Solo SHORTS"
+    else if is_sym("STX")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 20, sl_m := 2.0, tp_m := 5.0, to_h := 120, d_m := "Solo LONGS"
+    else if is_sym("LTC")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 50, sl_m := 1.0, tp_m := 4.0, to_h := 72, d_m := "Solo SHORTS"
+    else if is_sym("DOGE")
+        os_lvl := 20, ob_lvl := 80, h1_ema := 20, sl_m := 1.0, tp_m := 5.0, to_h := 0, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("ALGO")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 20, sl_m := 1.0, tp_m := 5.0, to_h := 120, d_m := "Solo LONGS"
+    else if is_sym("RENDER")
+        os_lvl := 20, ob_lvl := 80, h1_ema := 0, sl_m := 1.0, tp_m := 5.0, to_h := 0, d_m := "Solo LONGS"
+    else if is_sym("SAND")
+        os_lvl := 25, ob_lvl := 75, h1_ema := 20, sl_m := 2.0, tp_m := 5.0, to_h := 120, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("LINK")
+        os_lvl := 25, ob_lvl := 75, h1_ema := 50, sl_m := 1.0, tp_m := 5.0, to_h := 120, d_m := "Solo SHORTS"
+    else if is_sym("FIL")
+        os_lvl := 20, ob_lvl := 80, h1_ema := 20, sl_m := 2.0, tp_m := 4.0, to_h := 120, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("THETA")
+        os_lvl := 30, ob_lvl := 70, h1_ema := 20, sl_m := 2.0, tp_m := 5.0, to_h := 120, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("POL")
+        os_lvl := 25, ob_lvl := 75, h1_ema := 20, sl_m := 1.0, tp_m := 5.0, to_h := 120, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("TAO")
+        os_lvl := 20, ob_lvl := 80, h1_ema := 20, sl_m := 1.0, tp_m := 5.0, to_h := 72, d_m := "Ambos (Longs + Shorts)"
+    else if is_sym("UNI")
+        os_lvl := 20, ob_lvl := 80, h1_ema := 20, sl_m := 2.0, tp_m := 5.0, to_h := 0, d_m := "Solo LONGS"
+    else if is_sym("ATOM")
+        os_lvl := 20, ob_lvl := 80, h1_ema := 20, sl_m := 2.0, tp_m := 4.0, to_h := 120, d_m := "Ambos (Longs + Shorts)"
+
+// ── PANTALLA 1: MAREA DIARIA (MACD D1 Slope con Anti-Lookahead) ────────────
+d1_macd_fast = request.security(syminfo.tickerid, "1D", ta.ema(close, 12), gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_off)
+d1_macd_slow = request.security(syminfo.tickerid, "1D", ta.ema(close, 26), gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_off)
+d1_macd_line = d1_macd_fast - d1_macd_slow
+d1_macd_sig  = request.security(syminfo.tickerid, "1D", ta.ema(ta.ema(close, 12) - ta.ema(close, 26), 9), gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_off)
+d1_hist      = d1_macd_line - d1_macd_sig
+d1_slope     = d1_hist - d1_hist[1]
+
+// ── PANTALLA 2: OLA H4 (Estocástico %K en 240m con Anti-Lookahead) ─────────
+h4_lowest  = request.security(syminfo.tickerid, "240", ta.lowest(low, 14), gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_off)
+h4_highest = request.security(syminfo.tickerid, "240", ta.highest(high, 14), gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_off)
+h4_close   = request.security(syminfo.tickerid, "240", close, gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_off)
+h4_denom   = (h4_highest - h4_lowest) == 0 ? 1e-8 : (h4_highest - h4_lowest)
+h4_stoch_k = request.security(syminfo.tickerid, "240", ta.sma(((close - ta.lowest(low, 14)) / ((ta.highest(high, 14) - ta.lowest(low, 14)) == 0 ? 1e-8 : (ta.highest(high, 14) - ta.lowest(low, 14)))) * 100, 3), gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_off)
+
+// ── PANTALLA 3: GATILLO H1 ──────────────────────────────────────────────────
+ema_20 = ta.ema(close, 20)
+ema_50 = ta.ema(close, 50)
+ema_h1_val = h1_ema == 20 ? ema_20 : h1_ema == 50 ? ema_50 : na
+atr_val = ta.atr(14)
+
+trend_up = h1_ema > 0 ? (close > ema_h1_val) : true
+trend_dn = h1_ema > 0 ? (close < ema_h1_val) : true
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+long_sig  = allow_l and (d1_slope > 0) and (h4_stoch_k < os_lvl) and trend_up and (strategy.position_size == 0)
+short_sig = allow_s and (d1_slope < 0) and (h4_stoch_k > ob_lvl) and trend_dn and (strategy.position_size == 0)
+
+// ── DOBLE GUARDA DE STOP LOSS (Inferior > 0 y Superior <= 25% Precio) ────────
+sl_dist = sl_m * atr_val
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+
+var float entry_atr = na
+
+if long_sig and valid_sl
+    entry_atr := atr_val
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("Elder_Long", strategy.long, qty = qty_l)
+
+if short_sig and valid_sl
+    entry_atr := atr_val
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("Elder_Short", strategy.short, qty = qty_s)
+
+// ── GESTIÓN DE SALIDA ANCLADA AL PRECIO REAL DE EJECUCIÓN ────────────────────
+if strategy.position_size > 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_val : entry_atr
+    float sl_p    = avg_p - (sl_m * eff_atr)
+    float tp_p    = avg_p + (tp_m * eff_atr)
+    strategy.exit("Exit_Long", "Elder_Long", limit = tp_p, stop = sl_p)
+
+if strategy.position_size < 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_val : entry_atr
+    float sl_p    = avg_p + (sl_m * eff_atr)
+    float tp_p    = avg_p - (tp_m * eff_atr)
+    strategy.exit("Exit_Short", "Elder_Short", limit = tp_p, stop = sl_p)
+
+if to_h > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_h)
+        strategy.close_all(comment = "TIMEOUT")

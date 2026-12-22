@@ -1,0 +1,23 @@
+monedas con ratios: 32; primer dato de glob: 2022-01-19 00:00:00
+
+================================================================================================
+Posicionamiento A: Contra la masa (z de cuentas largo/corto): elegido en entrenamiento -> A n60 k1.5 v3
+   train n= 1010 R=   +58.8 R/op=+0.058 WR=51.8% PF=1.29 DD=12.63R | azar -0.010 (gana 20/20)
+   val   n=  416 R=   +14.6 R/op=+0.035 WR=47.8% PF=1.16 DD=15.82R | azar -0.011 (gana 18/20)
+   test  n=  429 R=    -8.2 R/op=-0.019 WR=44.5% PF=0.91 DD=19.48R | azar -0.013 (gana 6/20)
+   rejilla positiva en test: 9 % | años de entrenamiento positivos: 3/3  =>  NO APROBADA
+
+================================================================================================
+Posicionamiento B: Con los grandes cuando no coinciden con la masa: elegido en entrenamiento -> B n14 k1.5 v7
+   train n=  415 R=   +30.9 R/op=+0.074 WR=51.8% PF=1.25 DD=19.25R | azar +0.006 (gana 19/20)
+   val   n=  226 R=   -25.6 R/op=-0.113 WR=44.2% PF=0.69 DD=29.5R | azar -0.012 (gana 1/20)
+   test  n=  237 R=   -18.0 R/op=-0.076 WR=44.3% PF=0.8 DD=20.69R | azar -0.017 (gana 2/20)
+   rejilla positiva en test: 27 % | años de entrenamiento positivos: 2/3  =>  NO APROBADA
+
+================================================================================================
+Posicionamiento C: ranking semanal neutral contra la masa (largo en la masa más corta)
+  K=3: train -0.37 %/sem (n=138) | val +3.66 %/sem (n=52) | test -0.69 %/sem (n=51)
+  K=5: train -0.08 %/sem (n=138) | val +2.19 %/sem (n=52) | test +0.07 %/sem (n=51)
+  elegida K=5 train: -0.08 %/sem, gana al azar 9/20
+  elegida K=5 val: +2.19 %/sem, gana al azar 20/20
+  elegida K=5 test: +0.07 %/sem, gana al azar 13/20

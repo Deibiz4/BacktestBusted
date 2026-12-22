@@ -1,0 +1,67 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("ICT Power of 3 — AMD Strategy (H1)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE SESIONES ICT AMD
+// ============================================================================
+
+var float asia_h = na
+var float asia_l = na
+var float manip_l = na
+var float manip_h = na
+var bool sweep_l = false
+var bool sweep_h = false
+
+int cur_h = hour(time, "UTC")
+int cur_d = dayofmonth(time, "UTC")
+var int last_d = na
+
+if cur_d != last_d
+    last_d := cur_d
+    asia_h := na
+    asia_l := na
+    manip_l := na
+    manip_h := na
+    sweep_l := false
+    sweep_h := false
+
+// Acumulación Asia (00:00 - 07:00 UTC)
+if cur_h >= 0 and cur_h < 7
+    asia_h := na(asia_h) ? high : math.max(asia_h, high)
+    asia_l := na(asia_l) ? low : math.min(asia_l, low)
+
+// Manipulación Londres (07:00 - 10:00 UTC)
+if cur_h >= 7 and cur_h < 10 and not na(asia_h) and not na(asia_l)
+    if low < asia_l
+        sweep_l := true
+        manip_l := na(manip_l) ? low : math.min(manip_l, low)
+    if high > asia_h
+        sweep_h := true
+        manip_h := na(manip_h) ? high : math.max(manip_h, high)
+
+// Distribución NY (Entrada a partir de las 09:00 UTC)
+range_size = asia_h - asia_l
+valid_range = not na(range_size) and range_size > 0
+
+long_sig = (cur_h == 9 or cur_h == 10) and sweep_l and not sweep_h and valid_range and strategy.position_size == 0
+short_sig = (cur_h == 9 or cur_h == 10) and sweep_h and not sweep_l and valid_range and strategy.position_size == 0
+
+if long_sig
+    sl_p = manip_l
+    tp_p = close + 2.0 * range_size
+    sl_dist = close - sl_p
+    if sl_dist > 0 and sl_dist <= close * 0.25
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=sl_p, limit=tp_p)
+
+if short_sig
+    sl_p = manip_h
+    tp_p = close - 2.0 * range_size
+    sl_dist = sl_p - close
+    if sl_dist > 0 and sl_dist <= close * 0.25
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=sl_p, limit=tp_p)
+
+plot(asia_h, "Asia High", color=color.red, style=plot.style_linebr)
+plot(asia_l, "Asia Low", color=color.green, style=plot.style_linebr)

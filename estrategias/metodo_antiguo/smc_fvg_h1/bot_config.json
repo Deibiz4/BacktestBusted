@@ -1,0 +1,8 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "SMC_FVG_H1",
+  "timeframe": "1h",
+  "status": "DISABLED",
+  "audit_version": "v2_1_double_gate",
+  "coins": []
+}

@@ -1,0 +1,11 @@
+﻿Moneda,Estado,Timeframe,Config,IS Trades,IS WR (%),IS PF,IS PnL (R),IS MaxDD (R),IS MaxStreak,IS Calmar,OOS Trades,OOS WR (%),OOS PF,OOS PnL(R),OOS MaxDD(R),OOS MaxStreak,OOS Calmar,Veredicto
+AUDUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H SL2.0/TP6.0,489,26.6,1.04,15.22,45.79,18,0.33,41,17.1,0.59,-14.5,19.83,14,-0.73,Solo informativo: el veredicto es de cartera (ver README)
+EURGBP,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H SL2.0/TP6.0,375,24.5,0.92,-24.53,38.4,23,-0.64,42,26.2,0.97,-1.06,19.48,13,-0.05,Solo informativo: el veredicto es de cartera (ver README)
+EURJPY,DESCARTADA (Alto Riesgo OOS),FX1H,FX1H SL2.0/TP6.0,461,27.5,1.09,32.33,22.2,11,1.46,44,20.5,0.73,-9.65,16.34,14,-0.59,Solo informativo: el veredicto es de cartera (ver README)
+EURUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H SL2.0/TP6.0,642,24.5,0.94,-29.7,46.23,15,-0.64,70,24.3,0.93,-3.95,13.54,11,-0.29,Solo informativo: el veredicto es de cartera (ver README)
+GBPJPY,DESCARTADA (Alto Riesgo OOS),FX1H,FX1H SL2.0/TP6.0,392,28.6,1.16,45.25,42.16,19,1.07,44,25.0,0.95,-1.71,12.36,10,-0.14,Solo informativo: el veredicto es de cartera (ver README)
+GBPUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H SL2.0/TP6.0,588,26.0,1.02,8.79,40.32,21,0.22,58,24.1,0.89,-4.78,16.88,14,-0.28,Solo informativo: el veredicto es de cartera (ver README)
+NZDUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H SL2.0/TP6.0,393,27.0,1.04,12.76,26.83,15,0.48,46,30.4,1.22,7.5,14.63,14,0.51,Solo informativo: el veredicto es de cartera (ver README)
+USDCAD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H SL2.0/TP6.0,455,26.4,1.03,11.29,23.41,17,0.48,40,22.5,0.82,-5.88,15.89,9,-0.37,Solo informativo: el veredicto es de cartera (ver README)
+USDCHF,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX1H,FX1H SL2.0/TP6.0,466,25.3,0.96,-13.97,40.16,16,-0.35,55,32.7,1.42,15.81,6.21,6,2.55,Solo informativo: el veredicto es de cartera (ver README)
+USDJPY,DESCARTADA (Alto Riesgo OOS),FX1H,FX1H SL2.0/TP6.0,630,28.1,1.13,62.01,22.44,16,2.76,60,20.0,0.72,-13.84,19.8,11,-0.7,Solo informativo: el veredicto es de cartera (ver README)

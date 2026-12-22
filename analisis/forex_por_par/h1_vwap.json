@@ -1,0 +1,149 @@
+{
+ "clave": "h1_vwap",
+ "estrategia": "Reversión al VWAP diario (1H)",
+ "pares_elegidos": {
+  "USDCHF": "1H z=2.0 SL2.5",
+  "USDCAD": "1H z=2.5 SL2.5",
+  "GBPUSD": "1H z=2.5 SL1.5"
+ },
+ "n_pares": 3,
+ "tramos": {
+  "train": {
+   "n": 9696,
+   "r": 155.79,
+   "r_op": 0.0161,
+   "wr": 59.5,
+   "pf": 1.05,
+   "dd": 45.7,
+   "racha": 9,
+   "calmar": 3.41,
+   "azar_r_op": -0.025,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 1119,
+   "r": -62.04,
+   "r_op": -0.0554,
+   "wr": 56.1,
+   "pf": 0.84,
+   "dd": 68.91,
+   "racha": 13,
+   "calmar": -0.9,
+   "azar_r_op": -0.0325,
+   "gana_al_azar": 0
+  },
+  "test": {
+   "n": 1009,
+   "r": -32.72,
+   "r_op": -0.0324,
+   "wr": 59.1,
+   "pf": 0.9,
+   "dd": 44.77,
+   "racha": 9,
+   "calmar": -0.73,
+   "azar_r_op": -0.0201,
+   "gana_al_azar": 5
+  }
+ },
+ "segunda_test_r": -30.28,
+ "anios_train_positivos": "5/9",
+ "aprobada": false,
+ "por_par": {
+  "USDCHF": {
+   "train": {
+    "n": 4532,
+    "r": 18.03,
+    "r_op": 0.004,
+    "wr": 61.9,
+    "pf": 1.01,
+    "dd": 46.91,
+    "racha": 8,
+    "calmar": 0.38
+   },
+   "val": {
+    "n": 480,
+    "r": -19.53,
+    "r_op": -0.0407,
+    "wr": 61.5,
+    "pf": 0.86,
+    "dd": 33.47,
+    "racha": 7,
+    "calmar": -0.58
+   },
+   "test": {
+    "n": 443,
+    "r": -8.89,
+    "r_op": -0.0201,
+    "wr": 61.2,
+    "pf": 0.93,
+    "dd": 13.07,
+    "racha": 6,
+    "calmar": -0.68
+   }
+  },
+  "USDCAD": {
+   "train": {
+    "n": 2511,
+    "r": 93.15,
+    "r_op": 0.0371,
+    "wr": 61.9,
+    "pf": 1.14,
+    "dd": 17.03,
+    "racha": 9,
+    "calmar": 5.47
+   },
+   "val": {
+    "n": 305,
+    "r": -7.28,
+    "r_op": -0.0239,
+    "wr": 59.0,
+    "pf": 0.92,
+    "dd": 16.56,
+    "racha": 9,
+    "calmar": -0.44
+   },
+   "test": {
+    "n": 291,
+    "r": -19.32,
+    "r_op": -0.0664,
+    "wr": 59.8,
+    "pf": 0.8,
+    "dd": 21.3,
+    "racha": 5,
+    "calmar": -0.91
+   }
+  },
+  "GBPUSD": {
+   "train": {
+    "n": 2653,
+    "r": 44.61,
+    "r_op": 0.0168,
+    "wr": 53.1,
+    "pf": 1.04,
+    "dd": 44.4,
+    "racha": 10,
+    "calmar": 1.0
+   },
+   "val": {
+    "n": 334,
+    "r": -35.24,
+    "r_op": -0.1055,
+    "wr": 45.8,
+    "pf": 0.79,
+    "dd": 42.78,
+    "racha": 11,
+    "calmar": -0.82
+   },
+   "test": {
+    "n": 275,
+    "r": -4.51,
+    "r_op": -0.0164,
+    "wr": 54.9,
+    "pf": 0.96,
+    "dd": 24.22,
+    "racha": 7,
+    "calmar": -0.19
+   }
+  }
+ }
+}

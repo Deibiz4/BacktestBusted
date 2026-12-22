@@ -1,0 +1,20 @@
+# datos descargados
+scratch/
+*.pkl
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# claves: nunca se suben
+.env*
+*.pem
+*.key
+secrets*
+credentials*
+
+# sistema
+.DS_Store
+Thumbs.db

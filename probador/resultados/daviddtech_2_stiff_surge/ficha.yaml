@@ -1,0 +1,29 @@
+nombre: DaviddTech 2 · Stiff Surge
+descripcion: 'Tuit de @DaviddTech (3-nov-2026), n.º 2 «Stiff Surge» (SEI 45m, dice +287 %): media de Jurik como línea base,
+  Range Filter como confirmación y ADX como filtro. Reconstruida con versiones públicas.'
+marco:
+- 1H
+- 4H
+lados: ambos
+largos:
+  entrada:
+  - cierre cruza_arriba jma(n)
+  - filtro_rango_dir() > 0
+  - adx(14) > 20
+cortos:
+  entrada:
+  - cierre cruza_abajo jma(n)
+  - filtro_rango_dir() < 0
+  - adx(14) > 20
+stop: 1.5 * atr(14)
+objetivo_r: obj
+calentamiento: 300
+variables:
+  n:
+  - 7
+  - 14
+  - 28
+  obj:
+  - 1.5
+  - 2
+  - 3

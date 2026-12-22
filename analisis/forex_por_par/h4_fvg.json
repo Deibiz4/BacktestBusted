@@ -1,0 +1,116 @@
+{
+ "clave": "h4_fvg",
+ "estrategia": "Fair Value Gap (4H)",
+ "pares_elegidos": {
+  "USDJPY": "4H bos=False",
+  "GBPJPY": "4H bos=False"
+ },
+ "n_pares": 2,
+ "tramos": {
+  "train": {
+   "n": 3363,
+   "r": 111.11,
+   "r_op": 0.033,
+   "wr": 36.3,
+   "pf": 1.05,
+   "dd": 69.19,
+   "racha": 17,
+   "calmar": 1.61,
+   "azar_r_op": -0.1127,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 415,
+   "r": 5.57,
+   "r_op": 0.0134,
+   "wr": 35.4,
+   "pf": 1.02,
+   "dd": 25.82,
+   "racha": 15,
+   "calmar": 0.22,
+   "azar_r_op": -0.1434,
+   "gana_al_azar": 20
+  },
+  "test": {
+   "n": 334,
+   "r": -1.85,
+   "r_op": -0.0055,
+   "wr": 35.3,
+   "pf": 0.99,
+   "dd": 27.23,
+   "racha": 11,
+   "calmar": -0.07,
+   "azar_r_op": -0.13,
+   "gana_al_azar": 20
+  }
+ },
+ "segunda_test_r": 0.77,
+ "anios_train_positivos": "6/9",
+ "aprobada": false,
+ "por_par": {
+  "USDJPY": {
+   "train": {
+    "n": 1696,
+    "r": 52.16,
+    "r_op": 0.0308,
+    "wr": 36.2,
+    "pf": 1.05,
+    "dd": 67.3,
+    "racha": 14,
+    "calmar": 0.78
+   },
+   "val": {
+    "n": 216,
+    "r": 4.51,
+    "r_op": 0.0209,
+    "wr": 35.6,
+    "pf": 1.03,
+    "dd": 21.25,
+    "racha": 13,
+    "calmar": 0.21
+   },
+   "test": {
+    "n": 171,
+    "r": -1.91,
+    "r_op": -0.0112,
+    "wr": 35.1,
+    "pf": 0.98,
+    "dd": 18.82,
+    "racha": 13,
+    "calmar": -0.1
+   }
+  },
+  "GBPJPY": {
+   "train": {
+    "n": 1667,
+    "r": 58.94,
+    "r_op": 0.0354,
+    "wr": 36.4,
+    "pf": 1.05,
+    "dd": 60.77,
+    "racha": 20,
+    "calmar": 0.97
+   },
+   "val": {
+    "n": 199,
+    "r": 1.06,
+    "r_op": 0.0053,
+    "wr": 35.2,
+    "pf": 1.01,
+    "dd": 14.88,
+    "racha": 11,
+    "calmar": 0.07
+   },
+   "test": {
+    "n": 163,
+    "r": 0.06,
+    "r_op": 0.0004,
+    "wr": 35.6,
+    "pf": 1.0,
+    "dd": 17.23,
+    "racha": 13,
+    "calmar": 0.0
+   }
+  }
+ }
+}

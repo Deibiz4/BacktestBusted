@@ -1,0 +1,34 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("ICT Silver Bullet Strategy (M15)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE VENTANAS SILVER BULLET Y FVG
+// ============================================================================
+
+int cur_h = hour(time, "UTC")
+bool in_window = (cur_h == 7 or cur_h == 14 or cur_h == 18)
+
+bull_fvg = (low > high[2]) and in_window
+bear_fvg = (high < low[2]) and in_window
+
+if bull_fvg
+    sl_p = low[2]
+    sl_dist = close - sl_p
+    if sl_dist > 0 and sl_dist <= close * 0.10
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=sl_p, limit=close + 2.0 * sl_dist)
+
+if bear_fvg
+    sl_p = high[2]
+    sl_dist = sl_p - close
+    if sl_dist > 0 and sl_dist <= close * 0.10
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=sl_p, limit=close - 2.0 * sl_dist)
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= 16
+        strategy.close_all(comment="Timeout 16b")
+
+plot(ta.ema(close, 20), "EMA 20", color=color.yellow)

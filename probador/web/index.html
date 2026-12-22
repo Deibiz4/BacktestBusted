@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probador de estrategias</title>
+<style>
+:root {
+  --fondo: #f5f6f8; --tarjeta: #ffffff; --texto: #1b2230; --suave: #5d6677; --borde: #dde2ea; --campo: #fbfcfd;
+  --acento: #2257d6; --acento-texto: #ffffff; --acento-suave: #e9effd;
+  --bien: #157a3c; --bien-suave: #e6f5eb; --mal: #b42323; --mal-suave: #fcebeb; --aviso: #8a5a00; --aviso-suave: #fdf4df;
+  --val: rgba(234, 160, 20, .13); --test: rgba(40, 110, 230, .12); --linea: #2257d6;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #0f131a; --tarjeta: #171c25; --texto: #e5e8ee; --suave: #9aa3b3; --borde: #2a313d; --campo: #11161e;
+    --acento: #6f9cff; --acento-texto: #0b1020; --acento-suave: #1d2840;
+    --bien: #4cc47b; --bien-suave: #13291c; --mal: #ff7b7b; --mal-suave: #331a1a; --aviso: #e7b54b; --aviso-suave: #2e2512;
+    --val: rgba(234, 170, 40, .14); --test: rgba(90, 150, 255, .14); --linea: #7ea6ff;
+  }
+}
+:root[data-theme="dark"] {
+  --fondo: #0f131a; --tarjeta: #171c25; --texto: #e5e8ee; --suave: #9aa3b3; --borde: #2a313d; --campo: #11161e;
+  --acento: #6f9cff; --acento-texto: #0b1020; --acento-suave: #1d2840;
+  --bien: #4cc47b; --bien-suave: #13291c; --mal: #ff7b7b; --mal-suave: #331a1a; --aviso: #e7b54b; --aviso-suave: #2e2512;
+  --val: rgba(234, 170, 40, .14); --test: rgba(90, 150, 255, .14); --linea: #7ea6ff;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--fondo); color: var(--texto); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
+h2 { font-size: 16px; margin: 0 0 10px; }
+h3 { font-size: 14px; margin: 18px 0 8px; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
+p { margin: 6px 0; }
+.sub { color: var(--suave); font-size: 13px; margin: 2px 0 0; }
+.mono, input.mono { font-family: var(--mono); font-size: 13.5px; }
+[hidden] { display: none !important; }
+
+.cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; padding: 14px 20px; background: var(--tarjeta);
+       border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 5; }
+.contador { font-size: 13px; color: var(--suave); background: var(--fondo); border: 1px solid var(--borde); padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+.marco { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; padding: 20px; max-width: 1500px; margin: 0 auto; }
+.lateral { position: sticky; top: 76px; align-self: start; }
+.lateral h3 { margin-top: 18px; }
+.lista { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.lista button { width: 100%; text-align: left; background: none; border: 0; padding: 7px 10px; border-radius: 6px; color: var(--texto); cursor: pointer; font: inherit; font-size: 14px; }
+.lista button:hover { background: var(--acento-suave); }
+.lista button.activa { background: var(--acento-suave); color: var(--acento); font-weight: 600; }
+.lista .m { color: var(--suave); font-size: 12px; margin-left: 4px; }
+
+.pestanas { display: flex; gap: 4px; border-bottom: 1px solid var(--borde); margin-bottom: 16px; overflow-x: auto; }
+.pestanas button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 14px; font: inherit; color: var(--suave); cursor: pointer; white-space: nowrap; }
+.pestanas button.activa { color: var(--texto); border-bottom-color: var(--acento); font-weight: 600; }
+
+.dos { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+label { display: block; font-size: 13px; color: var(--suave); }
+label > input, label > textarea, label > select { display: block; margin-top: 4px; }
+input, textarea, select { width: 100%; font: inherit; color: var(--texto); background: var(--campo); border: 1px solid var(--borde); border-radius: 6px; padding: 7px 9px; }
+input:focus, textarea:focus { outline: 2px solid var(--acento); outline-offset: -1px; border-color: var(--acento); }
+textarea { resize: vertical; }
+.grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; }
+.etq { font-size: 13px; color: var(--suave); display: block; margin-bottom: 6px; }
+.grupo .etq { margin: 0; min-width: 84px; }
+.chk { display: inline-flex; align-items: center; gap: 6px; color: var(--texto); font-size: 14px; cursor: pointer; }
+.chk input { width: auto; margin: 0; }
+.nota { font-size: 12.5px; color: var(--suave); }
+.campo { margin-top: 12px; }
+.reglas { display: flex; flex-direction: column; gap: 6px; }
+.regla, .var { display: flex; gap: 6px; }
+.var .vn { flex: 0 0 34%; }
+.quitar { flex: 0 0 34px; border: 1px solid var(--borde); background: var(--campo); color: var(--suave); border-radius: 6px; cursor: pointer; }
+.quitar:hover { color: var(--mal); border-color: var(--mal); }
+.enlace { background: none; border: 0; color: var(--acento); cursor: pointer; padding: 6px 0; font: inherit; font-size: 13.5px; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--suave); font-size: 13.5px; }
+.rejilla3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.rejilla4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+
+.acciones { position: sticky; bottom: 0; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 10px 12px;
+            display: flex; flex-wrap: wrap; align-items: center; gap: 8px; box-shadow: 0 -6px 18px rgba(0,0,0,.06); z-index: 4; }
+.btn { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 7px; border: 1px solid var(--borde); background: var(--campo); color: var(--texto); cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--acento); }
+.btn.primario { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); font-weight: 600; }
+.btn.revelar { border-color: var(--aviso); color: var(--aviso); font-weight: 600; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.estado { font-size: 13px; color: var(--suave); margin-left: auto; }
+.giro { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--borde); border-top-color: var(--acento); border-radius: 50%; animation: g 0.8s linear infinite; vertical-align: -2px; margin-right: 6px; }
+@keyframes g { to { transform: rotate(360deg); } }
+
+.chuleta { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow: auto; }
+.chuleta h3:first-of-type { margin-top: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font-family: var(--mono); font-size: 12.5px; padding: 3px 8px; border-radius: 5px; border: 1px solid var(--borde); background: var(--campo); color: var(--texto); cursor: pointer; }
+.chip:hover { border-color: var(--acento); color: var(--acento); }
+.chip.op { background: var(--acento-suave); }
+
+.mensajes { margin: 10px 0; }
+.caja { border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; font-size: 14px; border: 1px solid transparent; }
+.caja ul { margin: 4px 0 0; padding-left: 20px; }
+.caja.mal { background: var(--mal-suave); color: var(--mal); border-color: color-mix(in srgb, var(--mal) 30%, transparent); }
+.caja.bien { background: var(--bien-suave); color: var(--bien); border-color: color-mix(in srgb, var(--bien) 30%, transparent); }
+.caja.aviso { background: var(--aviso-suave); color: var(--aviso); border-color: color-mix(in srgb, var(--aviso) 30%, transparent); }
+
+.resultado { margin-top: 18px; }
+.fase { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--acento); font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin: 12px 0; }
+.kpi { border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; background: var(--campo); }
+.kpi b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; }
+.kpi span { font-size: 12px; color: var(--suave); }
+.pos { color: var(--bien); } .neg { color: var(--mal); }
+.veredicto { border-radius: 10px; padding: 14px 16px; font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+.veredicto span { display: block; font-size: 14px; font-weight: 400; margin-top: 2px; }
+.veredicto.bien { background: var(--bien-suave); color: var(--bien); }
+.veredicto.mal { background: var(--mal-suave); color: var(--mal); }
+.puertas { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.puertas li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 6px; align-items: start; }
+.puertas .d { color: var(--suave); font-size: 13px; display: block; }
+.oculto { margin: 14px 0 10px; padding: 10px 14px; border: 1px dashed var(--borde); border-radius: 8px; color: var(--suave); font-size: 14px; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--borde); text-align: right; white-space: nowrap; }
+th { color: var(--suave); font-weight: 600; font-size: 12.5px; }
+th:first-child, td:first-child { text-align: left; }
+tr.elegida td { background: var(--acento-suave); font-weight: 600; }
+.curva { width: 100%; height: auto; display: block; margin: 8px 0; }
+.curva text { fill: var(--suave); font-size: 11px; font-family: system-ui, sans-serif; }
+.curva .cero { stroke: var(--borde); stroke-dasharray: 4 4; }
+.curva .eje { stroke: var(--borde); }
+.curva .linea { fill: none; stroke: var(--linea); stroke-width: 2; }
+.curva .val { fill: var(--val); } .curva .test { fill: var(--test); }
+.anios { display: flex; flex-wrap: wrap; gap: 6px; }
+.anio { border: 1px solid var(--borde); border-radius: 6px; padding: 4px 9px; font-size: 13px; background: var(--campo); font-variant-numeric: tabular-nums; }
+.leyenda { display: flex; gap: 14px; font-size: 12.5px; color: var(--suave); }
+.leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+.ayuda p, .ayuda li { font-size: 14.5px; }
+.ayuda code { font-family: var(--mono); font-size: 13px; background: var(--campo); border: 1px solid var(--borde); border-radius: 4px; padding: 0 4px; }
+.ayuda td { white-space: normal; text-align: left; vertical-align: top; }
+
+@media (max-width: 1100px) { .dos { grid-template-columns: minmax(0, 1fr); } .chuleta { position: static; max-height: none; } }
+@media (max-width: 760px) {
+  .marco { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; gap: 10px; }
+  .lateral { position: static; }
+  .cab { padding: 10px 16px; position: static; }
+  .rejilla3, .rejilla4 { grid-template-columns: minmax(0, 1fr); }
+  .estado { margin-left: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="cab">
+  <div>
+    <h1>Probador de estrategias</h1>
+    <p class="sub">El mismo motor y el mismo listón que la batería · 32 monedas de Hyperliquid</p>
+  </div>
+  <div class="contador" id="contador" title="Cuantas más ideas se miran en test, más fácil es que alguna pase por suerte">Revelados en 30 días: —</div>
+</header>
+
+<div class="marco">
+  <aside class="lateral">
+    <button class="btn" id="btnNueva" style="width:100%">＋ Nueva ficha</button>
+    <h3>Mis fichas</h3>
+    <ul class="lista" id="listaFichas"></ul>
+  </aside>
+
+  <main>
+    <nav class="pestanas" id="pestanas">
+      <button data-p="ficha" class="activa">Ficha</button>
+      <button data-p="texto">Texto</button>
+      <button data-p="historial">Historial</button>
+      <button data-p="ayuda">Ayuda</button>
+    </nav>
+
+    <section id="p-ficha">
+      <div class="dos">
+        <div id="formulario">
+          <div class="tarjeta">
+            <label>Nombre<input id="f-nombre" placeholder="p. ej. Cruce de medias con RSI"></label>
+            <label style="margin-top:10px">Descripción (opcional)<textarea id="f-desc" rows="2" placeholder="La idea en una frase y de dónde sale"></textarea></label>
+            <div class="grupo" id="g-marcos"><span class="etq">Marco</span></div>
+            <div class="grupo">
+              <span class="etq">Probar con</span>
+              <label class="chk"><input type="checkbox" name="lados" value="largos"> Solo largos</label>
+              <label class="chk"><input type="checkbox" name="lados" value="cortos"> Solo cortos</label>
+              <label class="chk"><input type="checkbox" name="lados" value="ambos"> Largos y cortos</label>
+            </div>
+            <p class="nota" style="margin-top:8px">Si marcas varias opciones se prueban todas y se elige la mejor <b>solo con el entrenamiento</b>.</p>
+          </div>
+
+          <div class="tarjeta" id="b-largos"></div>
+          <div class="tarjeta" id="b-cortos"></div>
+
+          <div class="tarjeta">
+            <h2>Stop y salidas</h2>
+            <div class="rejilla4">
+              <label>Stop (distancia al precio)<input class="mono" id="g-stop" placeholder="2 * atr(14)"></label>
+              <label>Objetivo en R (opcional)<input class="mono" id="g-obj" placeholder="p. ej. 3"></label>
+              <label>Salida por tiempo, en velas<input class="mono" id="g-velas" placeholder="p. ej. 30"></label>
+              <label>Calentamiento (velas)<input class="mono" id="g-cal" placeholder="200"></label>
+            </div>
+            <label style="margin-top:10px">Prioridad (opcional): si hay más señales que hueco (máx. 4 posiciones), entra antes la de mayor valor
+              <input class="mono" id="g-prio" placeholder="p. ej. adx(14)"></label>
+            <p class="nota" style="margin-top:8px">Sale por lo primero que ocurra: stop, objetivo, salida por indicador o tiempo (tope de 500 velas). R = lo que arriesgas en cada operación.</p>
+          </div>
+
+          <div class="tarjeta">
+            <h2>Variables (vecinos)</h2>
+            <p class="nota">Un número que quieres probar con varios valores. Úsalo por su nombre en las reglas, p. ej. <span class="mono">ema(rapida)</span>. Con 3 valores o más se puede comprobar la puerta de vecinos. Decimales con punto: 2.5</p>
+            <div id="vars" class="reglas" style="margin-top:8px"></div>
+            <button type="button" class="enlace" id="addVar">＋ variable</button>
+          </div>
+
+          <div class="mensajes" id="mensajes"></div>
+          <div class="acciones">
+            <button class="btn" id="btnComprobar">Comprobar</button>
+            <button class="btn" id="btnGuardar">Guardar</button>
+            <button class="btn primario" id="btnEntrenar">1 · Entrenar</button>
+            <button class="btn revelar" id="btnRevelar" disabled title="Primero entrena estas mismas reglas">2 · Ver validación y test</button>
+            <span class="estado" id="estado"></span>
+          </div>
+          <div id="resultado"></div>
+        </div>
+
+        <aside class="tarjeta chuleta" id="chuleta">
+          <h2>Chuleta</h2>
+          <p class="nota">Pulsa en una casilla de regla y luego aquí para insertarlo.</p>
+          <h3>Operadores</h3><div class="chips" id="c-ops"></div>
+          <div id="c-grupos"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="p-texto" hidden>
+      <div class="tarjeta">
+        <h2>La ficha como texto</h2>
+        <p class="nota">Es el mismo contenido que el formulario, en el formato del fichero (<span class="mono">probador/fichas/*.yaml</span>). Puedes editarlo aquí y aplicarlo.</p>
+        <textarea id="texto" class="mono" rows="26" spellcheck="false" style="margin-top:10px"></textarea>
+        <div style="display:flex; gap:8px; margin-top:10px">
+          <button class="btn primario" id="btnAplicar">Aplicar a la ficha</button>
+        </div>
+        <div class="mensajes" id="mensajesTexto"></div>
+      </div>
+    </section>
+
+    <section id="p-historial" hidden>
+      <div class="tarjeta">
+        <h2>Historial de pruebas</h2>
+        <p class="nota">Todo lo que se ha entrenado y revelado (<span class="mono">probador/registro.jsonl</span>). Si una idea se revela varias veces con reglas distintas, la última vale menos.</p>
+        <div class="tabla" id="historial" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <section id="p-ayuda" hidden>
+      <div class="tarjeta ayuda" id="ayuda"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fecha = s => { const [a, m, d] = String(s).slice(0, 10).split('-'); return `${+d}-${MESES[+m - 1]}-${a}`; };
+const num = (x, d = 1) => (x == null || Number.isNaN(x)) ? '—' : (Math.abs(x) < 1e-9 ? 0 : Number(x)).toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+const signo = (x, d = 1) => x == null ? '—' : (x > 0 ? '+' : '') + num(x, d);
+const cls = x => x > 0 ? 'pos' : (x < 0 ? 'neg' : '');
+
+let INICIO = null, ultimoInput = null, entrenada = null, ocupado = false, archivoActual = null, sondeo = null;
+
+async function api(ruta, datos) {
+  const op = datos === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) };
+  let r;
+  try { r = await fetch(ruta, op); } catch { throw ['No hay conexión con el probador. ¿Sigue abierta la ventana negra (Probador.bat)?']; }
+  let j; try { j = await r.json(); } catch { j = { errores: ['Respuesta no válida del probador.'] }; }
+  if (!r.ok) throw (j.errores || ['Error ' + r.status]);
+  return j;
+}
+
+// ───────── mensajes ─────────
+function mensaje(tipo, lineas, donde = '#mensajes') {
+  const caja = $(donde); caja.innerHTML = '';
+  if (!lineas) return;
+  const d = document.createElement('div'); d.className = 'caja ' + tipo;
+  lineas = [].concat(lineas);
+  if (lineas.length === 1) d.textContent = lineas[0];
+  else { const t = document.createElement('div'); t.textContent = tipo === 'mal' ? 'Hay que corregir esto:' : ''; const ul = document.createElement('ul');
+    lineas.forEach(l => { const li = document.createElement('li'); li.textContent = l; ul.appendChild(li); }); d.append(t, ul); }
+  caja.appendChild(d);
+}
+
+// ───────── formulario ─────────
+function filaRegla(cont, valor = '', ph = '') {
+  const d = document.createElement('div'); d.className = 'regla';
+  const i = document.createElement('input'); i.className = 'mono'; i.spellcheck = false; i.placeholder = ph; i.value = valor;
+  const q = document.createElement('button'); q.type = 'button'; q.className = 'quitar'; q.title = 'Quitar'; q.textContent = '✕';
+  q.onclick = () => { d.remove(); cambio(); };
+  d.append(i, q); cont.appendChild(d); return i;
+}
+
+function crearBloque(lado) {
+  const el = $('#b-' + lado);
+  const largo = lado === 'largos';
+  el.innerHTML = `
+    <h2>${largo ? 'Largos (compras)' : 'Cortos (ventas)'}</h2>
+    <div class="campo"><span class="etq">Entra cuando se cumple <b>todo</b> esto, al cierre de la vela</span>
+      <div class="reglas" data-k="entrada"></div>
+      <button type="button" class="enlace" data-add="entrada">＋ condición</button></div>
+    <div class="campo"><span class="etq">Sale antes si se cumple <b>cualquiera</b> de esto (opcional)</span>
+      <div class="reglas" data-k="salida"></div>
+      <button type="button" class="enlace" data-add="salida">＋ salida</button></div>
+    <details><summary>Opciones solo para este lado</summary>
+      <div class="rejilla3">
+        <label>Stop propio (distancia)<input class="mono" data-k="stop" placeholder="si no, el general"></label>
+        <label>Stop en un nivel de precio<input class="mono" data-k="stop_nivel" placeholder="${largo ? 'p. ej. mas_bajo(10)' : 'p. ej. mas_alto(10)'}"></label>
+        <label>Prioridad propia<input class="mono" data-k="prioridad" placeholder="si no, la general"></label>
+      </div></details>`;
+  $$('[data-add]', el).forEach(b => b.onclick = () => {
+    filaRegla($(`.reglas[data-k="${b.dataset.add}"]`, el), '', b.dataset.add === 'entrada' ? 'p. ej. rsi(14) < 30' : 'p. ej. cierre < ema(20)').focus(); cambio();
+  });
+}
+
+function marcados(nombre) { return $$(`input[name="${nombre}"]:checked`).map(i => i.value); }
+function marcar(nombre, vals) { $$(`input[name="${nombre}"]`).forEach(i => i.checked = vals.includes(i.value)); }
+function necesita(lado) { const l = marcados('lados'); return l.includes('ambos') || l.includes(lado); }
+function tieneEntrada(lado) { return $$(`#b-${lado} .reglas[data-k="entrada"] input`).some(i => i.value.trim()); }
+const numOTexto = v => /^-?\d+(\.\d+)?$/.test(v) ? Number(v) : v;
+
+function leerBloque(lado) {
+  const el = $('#b-' + lado);
+  const val = k => $$(`.reglas[data-k="${k}"] input`, el).map(i => i.value.trim()).filter(Boolean);
+  const e = val('entrada'), s = val('salida'), b = {};
+  b.entrada = e.length === 1 ? e[0] : e;
+  if (s.length) b.salida = s.length === 1 ? s[0] : s;
+  for (const k of ['stop', 'stop_nivel', 'prioridad']) { const v = $(`[data-k="${k}"]`, el).value.trim(); if (v) b[k] = numOTexto(v); }
+  return b;
+}
+
+function formAFicha() {
+  const f = { nombre: $('#f-nombre').value.trim() };
+  const d = $('#f-desc').value.trim(); if (d) f.descripcion = d;
+  const m = marcados('marco'); f.marco = m.length === 0 ? '4H' : (m.length === 1 ? m[0] : m);
+  const l = marcados('lados'); f.lados = l.length === 1 ? l[0] : l;
+  for (const lado of ['largos', 'cortos']) if (necesita(lado) || tieneEntrada(lado)) f[lado] = leerBloque(lado);
+  for (const [k, id] of [['stop', '#g-stop'], ['objetivo_r', '#g-obj'], ['velas', '#g-velas'], ['prioridad', '#g-prio']]) {
+    const v = $(id).value.trim(); if (v) f[k] = numOTexto(v);
+  }
+  const cal = $('#g-cal').value.trim(); if (cal !== '') f.calentamiento = Number(cal);
+  const vars = {};
+  $$('#vars .var').forEach(r => {
+    const n = $('.vn', r).value.trim();
+    const vs = $('.vv', r).value.split(/[;,\s]+/).filter(Boolean).map(x => Number(x));
+    if (n) vars[n] = vs;
+  });
+  if (Object.keys(vars).length) f.variables = vars;
+  return f;
+}
+
+function filaVar(n = '', v = '') {
+  const d = document.createElement('div'); d.className = 'var';
+  d.innerHTML = '<input class="vn mono" placeholder="nombre, p. ej. rapida" spellcheck="false"><input class="vv mono" placeholder="valores, p. ej. 10, 20, 30" spellcheck="false"><button type="button" class="quitar" title="Quitar">✕</button>';
+  $('.vn', d).value = n; $('.vv', d).value = v;
+  $('.quitar', d).onclick = () => { d.remove(); cambio(); };
+  $('#vars').appendChild(d);
+  return d;
+}
+
+function fichaAForm(f) {
+  $('#f-nombre').value = f.nombre || '';
+  $('#f-desc').value = f.descripcion || '';
+  marcar('marco', [].concat(f.marco || '4H').map(x => String(x).toUpperCase()));
+  marcar('lados', f.lados ? [].concat(f.lados).map(String) : (f.largos && f.cortos ? ['ambos'] : (f.cortos ? ['cortos'] : ['largos'])));
+  for (const lado of ['largos', 'cortos']) {
+    crearBloque(lado);
+    let b = f[lado] || {};
+    if (typeof b !== 'object' || Array.isArray(b)) b = { entrada: b };
+    const el = $('#b-' + lado);
+    const ent = [].concat(b.entrada ?? []).map(String);
+    (ent.length ? ent : ['']).forEach(t => filaRegla($('.reglas[data-k="entrada"]', el), t, 'p. ej. rsi(14) < 30'));
+    [].concat(b.salida ?? []).map(String).forEach(t => filaRegla($('.reglas[data-k="salida"]', el), t));
+    for (const k of ['stop', 'stop_nivel', 'prioridad']) $(`[data-k="${k}"]`, el).value = b[k] ?? '';
+    if (b.stop != null || b.stop_nivel != null || b.prioridad != null) $('details', el).open = true;
+  }
+  $('#g-stop').value = f.stop ?? ''; $('#g-obj').value = f.objetivo_r ?? ''; $('#g-velas').value = f.velas ?? '';
+  $('#g-prio').value = f.prioridad ?? ''; $('#g-cal').value = f.calentamiento ?? '';
+  $('#vars').innerHTML = '';
+  Object.entries(f.variables || {}).forEach(([k, v]) => filaVar(k, [].concat(v).join(', ')));
+  cambio();
+}
+
+function claveReglas(f) { const g = { ...f }; delete g.nombre; delete g.descripcion; return JSON.stringify(g); }
+
+function nVariantes(f) {
+  let n = [].concat(f.marco).length * Math.max(1, [].concat(f.lados || []).length);
+  Object.values(f.variables || {}).forEach(v => n *= Math.max(1, v.length));
+  return n;
+}
+
+function cambio() {
+  if (!marcados('lados').length) marcar('lados', ['largos']);
+  $('#b-largos').hidden = !necesita('largos');
+  $('#b-cortos').hidden = !necesita('cortos');
+  const f = formAFicha();
+  const n = nVariantes(f);
+  const max = INICIO ? INICIO.max_variantes : 60;
+  if (!ocupado) $('#estado').innerHTML = `${n} variante${n === 1 ? '' : 's'}${n > max ? ` <span class="neg">(máximo ${max})</span>` : ''}`;
+  const lista = entrenada !== null && claveReglas(f) === entrenada;
+  $('#btnRevelar').disabled = ocupado || !lista;
+  $('#btnRevelar').title = lista ? 'Ver validación y test de lo que acabas de entrenar' : 'Primero entrena estas mismas reglas';
+}
+
+// ───────── chuleta ─────────
+const GRUPOS = [
+  ['Medias', ['media', 'ema', 'wma', 'hma', 'rma']],
+  ['Tendencia', ['adx', 'di_mas', 'di_menos', 'supertrend', 'macd', 'macd_senal', 'macd_hist']],
+  ['Osciladores', ['rsi', 'cci', 'estocastico', 'williams', 'mfi', 'roc', 'zscore', 'boll_pos', 'ibs']],
+  ['Canales y volatilidad', ['mas_alto', 'mas_bajo', 'boll_alto', 'boll_bajo', 'keltner_alto', 'keltner_bajo', 'atr', 'atr_pct', 'desviacion']],
+  ['Volumen', ['vwap', 'obv']],
+  ['Velas', ['cuerpo', 'rango', 'mecha_sup', 'mecha_inf']],
+  ['Ichimoku', ['tenkan', 'kijun', 'nube_a', 'nube_b']],
+  ['De TradingView', ['t3', 'jma', 'alma', 'super_suave', 'trendilo', 'trendilo_valor', 'trendilo_banda', 'stiffness', 'stiffness_baja',
+                      'wae_fuerza', 'wae_explosion', 'wae_zona', 'filtro_rango', 'filtro_rango_dir', 'stc', 'chop', 'macd_cero',
+                      'macd_cero_senal', 'tdfi', 'jp']],
+  ['Otros', ['abs', 'min', 'max', 'btc']],
+];
+const OPS = [['>', '>'], ['<', '<'], ['>=', '>='], ['<=', '<='], ['cruza_arriba', 'cruza_arriba'], ['cruza_abajo', 'cruza_abajo'],
+             ['y', 'y'], ['o', 'o'], ['[1]', '[1]'], ['+', '+'], ['−', '-'], ['×', '*'], ['÷', '/']];
+
+function insertar(txt) {
+  const i = ultimoInput;
+  if (!i || !document.body.contains(i)) { mensaje('aviso', 'Pulsa primero en la casilla donde quieres escribir (una condición, el stop, la prioridad...).'); return; }
+  const a = i.selectionStart ?? i.value.length, b = i.selectionEnd ?? a;
+  const antes = i.value.slice(0, a), despues = i.value.slice(b);
+  const pegado = txt.startsWith('[');
+  const pre = antes && !/\s$/.test(antes) && !pegado ? ' ' : '';
+  const post = despues && !/^\s/.test(despues) ? ' ' : '';
+  i.value = antes + pre + txt + post + despues;
+  const pos = (antes + pre + txt).length;
+  i.focus(); i.setSelectionRange(pos, pos); cambio();
+}
+
+function pintarChuleta() {
+  const chip = (txt, titulo, op) => `<button type="button" class="chip${op ? ' op' : ''}" data-ins="${esc(txt)}" title="${esc(titulo)}">${esc(op ? op : txt)}</button>`;
+  $('#c-ops').innerHTML = OPS.map(([v, t]) => chip(t, 'Insertar ' + t, v)).join('');
+  const porNombre = Object.fromEntries(INICIO.ayuda.map(a => [a.nombre, a]));
+  let h = '<h3>Precio y vela</h3><div class="chips">' +
+    ['cierre', 'apertura', 'maximo', 'minimo', 'volumen', 'hora', 'dia_semana'].map(s => chip(s, (INICIO.series.find(x => x[0].startsWith(s)) || [, ''])[1])).join('') + '</div>';
+  for (const [g, nombres] of GRUPOS) {
+    h += `<h3>${g}</h3><div class="chips">` + nombres.filter(n => porNombre[n]).map(n => {
+      const a = porNombre[n]; return chip(a.insertar, `${a.descripcion}\nEjemplo: ${a.ejemplo}`);
+    }).join('') + '</div>';
+  }
+  $('#c-grupos').innerHTML = h;
+  $$('#chuleta [data-ins]').forEach(b => {
+    b.addEventListener('mousedown', e => e.preventDefault());       // no quitar el foco de la casilla
+    b.onclick = () => insertar(b.dataset.ins);
+  });
+}
+
+// ───────── acciones ─────────
+function setOcupado(si) {
+  ocupado = si;
+  ['#btnComprobar', '#btnGuardar', '#btnEntrenar', '#btnNueva'].forEach(s => $(s).disabled = si);
+  clearInterval(sondeo);
+  if (si) {
+    $('#estado').innerHTML = '<span class="giro"></span>Probando...';
+    sondeo = setInterval(async () => {
+      try { const p = await api('/api/progreso'); if (p.mensaje) $('#estado').innerHTML = '<span class="giro"></span>' + esc(p.mensaje); } catch {}
+    }, 700);
+  }
+  cambio();
+}
+
+async function comprobar() {
+  try { const r = await api('/api/comprobar', { ficha: formAFicha() }); mensaje('bien', `Todo correcto: se probarán ${r.variantes} variante${r.variantes === 1 ? '' : 's'}.`); }
+  catch (e) { mensaje('mal', e); }
+}
+
+async function guardar() {
+  try { const r = await api('/api/guardar', { ficha: formAFicha(), archivo: archivoActual }); archivoActual = r.archivo; pintarLista(r.fichas); mensaje('bien', `Guardada en probador/fichas/${r.archivo}`); }
+  catch (e) { mensaje('mal', e); }
+}
+
+async function entrenar() {
+  if (ocupado) return;
+  const f = formAFicha();
+  mensaje(); setOcupado(true);
+  try {
+    const o = await api('/api/entrenar', { ficha: f, archivo: archivoActual });
+    entrenada = claveReglas(f); archivoActual = o.archivo;
+    pintarLista(o.fichas); contador(o.revelados_30d);
+    pintarEntreno(o);
+  } catch (e) { mensaje('mal', e); }
+  finally { setOcupado(false); }
+}
+
+async function revelar() {
+  if (ocupado) return;
+  if (!confirm('Vas a ver la validación y el test.\n\nSi después cambias las reglas de esta idea y la vuelves a revelar, quedará anotado y el resultado valdrá menos (es fácil que pase por suerte).\n\n¿Seguir?')) return;
+  const f = formAFicha();
+  mensaje(); setOcupado(true);
+  try {
+    const o = await api('/api/revelar', { ficha: f, archivo: archivoActual });
+    pintarLista(o.fichas); contador(o.revelados_30d);
+    pintarRevelado(o);
+  } catch (e) { mensaje('mal', e); }
+  finally { setOcupado(false); }
+}
+
+function contador(n) { $('#contador').textContent = `Revelados en 30 días: ${n}`; }
+
+function pintarLista(fichas) {
+  $('#listaFichas').innerHTML = fichas.length ? fichas.map(f =>
+    `<li><button data-a="${esc(f.archivo)}" class="${f.archivo === archivoActual ? 'activa' : ''}">${esc(f.nombre)}<span class="m">${esc([].concat(f.marco || []).join('/'))}</span></button></li>`).join('')
+    : '<li class="nota">Aún no hay fichas.</li>';
+  $$('#listaFichas button').forEach(b => b.onclick = () => abrir(b.dataset.a));
+}
+
+async function abrir(archivo) {
+  if (ocupado) return;
+  try {
+    const r = await api('/api/ficha/' + encodeURIComponent(archivo));
+    archivoActual = r.archivo; entrenada = null;
+    fichaAForm(r.ficha); pintarLista(INICIO.fichas = (await api('/api/inicio')).fichas);
+    $('#resultado').innerHTML = ''; mensaje();
+    pestana('ficha'); window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (e) { mensaje('mal', e); }
+}
+
+function nueva() {
+  if (ocupado) return;
+  archivoActual = null; entrenada = null;
+  fichaAForm(structuredClone(INICIO.nueva));
+  pintarLista(INICIO.fichas); $('#resultado').innerHTML = ''; mensaje(); pestana('ficha');
+}
+
+// ───────── resultados ─────────
+function kpis(t) {
+  const k = (v, e, c = '') => `<div class="kpi"><b class="${c}">${v}</b><span>${e}</span></div>`;
+  return `<div class="kpis">
+    ${k(t.n, 'operaciones')}
+    ${k(signo(t.r), 'R en total', cls(t.r))}
+    ${k(signo(t.r_op, 3), 'R por operación', cls(t.r_op))}
+    ${k(num(t.wr, 1) + ' %', 'aciertos')}
+    ${k(t.pf == null ? '—' : num(t.pf, 2), 'factor de beneficio')}
+    ${k(num(t.dd, 1), 'caída máxima (R)')}
+    ${k(t.gana_al_azar + '/20', `gana al azar (azar ${signo(t.azar_r_op, 3)} R/op)`, t.gana_al_azar >= 16 ? 'pos' : 'neg')}
+  </div>`;
+}
+
+function pasoBonito(x) { const p = Math.pow(10, Math.floor(Math.log10(x))); for (const m of [1, 2, 5, 10]) if (m * p >= x) return m * p; return 10 * p; }
+
+function curva(p, cortes, rev) {
+  if (!p || !p.length) return '<p class="sub">Sin operaciones.</p>';
+  const W = 820, H = 270, ml = 46, mr = 12, mt = 16, mb = 26;
+  const xs = p.map(q => Date.parse(q[0])), ys = p.map(q => q[1]);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs); if (x1 === x0) x1 = x0 + 864e5;
+  let y0 = Math.min(0, ...ys), y1 = Math.max(0, ...ys); if (y1 === y0) y1 = y0 + 1;
+  const pad = (y1 - y0) * 0.08; y0 -= pad; y1 += pad;
+  const X = t => ml + (t - x0) / (x1 - x0) * (W - ml - mr), Y = v => mt + (y1 - v) / (y1 - y0) * (H - mt - mb);
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="curva" role="img" aria-label="R acumulado de la variante elegida">`;
+  if (rev) {
+    const v0 = Math.max(Date.parse(cortes[0]), x0), v1 = Math.min(Date.parse(cortes[1]), x1);
+    if (v1 > v0) s += `<rect class="val" x="${X(v0)}" y="${mt}" width="${X(v1) - X(v0)}" height="${H - mt - mb}"/><text x="${X(v0) + 4}" y="${mt + 11}">Validación</text>`;
+    const t0 = Math.max(Date.parse(cortes[1]), x0);
+    if (x1 > t0) s += `<rect class="test" x="${X(t0)}" y="${mt}" width="${X(x1) - X(t0)}" height="${H - mt - mb}"/><text x="${X(t0) + 4}" y="${mt + 11}">Test</text>`;
+  }
+  const paso = pasoBonito((y1 - y0) / 4);
+  for (let v = Math.ceil(y0 / paso) * paso; v <= y1; v += paso) {
+    s += `<text x="${ml - 6}" y="${Y(v) + 4}" text-anchor="end">${num(v, paso < 1 ? 1 : 0)}</text>`;
+    if (Math.abs(v) > 1e-9) s += `<line class="eje" x1="${ml}" x2="${W - mr}" y1="${Y(v)}" y2="${Y(v)}" stroke-opacity=".5"/>`;
+  }
+  s += `<line class="cero" x1="${ml}" x2="${W - mr}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  const a0 = new Date(x0).getUTCFullYear(), a1 = new Date(x1).getUTCFullYear();
+  for (let a = a0 + 1; a <= a1; a++) { const t = Date.UTC(a, 0, 1); s += `<text x="${X(t)}" y="${H - 8}" text-anchor="middle">${a}</text>`; }
+  s += `<polyline class="linea" points="${xs.map((t, i) => X(t).toFixed(1) + ',' + Y(ys[i]).toFixed(1)).join(' ')}"/>`;
+  return s + '</svg>';
+}
+
+function anios(a) {
+  const e = Object.entries(a || {});
+  return e.length ? `<div class="anios">${e.map(([k, v]) => `<span class="anio">${k}: <b class="${cls(v)}">${signo(v)}</b></span>`).join('')}</div>` : '<p class="sub">Sin datos.</p>';
+}
+
+function tablaVariantes(rej, tramos) {
+  const nom = { train: 'Entrenamiento', val: 'Validación', test: 'Test' };
+  return `<div class="tabla"><table><thead><tr><th>Variante</th>${tramos.map(t => `<th>${nom[t]}: ops</th><th>R</th>`).join('')}</tr></thead><tbody>` +
+    rej.map(f => `<tr class="${f.elegida ? 'elegida' : ''}"><td class="mono">${f.elegida ? '★ ' : ''}${esc(f.variante)}</td>` +
+      tramos.map(t => `<td>${f[t].n}</td><td class="${cls(f[t].r)}">${signo(f[t].r)}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
+}
+
+function cabecera(o, fase) {
+  return `<span class="fase">${fase}</span><h2 style="margin-top:2px">${esc(o.nombre)}</h2>
+    <p class="sub">${o.monedas} monedas · ${esc(o.marco)} · ${o.lados === 'ambos' ? 'largos y cortos' : esc(o.lados)} · datos hasta el ${fecha(o.datos_hasta)}</p>
+    <p>Mejor variante en entrenamiento: <b class="mono">${esc(o.elegido)}</b> (de ${o.n_variantes}).</p>`;
+}
+
+function pintarEntreno(o) {
+  const t = o.tramos.train;
+  $('#resultado').innerHTML = `<div class="tarjeta resultado">
+    ${cabecera(o, 'Fase 1 · Entrenamiento, hasta el ' + fecha(o.cortes[0]))}
+    ${kpis(t)}
+    ${curva(o.curva, o.cortes, false)}
+    <h3>Por años</h3>${anios(o.anios_train)}
+    <h3>Variantes, de mejor a peor en entrenamiento</h3>${tablaVariantes(o.rejilla, ['train'])}
+    <div class="oculto">🔒 ${esc(o.mensaje)}</div>
+    <button class="btn revelar" id="btnRevelar2">2 · Ver validación y test</button>
+  </div>`;
+  $('#btnRevelar2').onclick = revelar;
+  $('#resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function pintarRevelado(o) {
+  const nom = { train: 'Entrenamiento', val: 'Validación', test: 'Test' };
+  const fallan = o.puertas.filter(p => p.ok === false).map(p => p.texto.toLowerCase());
+  const icono = ok => ok === true ? '✅' : (ok === false ? '❌' : '⏳');
+  const filaT = (k, t) => `<tr><td>${nom[k]}</td><td>${t.n}</td><td class="${cls(t.r)}">${signo(t.r)}</td><td class="${cls(t.r_op)}">${signo(t.r_op, 3)}</td>
+     <td>${num(t.wr, 1)} %</td><td>${t.pf == null ? '—' : num(t.pf, 2)}</td><td>${num(t.dd, 1)}</td><td>${signo(t.azar_r_op, 3)}</td>
+     <td class="${t.gana_al_azar >= 16 ? 'pos' : 'neg'}">${t.gana_al_azar}/20</td></tr>`;
+  const monedas = Object.entries(o.por_moneda || {}).sort((a, b) => b[1].test - a[1].test);
+  $('#resultado').innerHTML = `<div class="tarjeta resultado">
+    ${cabecera(o, 'Fase 2 · Validación y test')}
+    <div class="veredicto ${o.aprobada ? 'bien' : 'mal'}">${o.aprobada ? '✅ Pasa el listón' : '🔴 No pasa el listón'}
+      <span>${o.aprobada ? 'Siguiente paso: papel 2-3 meses antes de arriesgar dinero.' : 'Falla en: ' + esc(fallan.join('; ')) + '.'}</span></div>
+    ${(o.avisos || []).map(a => `<div class="caja aviso">⚠️ ${esc(a)}</div>`).join('')}
+    <h3>Listón</h3>
+    <ol class="puertas">${o.puertas.map(p => `<li><span>${icono(p.ok)}</span><span>${esc(p.texto)}<span class="d">${esc(p.detalle)}</span></span></li>`).join('')}</ol>
+    <h3>Resultados de la variante elegida</h3>
+    <div class="tabla"><table><thead><tr><th>Tramo</th><th>Ops</th><th>R total</th><th>R/op</th><th>Aciertos</th><th>PF</th><th>Caída máx. (R)</th><th>Azar R/op</th><th>Gana al azar</th></tr></thead>
+      <tbody>${['train', 'val', 'test'].map(k => filaT(k, o.tramos[k])).join('')}</tbody></table></div>
+    ${curva(o.curva, o.cortes, true)}
+    <div class="leyenda"><span><i style="background:var(--val)"></i>Validación (${fecha(o.cortes[0])} – ${fecha(o.cortes[1])})</span><span><i style="background:var(--test)"></i>Test (desde ${fecha(o.cortes[1])})</span></div>
+    <h3>Por años del entrenamiento</h3>${anios(o.anios_train)}
+    <h3>Variantes</h3>${tablaVariantes(o.rejilla, ['train', 'val', 'test'])}
+    <h3>Por moneda (R)</h3>
+    <div class="tabla"><table><thead><tr><th>Moneda</th><th>Entrenamiento</th><th>Validación</th><th>Test</th></tr></thead><tbody>
+      ${monedas.map(([s, v]) => `<tr><td>${esc(s)}</td><td class="${cls(v.train)}">${signo(v.train)}</td><td class="${cls(v.val)}">${signo(v.val)}</td><td class="${cls(v.test)}">${signo(v.test)}</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="sub" style="margin-top:12px">Informe guardado en <span class="mono">${esc(o.carpeta)}</span> (README, operaciones y la ficha).</p>
+  </div>`;
+  $('#resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ───────── historial y ayuda ─────────
+async function pintarHistorial() {
+  try {
+    const r = await api('/api/registro'); contador(r.revelados_30d);
+    if (!r.registro.length) { $('#historial').innerHTML = '<p class="sub">Todavía no hay pruebas.</p>'; return; }
+    const R = x => x ? `<span class="${cls(x.r)}">${signo(x.r)}</span>` : '—';
+    $('#historial').innerHTML = `<table><thead><tr><th>Fecha</th><th>Fase</th><th>Idea</th><th>Variante elegida</th><th>Entren. (R)</th><th>Valid. (R)</th><th>Test (R)</th><th>Veredicto</th></tr></thead><tbody>` +
+      r.registro.map(x => `<tr><td>${esc(x.fecha.slice(0, 16).replace('T', ' '))}</td><td>${x.fase === 'revelado' ? 'Revelado' : 'Entreno'}</td>
+        <td style="text-align:left">${esc(x.nombre)}${x.vistas_previas ? ` <span class="neg" title="Ya se había revelado con otras reglas">⚠ ${x.vistas_previas + 1}.ª vez</span>` : ''}</td>
+        <td class="mono" style="text-align:left">${esc(x.elegido)}</td><td>${R(x.train)}</td><td>${R(x.val)}</td><td>${R(x.test)}</td>
+        <td>${x.fase === 'revelado' ? (x.aprobada ? '✅ pasa' : '🔴 no pasa') : '🔒'}</td></tr>`).join('') + '</tbody></table>';
+  } catch (e) { $('#historial').innerHTML = ''; mensaje('mal', e); }
+}
+
+function pintarAyuda() {
+  const filas = INICIO.ayuda.map(a => `<tr><td><code>${esc(a.uso)}</code>${a.alias.length ? `<br><span class="nota">también: ${esc(a.alias.join(', '))}</span>` : ''}</td><td>${esc(a.descripcion)}</td><td><code>${esc(a.ejemplo)}</code></td></tr>`).join('');
+  $('#ayuda').innerHTML = `
+    <h2>Cómo funciona</h2>
+    <ol>
+      <li><b>Escribe la idea</b> en la ficha: cuándo entra, dónde va el stop y cuándo sale. Si quieres probar varios valores de algo, usa una variable.</li>
+      <li><b>1 · Entrenar</b>: prueba todas las variantes en las 32 monedas y se queda con la mejor <b>solo con los datos hasta el 2-oct-2024</b>. Solo ves el entrenamiento.</li>
+      <li><b>2 · Ver validación y test</b>: enseña los dos años que no se usaron para elegir y da el veredicto del listón. El informe queda en <code>probador/resultados/</code>.</li>
+    </ol>
+    <p>Es el mismo motor que la batería de octubre: cupo de 4 posiciones, una por moneda, comisión de 0,05 % por lado y funding. Entra al cierre de la vela de señal. El stop y el objetivo se miran dentro de cada vela (primero el stop).</p>
+    <h2 style="margin-top:20px">El listón</h2>
+    <ol>
+      <li>Parámetros elegidos solo con el entrenamiento (lo hace solo).</li>
+      <li>Gana en validación y en test.</li>
+      <li>Gana a las mismas señales puestas en momentos al azar en ≥ 16 de 20 sorteos, en validación y en test.</li>
+      <li>≥ 70 % de las otras variantes ganan en test (que no sea un número suelto que ha tenido suerte).</li>
+      <li>Papel 2-3 meses (después, con el bot).</li>
+      <li>Gana en al menos la mitad de los años del entrenamiento.</li>
+    </ol>
+    <p><b>Ojo con probar mucho.</b> Si pruebas 20 ideas, alguna pasará por suerte. Por eso el test se ve aparte, queda apuntado y el contador de arriba dice cuántas has revelado en 30 días.</p>
+    <h2 style="margin-top:20px">Cómo escribir las reglas</h2>
+    <ul>
+      <li>Comparar: <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code> <code>=</code>. Unir: <code>y</code>, <code>o</code>, <code>no</code>. Cuentas: <code>+ - * /</code> y paréntesis.</li>
+      <li><code>a cruza_arriba b</code>: en esta vela a pasa de estar por debajo (o igual) a estar por encima de b. También vale «cruza por encima de». Y <code>cruza_abajo</code>.</li>
+      <li><code>x[1]</code> es el valor de x en la vela anterior; <code>x[3]</code>, hace 3 velas. Para rupturas: <code>cierre &gt; mas_alto(20)[1]</code>.</li>
+      <li>Cada condición de entrada se cumple a la vez (es un «y»). Las salidas: basta con una.</li>
+      <li>Una condición que se cumple muchas velas seguidas (p. ej. <code>rsi(14) &gt; 50</code>) vuelve a entrar en cuanto se cierra la operación. Para entrar solo en el momento del cambio, usa <code>cruza_arriba</code>.</li>
+      <li>Filtro de mercado: <code>btc(cierre &gt; ema(200))</code> mira las velas de BTC.</li>
+      <li>Decimales con punto: <code>2.5</code>. Mayúsculas y tildes dan igual.</li>
+      <li>El stop es una <b>distancia</b> al precio de entrada, p. ej. <code>2 * atr(14)</code>. Si prefieres un nivel (p. ej. el mínimo de 10 velas), ponlo en «Stop en un nivel de precio» del lado.</li>
+    </ul>
+    <h3>Precio y vela</h3>
+    <table><tbody>${INICIO.series.map(([s, d]) => `<tr><td><code>${esc(s)}</code></td><td>${esc(d)}</td></tr>`).join('')}</tbody></table>
+    <h3>Indicadores y funciones</h3>
+    <div class="tabla"><table><thead><tr><th>Uso</th><th>Qué es</th><th>Ejemplo</th></tr></thead><tbody>${filas}</tbody></table></div>
+    <h3>Qué no cubre (todavía)</h3>
+    <p>Rankings entre monedas (ML Ranking, momentum semanal), pares, funding, interés abierto, entradas con orden stop o límite y gestión con varias salidas parciales. Para eso hay que escribir código.</p>`;
+}
+
+function pestana(p) {
+  $$('#pestanas button').forEach(b => b.classList.toggle('activa', b.dataset.p === p));
+  ['ficha', 'texto', 'historial', 'ayuda'].forEach(x => $('#p-' + x).hidden = x !== p);
+  if (p === 'texto') api('/api/convertir', { ficha: formAFicha() }).then(r => $('#texto').value = r.texto).catch(e => mensaje('mal', e, '#mensajesTexto'));
+  if (p === 'historial') pintarHistorial();
+}
+
+// ───────── arranque ─────────
+document.addEventListener('focusin', e => { if (e.target.matches('input.mono')) ultimoInput = e.target; });
+$('#formulario').addEventListener('input', cambio);
+$('#formulario').addEventListener('change', cambio);
+$$('#pestanas button').forEach(b => b.onclick = () => pestana(b.dataset.p));
+$('#btnComprobar').onclick = comprobar;
+$('#btnGuardar').onclick = guardar;
+$('#btnEntrenar').onclick = entrenar;
+$('#btnRevelar').onclick = revelar;
+$('#btnNueva').onclick = nueva;
+$('#addVar').onclick = () => { $('.vn', filaVar()).focus(); cambio(); };
+$('#btnAplicar').onclick = async () => {
+  try { const r = await api('/api/convertir', { texto: $('#texto').value }); entrenada = null; fichaAForm(r.ficha); mensaje(null, null, '#mensajesTexto'); pestana('ficha'); mensaje('bien', 'Texto aplicado a la ficha.'); }
+  catch (e) { mensaje('mal', e, '#mensajesTexto'); }
+};
+
+(async () => {
+  try {
+    INICIO = await api('/api/inicio');
+    $('#g-marcos').insertAdjacentHTML('beforeend', INICIO.marcos.map(m => `<label class="chk"><input type="checkbox" name="marco" value="${m}"> ${m}</label>`).join(''));
+    contador(INICIO.revelados_30d);
+    pintarChuleta(); pintarAyuda(); pintarLista(INICIO.fichas);
+    fichaAForm(structuredClone(INICIO.nueva));
+  } catch (e) { mensaje('mal', e); }
+})();
+</script>
+</body>
+</html>

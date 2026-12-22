@@ -1,0 +1,43 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Choppiness Index Regime Strategy (H1)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE CHOPPINESS INDEX Y EMAS
+// ============================================================================
+
+var int chop_len = 14
+var float sl_m = 1.5
+var float tp_m = 3.0
+var int max_bars = 24
+
+// Choppiness Index
+sum_atr = math.sum(ta.tr, chop_len)
+range_hl = ta.highest(high, chop_len) - ta.lowest(low, chop_len)
+chop_v = 100.0 * math.log10(sum_atr / range_hl) / math.log10(chop_len)
+
+ema50 = ta.ema(close, 50)
+ema200 = ta.ema(close, 200)
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+chop_trend = (chop_v < 38.2)
+long_sig = chop_trend and (close > ema50) and (ema50 > ema200) and (chop_v[1] >= 38.2)
+short_sig = chop_trend and (close < ema50) and (ema50 < ema200) and (chop_v[1] >= 38.2)
+
+if valid_sl
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 24b")
+
+plot(ema50, "EMA 50", color=color.orange)
+plot(ema200, "EMA 200", color=color.purple)

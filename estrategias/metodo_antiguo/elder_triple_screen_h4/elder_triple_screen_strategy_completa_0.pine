@@ -1,0 +1,41 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Alexander Elder — Triple Screen Strategy (H4)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN MULTI-TIMEFRAME (D1 -> H4)
+// ============================================================================
+
+var float sl_m = 1.5
+var float tp_m = 3.5
+var int max_bars = 20
+
+// 1. Pantalla Mayor (D1): MACD Histogram Slope
+[macd_d1, sig_d1, hist_d1] = request.security(syminfo.tickerid, "D", ta.macd(close, 12, 26, 9))
+d1_bull = (hist_d1 > hist_d1[1])
+d1_bear = (hist_d1 < hist_d1[1])
+
+// 2. Pantalla Media (H4): Stochastic Oscillator (14, 3, 3)
+stoch_k = ta.sma(ta.stoch(close, high, low, 14), 3)
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+long_sig = d1_bull and (stoch_k < 30.0)
+short_sig = d1_bear and (stoch_k > 70.0)
+
+if valid_sl
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 20b")
+
+plot(ta.ema(close, 50), "EMA 50 H4", color=color.blue)

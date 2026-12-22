@@ -1,0 +1,13 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "EMA_Crossover_Clasico_H4",
+  "timeframe": "4h",
+  "status": "ACTIVE",
+  "audit_version": "v2_1_double_gate",
+  "coins": [
+    "INJ",
+    "MANA",
+    "THETA",
+    "POL"
+  ]
+}

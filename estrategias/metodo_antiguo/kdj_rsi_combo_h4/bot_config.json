@@ -1,0 +1,32 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "KDJ_RSI_Combo_H4",
+  "timeframe": "4h",
+  "indicators": {
+    "kdj": "KDJ est\u00e1ndar TradingView, N=9/M1=3/M2=3 FIJOS (no optimizados por moneda). RSV=(close-lowest_low(N))/(highest_high(N)-lowest_low(N))*100; K=RSV suavizado alpha=1/M1 (recursivo (rsv+(M1-1)*K[1])/M1); D=K suavizado alpha=1/M2; J=3K-2D.",
+    "rsi": "RSI(14) RMA/Wilder est\u00e1ndar (ta.rsi equivalente), sin aproximaci\u00f3n",
+    "atr": "ATR(14) RMA/Wilder (tr.ewm(alpha=1/14, adjust=False).mean())",
+    "entry_signal": "LONG: cruce alcista K sobre D con K o J < 20.0 (sobreventa) Y RSI(14) < 50 girando al alza (RSI[i]>RSI[i-1]) en la misma barra. SHORT: sim\u00e9trico, cruce bajista K bajo D con K o J > 80.0 (sobrecompra) Y RSI(14) > 50 girando a la baja. Se\u00f1al marcada al cierre de la barra; entrada al open de la barra siguiente.",
+    "filtro_tendencia": "Parametrizado por moneda (use_trend). A favor de tendencia (est\u00e1ndar, NO invertido como en RSI Divergencia): LONG solo si close>EMA200, SHORT solo si close<EMA200 -- la premisa aqu\u00ed es continuaci\u00f3n de momentum tras pull-back a zona extrema, no agotamiento."
+  },
+  "scan_interval_minutes": 240,
+  "commission_rate_side": 0.0008,
+  "audit_version": "v2_risk_filter_2026-08-28",
+  "metodologia": "Selecci\u00f3n de par\u00e1metros por moneda SOLO con m\u00e9tricas IS (hist\u00f3rico previo a los \u00faltimos 365 d\u00edas); OOS es prueba ciega genuina nunca vista por el optimizador. Filtro de Riesgo Institucional v2: N_OOS>=20, N_IS>=30, WR_OOS>=38%, MaxDD_OOS<=8R, MaxStreak_OOS<=6, Calmar_OOS>=1.5, PF_OOS>=1.10, PnL_OOS>0.",
+  "nota_notion": "Fila #101: KDJ + RSI Combinado, H4, Momentum. Idea NUEVA propuesta directamente por el autor (2026-08-28) -- sin veredicto hist\u00f3rico de Notion, sin backtest previo, sin sesgo de descarte a priori.",
+  "total_monedas": 35,
+  "monedas_validadas_riskfilter": 0,
+  "monedas_breakeven": 1,
+  "monedas_muestra_insuficiente": 19,
+  "monedas_descartadas_riskfilter": 15,
+  "total_pnl_oos_validadas_r": 0,
+  "wr_medio_oos_validadas": 0.0,
+  "max_dd_medio_oos_validadas_r": 0.0,
+  "calmar_medio_oos_validadas": 0.0,
+  "historia_empalmada_symbols": [
+    "RENDER",
+    "POL"
+  ],
+  "coins": [],
+  "status": "DISABLED"
+}

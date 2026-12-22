@@ -1,0 +1,27 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "OI_CVD_Confluence_H1",
+  "timeframe": "1h",
+  "indicators": {
+    "oi": "sumOpenInterest real de Binance Futures (fapi.binance.com/futures/data/openInterestHist) -- SOLO ~30 d\u00edas de historia retenidos por Binance (l\u00edmite duro del endpoint, verificado emp\u00edricamente)",
+    "cvd": "cumsum(2*taker_buy_base_asset_volume - volume), recortado al mismo rango que el OI disponible",
+    "atr": "ATR(14) RMA/Wilder (tr.ewm(alpha=1/14, adjust=False).mean())",
+    "entry_signal": "LONG: OI creciente (oi_window barras) + CVD alcista (cvd_window barras). SHORT: OI creciente + CVD bajista. Sin se\u00f1al si OI decrece. Entrada al open de la barra siguiente al cierre de la se\u00f1al."
+  },
+  "scan_interval_minutes": 60,
+  "commission_rate_side": 0.0008,
+  "audit_version": "v2_risk_filter_2026-08-27",
+  "metodologia": "ADAPTACI\u00d3N OBLIGADA POR L\u00cdMITE DE DATOS: el OI real de Binance solo tiene ~31 d\u00edas de historia (no 365). Partici\u00f3n IS/OOS = mitad de esa ventana \u00fanica (no el est\u00e1ndar de 365 d\u00edas m\u00f3viles). Selecci\u00f3n de par\u00e1metros SOLO con m\u00e9tricas IS. Filtro de Riesgo Institucional v2: N_OOS>=20, N_IS>=30, WR_OOS>=38%, MaxDD_OOS<=8R, MaxStreak_OOS<=6, Calmar_OOS>=1.5, PF_OOS>=1.10, PnL_OOS>0.",
+  "limitacion_datos_oi": "Binance /futures/data/openInterestHist retiene \u00fanicamente ~30 d\u00edas de historia para TODOS los s\u00edmbolos y periodos (confirmado: startTime anterior devuelve error -1130). No existe forma de obtener OI hist\u00f3rico m\u00e1s antiguo v\u00eda API p\u00fablica de Binance.",
+  "total_monedas": 35,
+  "monedas_validadas_riskfilter": 0,
+  "monedas_breakeven": 0,
+  "monedas_muestra_insuficiente": 7,
+  "monedas_descartadas_riskfilter": 28,
+  "total_pnl_oos_validadas_r": 0,
+  "wr_medio_oos_validadas": 0.0,
+  "max_dd_medio_oos_validadas_r": 0.0,
+  "calmar_medio_oos_validadas": 0.0,
+  "coins": [],
+  "status": "DISABLED"
+}

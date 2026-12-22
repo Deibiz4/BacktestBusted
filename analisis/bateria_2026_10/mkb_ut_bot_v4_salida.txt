@@ -1,0 +1,60 @@
+=== BTC 4H · réplica con los valores por defecto
+
+Sin costes (como el Pine: sí): 864 ops desde 2017 · PF 1.36 · +65.4 R · +0.076 R/op · acierto 39 %
+   desde 2021: 573 ops · PF 1.25 · +31.7 R
+   desde 2023: 387 ops · PF 1.20 · +17.7 R
+   desde 2025: 186 ops · PF 1.05 · +1.8 R
+   por año (R): {2017: 2.3, 2018: 8.4, 2019: 9.2, 2020: 13.7, 2021: 13.0, 2022: 1.0, 2023: 6.3, 2024: 9.6, 2025: 6.7, 2026: -4.9}
+   por tipo de entrada: {'RB': (395, np.float64(21.2)), 'UT': (398, np.float64(38.2)), 'ruptura': (71, np.float64(5.9))}
+   train: {'n': 652, 'r': np.float64(63.7), 'r_op': np.float64(0.098), 'pf': np.float64(1.45), 'wr': np.float64(39.1)}
+   val: {'n': 109, 'r': np.float64(2.1), 'r_op': np.float64(0.019), 'pf': np.float64(1.09), 'wr': np.float64(42.2)}
+   test: {'n': 103, 'r': np.float64(-0.4), 'r_op': np.float64(-0.003), 'pf': np.float64(0.98), 'wr': np.float64(35.9)}
+
+Con costes (como el Pine: NO): 864 ops desde 2017 · PF 1.18 · +34.5 R · +0.040 R/op · acierto 39 %
+   desde 2021: 573 ops · PF 1.08 · +10.1 R
+   desde 2023: 387 ops · PF 1.02 · +1.4 R
+   desde 2025: 186 ops · PF 0.85 · -5.9 R
+   por año (R): {2017: 1.8, 2018: 5.9, 2019: 6.6, 2020: 10.2, 2021: 11.0, 2022: -2.3, 2023: 1.3, 2024: 6.0, 2025: 2.1, 2026: -8.0}
+   por tipo de entrada: {'RB': (395, np.float64(5.2)), 'UT': (398, np.float64(25.8)), 'ruptura': (71, np.float64(3.6))}
+   train: {'n': 652, 'r': np.float64(41.4), 'r_op': np.float64(0.064), 'pf': np.float64(1.27), 'wr': np.float64(39.1)}
+   val: {'n': 109, 'r': np.float64(-2.5), 'r_op': np.float64(-0.023), 'pf': np.float64(0.9), 'wr': np.float64(42.2)}
+   test: {'n': 103, 'r': np.float64(-4.4), 'r_op': np.float64(-0.043), 'pf': np.float64(0.79), 'wr': np.float64(35.9)}
+
+=== Listón · cada moneda por su cuenta, con costes
+  key2 atr10 filtroSí RBSí         train -0.007  val +0.013  test +0.005 R/op
+  key2 atr10 filtroSí RBNo         train -0.009  val +0.024  test +0.024 R/op
+  key2 atr10 filtroNo RBSí         train -0.001  val +0.025  test +0.020 R/op
+  key2 atr10 filtroNo RBNo         train -0.010  val +0.035  test +0.040 R/op
+  key2 atr14 filtroSí RBSí         train -0.011  val +0.000  test -0.000 R/op
+  key2 atr14 filtroSí RBNo         train -0.012  val +0.013  test +0.014 R/op
+  key2 atr14 filtroNo RBSí         train -0.005  val +0.009  test +0.016 R/op
+  key2 atr14 filtroNo RBNo         train -0.014  val +0.024  test +0.032 R/op
+  key3 atr10 filtroSí RBSí         train +0.029  val +0.024  test -0.014 R/op
+  key3 atr10 filtroSí RBNo         train +0.036  val +0.058  test +0.014 R/op
+  key3 atr10 filtroNo RBSí         train +0.026  val +0.028  test -0.002 R/op
+  key3 atr10 filtroNo RBNo         train +0.020  val +0.066  test +0.012 R/op
+  key3 atr14 filtroSí RBSí         train +0.015  val +0.027  test -0.004 R/op
+  key3 atr14 filtroSí RBNo         train +0.017  val +0.058  test +0.021 R/op
+  key3 atr14 filtroNo RBSí         train +0.014  val +0.031  test +0.010 R/op
+  key3 atr14 filtroNo RBNo         train +0.006  val +0.067  test +0.024 R/op
+  key4 atr10 filtroSí RBSí         train +0.038  val +0.018  test -0.026 R/op
+  key4 atr10 filtroSí RBNo         train +0.066  val +0.018  test -0.019 R/op
+  key4 atr10 filtroNo RBSí         train +0.033  val +0.026  test -0.028 R/op
+  key4 atr10 filtroNo RBNo         train +0.049  val +0.003  test -0.022 R/op
+  key4 atr14 filtroSí RBSí         train +0.035  val +0.014  test -0.031 R/op
+  key4 atr14 filtroSí RBNo         train +0.055  val +0.020  test -0.023 R/op
+  key4 atr14 filtroNo RBSí         train +0.030  val +0.015  test +0.001 R/op
+  key4 atr14 filtroNo RBNo         train +0.036  val +0.019  test -0.033 R/op
+
+  key3 atr14 filtroSí RBSí (la del Pine)
+    train 13966 ops   +207.8 R +0.015 R/op PF 1.07 acierto 38.1 % | azar -0.015, gana 20/20
+    val    3312 ops    +90.0 R +0.027 R/op PF 1.15 acierto 42.8 % | azar -0.014, gana 20/20
+    test   3242 ops    -13.1 R -0.004 R/op PF 0.98 acierto 37.2 % | azar -0.004, gana 8/20
+    Sharpe deflactado (val+test, 160 ideas): {'dsr': 0.021, 'sr': 0.0115, 'sr0': 0.0333, 'n': 6554, 'ensayos': 160}
+
+  key4 atr10 filtroSí RBSí (mejor en entrenamiento)
+    train 11144 ops   +418.8 R +0.038 R/op PF 1.18 acierto 39.4 % | azar -0.004, gana 20/20
+    val    2801 ops    +50.3 R +0.018 R/op PF 1.1 acierto 43.2 % | azar -0.010, gana 20/20
+    test   2514 ops    -66.6 R -0.026 R/op PF 0.88 acierto 38.5 % | azar -0.011, gana 5/20
+    Sharpe deflactado (val+test, 160 ideas): {'dsr': 0.002, 'sr': -0.0033, 'sr0': 0.0369, 'n': 5315, 'ensayos': 160}
+  Rejilla: 54 % de las 24 variantes positivas en test

@@ -1,0 +1,23 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Supply & Demand Zones (H4)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+var float base_max_atr = 0.8
+var float impulse_min_atr = 2.0
+var float sl_m = 1.5
+var float tp_m = 3.0
+var int max_bars = 20
+
+atr_v = ta.atr(14)
+rng = high - low
+is_base = rng[1] < base_max_atr * atr_v
+is_impulse = rng > impulse_min_atr * atr_v
+
+demand_signal = is_base and is_impulse and (close > open)
+supply_signal = is_base and is_impulse and (close < open)
+
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+plotshape(demand_signal, "Demand Zone", style=shape.square, color=color.green, location=location.belowbar)
+plotshape(supply_signal, "Supply Zone", style=shape.square, color=color.red, location=location.abovebar)

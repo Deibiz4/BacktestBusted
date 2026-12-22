@@ -1,0 +1,28 @@
+{
+  "estrategia": "kerm_efficiency_momentum",
+  "timeframe": "4h",
+  "exchange": "hyperliquid",
+  "estado_auditoria": "RECHAZADA_COMO_PORTAFOLIO_GENERAL_MULTIACTIVO",
+  "nota_auditoria": "La seleccion ciega In-Sample mostro que el patron no tiene transferencia robusta universal en altcoins (la cesta IS colapso a WR 50.2% y -10.6R en OOS). DOGE fue descartada por sesgo de seleccion (perdio -6.1R en IS). Solo BTC, SOL, LINK y NEAR mantuvieron consistencia IS/OOS.",
+  "parametros_globales": {
+    "ker_period": 14,
+    "ker_quant_max": 0.20,
+    "mom_accel": 1.20,
+    "vol_mult": 1.20,
+    "sl_mult": 1.20,
+    "tp_mult": 1.20,
+    "max_bars": 20,
+    "use_regime_filter": true,
+    "regime_asset": "BTC",
+    "regime_ema_period": 200,
+    "fee_pct_side": 0.0008,
+    "risk_per_trade_pct": 1.0,
+    "max_concurrent_positions": 2
+  },
+  "activos_con_consistencia_is_y_oos": [
+    {"symbol": "BTC", "pair": "BTCUSDT", "wr_is": 58.5, "pf_is": 1.19, "pnl_r_is": 11.8, "wr_oos": 61.9, "pf_oos": 1.42, "pnl_r_oos": 3.4},
+    {"symbol": "NEAR", "pair": "NEARUSDT", "wr_is": 64.4, "pf_is": 1.67, "pnl_r_is": 14.7, "wr_oos": 61.5, "pf_oos": 1.45, "pnl_r_oos": 2.4},
+    {"symbol": "LINK", "pair": "LINKUSDT", "wr_is": 59.0, "pf_is": 1.36, "pnl_r_is": 15.0, "wr_oos": 61.5, "pf_oos": 1.43, "pnl_r_oos": 2.2},
+    {"symbol": "SOL", "pair": "SOLUSDT", "wr_is": 58.9, "pf_is": 1.28, "pnl_r_is": 8.8, "wr_oos": 61.1, "pf_oos": 1.38, "pnl_r_oos": 2.8}
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "ALTCOIN_ROTATION_MOMENTUM",
+  "timeframe": "1d",
+  "status": "ACTIVE",
+  "coins": [
+    {
+      "symbol": "ETH",
+      "direction": "Ambos (Longs + Shorts)",
+      "lookback_days": 14,
+      "top_percentile": 0.8,
+      "bottom_percentile": 0.2,
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 3.5,
+      "timeout_days": 5,
+      "oos_trades": 54,
+      "oos_wr": 59.3,
+      "oos_pf": 1.76,
+      "oos_pnl_r": 6.32,
+      "oos_max_dd_r": 2.26,
+      "oos_max_streak": 3,
+      "oos_calmar": 2.79
+    },
+    {
+      "symbol": "LINK",
+      "direction": "Ambos (Longs + Shorts)",
+      "lookback_days": 30,
+      "top_percentile": 0.8,
+      "bottom_percentile": 0.15,
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 2.5,
+      "timeout_days": 5,
+      "oos_trades": 27,
+      "oos_wr": 59.3,
+      "oos_pf": 3.96,
+      "oos_pnl_r": 7.78,
+      "oos_max_dd_r": 1.49,
+      "oos_max_streak": 3,
+      "oos_calmar": 5.24
+    },
+    {
+      "symbol": "ARB",
+      "direction": "Ambos (Longs + Shorts)",
+      "lookback_days": 7,
+      "top_percentile": 0.8,
+      "bottom_percentile": 0.2,
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 2.5,
+      "timeout_days": 5,
+      "oos_trades": 46,
+      "oos_wr": 63.0,
+      "oos_pf": 2.11,
+      "oos_pnl_r": 9.07,
+      "oos_max_dd_r": 2.27,
+      "oos_max_streak": 3,
+      "oos_calmar": 4.0
+    }
+  ]
+}

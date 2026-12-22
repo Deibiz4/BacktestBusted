@@ -1,0 +1,40 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Ichimoku Kinko Hyo Trend (H4)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+var int tenkan_p = 9
+var int kijun_p = 26
+var int senkou_b_p = 52
+var int disp = 26
+var float sl_m = 1.5
+var float tp_m = 3.5
+var int max_bars = 25
+
+tenkan = (ta.highest(high, tenkan_p) + ta.lowest(low, tenkan_p)) / 2
+kijun = (ta.highest(high, kijun_p) + ta.lowest(low, kijun_p)) / 2
+senkou_a = ((tenkan + kijun) / 2)[disp]
+senkou_b = ((ta.highest(high, senkou_b_p) + ta.lowest(low, senkou_b_p)) / 2)[disp]
+cloud_top = math.max(senkou_a, senkou_b)
+cloud_bot = math.min(senkou_a, senkou_b)
+
+cross_up = ta.crossover(tenkan, kijun)
+cross_down = ta.crossunder(tenkan, kijun)
+long_sig = cross_up and (close > cloud_top)
+short_sig = cross_down and (close < cloud_bot)
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+if valid_sl
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 25b")

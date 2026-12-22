@@ -1,0 +1,78 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Altcoin Season Index Timing Strategy (D1) [1 Validada]", overlay=true, calc_on_every_tick=true, process_orders_on_close=true)
+
+// ============================================================================
+// ESTRATEGIA CUANTITATIVA: ALTCOIN SEASON INDEX TIMING (D1)
+// Moneda Validada (Risk Filter v2): XRP
+// ============================================================================
+
+string sym = syminfo.basecurrency
+
+var int win_days = 60
+var float t_high = 65.0
+var float t_low  = 35.0
+var float sl_m   = 1.5
+var float tp_m   = 2.5
+var int to_days  = 5
+var string d_mode = "Ambos (Longs + Shorts)"
+
+if sym == "XRP"
+    win_days := 60
+    t_high   := 65.0
+    t_low    := 35.0
+    sl_m     := 1.5
+    tp_m     := 2.5
+    to_days  := 5
+    d_mode   := "Ambos (Longs + Shorts)"
+
+// Proxy de retornos de referencia de Bitcoin vs Altcoins
+close_btc = request.security("BINANCE:BTCUSDT", "D", close)
+close_eth = request.security("BINANCE:ETHUSDT", "D", close)
+close_sol = request.security("BINANCE:SOLUSDT", "D", close)
+close_bnb = request.security("BINANCE:BNBUSDT", "D", close)
+close_doge = request.security("BINANCE:DOGEUSDT", "D", close)
+
+ret_btc  = ta.change(close_btc, win_days) / close_btc[win_days]
+ret_eth  = ta.change(close_eth, win_days) / close_eth[win_days]
+ret_sol  = ta.change(close_sol, win_days) / close_sol[win_days]
+ret_bnb  = ta.change(close_bnb, win_days) / close_bnb[win_days]
+ret_doge = ta.change(close_doge, win_days) / close_doge[win_days]
+
+int outperf_count = (ret_eth > ret_btc ? 1 : 0) + (ret_sol > ret_btc ? 1 : 0) + (ret_bnb > ret_btc ? 1 : 0) + (ret_doge > ret_btc ? 1 : 0)
+float asi_proxy = (outperf_count / 4.0) * 100.0
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+allow_l = (d_mode == "Solo LONGS" or d_mode == "Ambos (Longs + Shorts)")
+allow_s = (d_mode == "Solo SHORTS" or d_mode == "Ambos (Longs + Shorts)")
+
+long_sig  = (asi_proxy >= t_high) and allow_l and (strategy.position_size == 0) and valid_sl
+short_sig = (asi_proxy <= t_low)  and allow_s and (strategy.position_size == 0) and valid_sl
+
+var float entry_atr = na
+
+if long_sig
+    entry_atr := atr_v
+    strategy.entry("Long", strategy.long)
+
+if short_sig
+    entry_atr := atr_v
+    strategy.entry("Short", strategy.short)
+
+if strategy.position_size > 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_v : entry_atr
+    strategy.exit("Exit_Long", "Long", limit = avg_p + tp_m * eff_atr, stop = avg_p - sl_m * eff_atr)
+
+if strategy.position_size < 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_v : entry_atr
+    strategy.exit("Exit_Short", "Short", limit = avg_p - tp_m * eff_atr, stop = avg_p + sl_m * eff_atr)
+
+if to_days > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_days)
+        strategy.close_all(comment = "TIMEOUT")

@@ -1,0 +1,83 @@
+{
+ "clave": "h1_poc",
+ "estrategia": "Reversión al POC del día anterior (1H)",
+ "pares_elegidos": {
+  "USDCAD": "1H k=2 SL2.5"
+ },
+ "n_pares": 1,
+ "tramos": {
+  "train": {
+   "n": 2711,
+   "r": 34.42,
+   "r_op": 0.0127,
+   "wr": 53.0,
+   "pf": 1.03,
+   "dd": 41.22,
+   "racha": 9,
+   "calmar": 0.84,
+   "azar_r_op": -0.0135,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 312,
+   "r": -22.39,
+   "r_op": -0.0718,
+   "wr": 48.7,
+   "pf": 0.85,
+   "dd": 23.35,
+   "racha": 6,
+   "calmar": -0.96,
+   "azar_r_op": -0.0489,
+   "gana_al_azar": 1
+  },
+  "test": {
+   "n": 267,
+   "r": -14.6,
+   "r_op": -0.0547,
+   "wr": 50.2,
+   "pf": 0.88,
+   "dd": 29.06,
+   "racha": 7,
+   "calmar": -0.5,
+   "azar_r_op": -0.0383,
+   "gana_al_azar": 1
+  }
+ },
+ "segunda_test_r": -25.52,
+ "anios_train_positivos": "5/9",
+ "aprobada": false,
+ "por_par": {
+  "USDCAD": {
+   "train": {
+    "n": 2711,
+    "r": 34.42,
+    "r_op": 0.0127,
+    "wr": 53.0,
+    "pf": 1.03,
+    "dd": 41.22,
+    "racha": 9,
+    "calmar": 0.84
+   },
+   "val": {
+    "n": 312,
+    "r": -22.39,
+    "r_op": -0.0718,
+    "wr": 48.7,
+    "pf": 0.85,
+    "dd": 23.35,
+    "racha": 6,
+    "calmar": -0.96
+   },
+   "test": {
+    "n": 267,
+    "r": -14.6,
+    "r_op": -0.0547,
+    "wr": 50.2,
+    "pf": 0.88,
+    "dd": 29.06,
+    "racha": 7,
+    "calmar": -0.5
+   }
+  }
+ }
+}

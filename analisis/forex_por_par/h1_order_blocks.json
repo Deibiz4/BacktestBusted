@@ -1,0 +1,8 @@
+{
+ "clave": "h1_order_blocks",
+ "estrategia": "Order Blocks tras BOS (1H)",
+ "pares_elegidos": {},
+ "n_pares": 0,
+ "aprobada": false,
+ "motivo": "ningún par gana en entrenamiento"
+}

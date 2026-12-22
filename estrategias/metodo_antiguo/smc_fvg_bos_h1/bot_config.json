@@ -1,0 +1,27 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "SMC_FVG_BOS_H1",
+  "timeframe": "1h",
+  "indicators": {
+    "bos": "Break of Structure: close > max(high, bos_lookback barras previas) -> BOS alcista | close < min(low, bos_lookback barras previas) -> BOS bajista",
+    "fvg": "Fair Value Gap de 3 velas: high[i-2] < low[i] -> FVG alcista (top=low[i], bottom=high[i-2]) | low[i-2] > high[i] -> FVG bajista (top=low[i-2], bottom=high[i])",
+    "atr": "ATR(14) RMA/Wilder (tr.ewm(alpha=1/14, adjust=False).mean())",
+    "trend_filter": "EMA(200) opcional por moneda (use_trend): LONG solo si close >= EMA200, SHORT solo si close <= EMA200",
+    "entry_signal": "BOS alcista dentro de fvg_window barras + retroceso que toca (low<=top y high>=bot) un FVG alcista no mitigado formado dentro de fvg_window barras -> LONG (sim\u00e9trico para SHORT). Entrada al open de la barra siguiente al cierre de la se\u00f1al."
+  },
+  "scan_interval_minutes": 60,
+  "commission_rate_side": 0.0008,
+  "audit_version": "v2_risk_filter_2026-08-28",
+  "metodologia": "Selecci\u00f3n de par\u00e1metros por moneda SOLO con m\u00e9tricas IS (hist\u00f3rico previo a los \u00faltimos 365 d\u00edas); OOS es prueba ciega genuina nunca vista por el optimizador. Filtro de Riesgo Institucional v2: N_OOS>=20, N_IS>=30, WR_OOS>=38%, MaxDD_OOS<=8R, MaxStreak_OOS<=6, Calmar_OOS>=1.5, PF_OOS>=1.10, PnL_OOS>0.",
+  "total_monedas": 35,
+  "monedas_validadas_riskfilter": 0,
+  "monedas_breakeven": 0,
+  "monedas_muestra_insuficiente": 0,
+  "monedas_descartadas_riskfilter": 35,
+  "total_pnl_oos_validadas_r": 0,
+  "wr_medio_oos_validadas": 0.0,
+  "max_dd_medio_oos_validadas_r": 0.0,
+  "calmar_medio_oos_validadas": 0.0,
+  "coins": [],
+  "status": "DISABLED"
+}

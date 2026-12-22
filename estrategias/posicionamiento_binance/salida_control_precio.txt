@@ -1,0 +1,17 @@
+n=14: el precio explica el 25 % de z(glob) en entrenamiento; coeficientes const +0.01, r1 -6.14, r3 -3.73, r7 -1.69, r14 +0.93, r30 +0.69, btc7 +1.90
+n=30: el precio explica el 25 % de z(glob) en entrenamiento; coeficientes const -0.00, r1 -4.95, r3 -3.31, r7 -1.85, r14 -0.79, r30 +1.39, btc7 +2.05
+n=60: el precio explica el 22 % de z(glob) en entrenamiento; coeficientes const -0.04, r1 -4.10, r3 -2.86, r7 -2.05, r14 -1.03, r30 +1.02, btc7 +2.38
+
+================================================================================================
+Contra la masa, parte PROPIA del posicionamiento (sin el precio): elegido en entrenamiento -> propia n60 k1.5 v3
+   train n=  886 R=   +67.0 R/op=+0.076 WR=54.3% PF=1.39 DD=9.4R | azar -0.013 (gana 20/20)
+   val   n=  404 R=    +9.0 R/op=+0.022 WR=49.5% PF=1.1 DD=19.0R | azar -0.025 (gana 19/20)
+   test  n=  451 R=   -33.0 R/op=-0.073 WR=43.9% PF=0.71 DD=35.42R | azar -0.012 (gana 0/20)
+   rejilla positiva en test: 0 % | años de entrenamiento positivos: 3/3  =>  NO APROBADA
+
+================================================================================================
+Contra la masa, parte de PRECIO (lo que el precio ya dice del posicionamiento): elegido en entrenamiento -> precio n30 k2.0 v7
+   train n=  348 R=   +19.1 R/op=+0.055 WR=46.6% PF=1.17 DD=18.36R | azar -0.007 (gana 18/20)
+   val   n=  137 R=   -16.8 R/op=-0.122 WR=40.9% PF=0.69 DD=21.34R | azar -0.032 (gana 2/20)
+   test  n=  115 R=    +9.3 R/op=+0.081 WR=47.0% PF=1.23 DD=7.03R | azar +0.009 (gana 17/20)
+   rejilla positiva en test: 91 % | años de entrenamiento positivos: 2/3  =>  NO APROBADA

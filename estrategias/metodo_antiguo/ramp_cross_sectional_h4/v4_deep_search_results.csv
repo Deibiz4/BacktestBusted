@@ -1,0 +1,66 @@
+variante,n,wr,pf,calmar,maxdd,t_stat,p_val
+BASELINE v2,518,49.6,1.358,4.19,19.1,3.21,0.0013
+Velas: Engulfing (filter),387,47.3,1.157,1.57,17.7,1.31,0.1903
+Velas: Engulfing (boost),535,48.2,1.245,2.79,21.2,2.33,0.0196
+Velas: Pin Bar/Martillo (filter),162,43.2,0.805,-0.84,19.6,-1.27,0.2044
+Velas: Pin Bar/Martillo (boost),522,48.9,1.331,4.1,18.3,3.01,0.0026
+Velas: Engulfing OR Pinbar (filter),410,45.1,1.072,0.67,20.8,0.64,0.52
+Velas: Engulfing OR Pinbar (boost),525,48.2,1.234,2.21,25.0,2.21,0.0269
+BOS pivot=3 win=5 (filter),480,47.7,1.249,3.0,17.7,2.23,0.0261
+BOS pivot=3 win=5 (boost),531,49.9,1.339,4.36,18.1,3.11,0.0019
+BOS pivot=3 win=10 (filter),490,47.1,1.177,1.93,20.5,1.66,0.0977
+BOS pivot=3 win=10 (boost),523,49.5,1.342,3.84,20.4,3.11,0.0019
+BOS pivot=3 win=15 (filter),511,48.7,1.294,3.63,18.0,2.66,0.0077
+BOS pivot=3 win=15 (boost),525,49.5,1.333,3.99,19.1,3.03,0.0024
+BOS pivot=5 win=5 (filter),457,47.7,1.251,2.79,17.9,2.18,0.029
+BOS pivot=5 win=5 (boost),524,50.2,1.335,4.42,17.1,3.03,0.0024
+BOS pivot=5 win=10 (filter),474,48.9,1.279,2.97,18.9,2.42,0.0155
+BOS pivot=5 win=10 (boost),518,49.4,1.285,3.78,17.1,2.62,0.0089
+BOS pivot=5 win=15 (filter),498,49.4,1.322,4.14,16.3,2.82,0.0047
+BOS pivot=5 win=15 (boost),522,50.0,1.327,4.29,17.1,2.96,0.0031
+BOS pivot=8 win=5 (filter),453,48.6,1.297,2.51,23.6,2.54,0.0111
+BOS pivot=8 win=5 (boost),533,50.5,1.374,5.43,15.6,3.37,0.0008
+BOS pivot=8 win=10 (filter),471,49.5,1.306,2.98,20.8,2.64,0.0082
+BOS pivot=8 win=10 (boost),529,50.9,1.382,5.49,15.6,3.42,0.0006
+BOS pivot=8 win=15 (filter),480,49.2,1.346,3.35,21.2,2.98,0.0029
+BOS pivot=8 win=15 (boost),527,51.2,1.42,5.94,15.6,3.7,0.0002
+Sweep lookback=5 win=2 (filter),320,49.4,1.209,1.69,17.2,1.55,0.1222
+Sweep lookback=5 win=2 (boost),518,50.2,1.321,3.96,18.1,2.9,0.0037
+Sweep lookback=5 win=3 (filter),346,48.6,1.155,1.39,17.2,1.22,0.2233
+Sweep lookback=5 win=3 (boost),519,50.1,1.321,3.69,19.5,2.9,0.0037
+Sweep lookback=5 win=5 (filter),382,49.7,1.225,2.26,16.5,1.8,0.0721
+Sweep lookback=5 win=5 (boost),529,50.1,1.329,4.77,15.8,3.01,0.0026
+Sweep lookback=5 win=8 (filter),440,48.0,1.214,2.65,15.9,1.86,0.0626
+Sweep lookback=5 win=8 (boost),535,50.8,1.324,4.49,16.9,2.99,0.0028
+Sweep lookback=5 win=10 (filter),464,49.4,1.291,3.43,17.1,2.52,0.0117
+Sweep lookback=5 win=10 (boost),533,50.1,1.28,3.6,18.3,2.63,0.0086
+Sweep lookback=10 win=2 (filter),183,48.6,1.249,1.4,15.0,1.4,0.1603
+Sweep lookback=10 win=2 (boost),522,49.0,1.317,3.99,18.3,2.91,0.0036
+Sweep lookback=10 win=3 (filter),207,47.8,1.168,0.92,18.0,1.04,0.2966
+Sweep lookback=10 win=3 (boost),533,49.0,1.287,3.69,18.5,2.69,0.0072
+Sweep lookback=10 win=5 (filter),247,47.8,1.207,1.15,21.2,1.39,0.1642
+Sweep lookback=10 win=5 (boost),546,49.5,1.327,3.81,20.7,3.06,0.0022
+Sweep lookback=10 win=8 (filter),301,48.5,1.271,1.67,22.2,1.93,0.0531
+Sweep lookback=10 win=8 (boost),540,49.1,1.316,4.6,16.5,2.95,0.0031
+Sweep lookback=10 win=10 (filter),331,46.8,1.206,1.22,26.2,1.58,0.113
+Sweep lookback=10 win=10 (boost),540,49.3,1.354,4.67,18.0,3.26,0.0011
+Sweep lookback=15 win=2 (filter),106,47.2,1.219,1.07,10.0,0.94,0.3477
+Sweep lookback=15 win=2 (boost),529,49.7,1.359,4.57,18.1,3.26,0.0011
+Sweep lookback=15 win=3 (filter),126,44.4,1.094,0.57,10.2,0.47,0.6407
+Sweep lookback=15 win=3 (boost),533,48.8,1.318,4.13,18.1,2.94,0.0033
+Sweep lookback=15 win=5 (filter),153,43.1,1.073,0.44,12.6,0.41,0.6854
+Sweep lookback=15 win=5 (boost),535,48.0,1.274,3.36,19.6,2.59,0.0097
+Sweep lookback=15 win=8 (filter),194,43.3,1.095,0.54,16.6,0.59,0.558
+Sweep lookback=15 win=8 (boost),535,49.5,1.318,3.62,20.6,2.94,0.0033
+Sweep lookback=15 win=10 (filter),220,44.5,1.149,0.79,19.6,0.95,0.3421
+Sweep lookback=15 win=10 (boost),541,49.5,1.324,3.89,19.7,3.01,0.0026
+Sweep lookback=20 win=2 (filter),59,50.8,1.346,1.36,7.0,1.07,0.2851
+Sweep lookback=20 win=2 (boost),525,49.5,1.346,4.37,18.1,3.14,0.0017
+Sweep lookback=20 win=3 (filter),73,47.9,1.242,0.96,9.0,0.87,0.3823
+Sweep lookback=20 win=3 (boost),526,49.2,1.33,4.2,18.1,3.02,0.0025
+Sweep lookback=20 win=5 (filter),96,45.8,1.152,0.98,7.5,0.66,0.5121
+Sweep lookback=20 win=5 (boost),529,49.0,1.298,3.38,20.6,2.77,0.0056
+Sweep lookback=20 win=8 (filter),145,44.1,1.127,0.65,14.1,0.67,0.5
+Sweep lookback=20 win=8 (boost),530,49.1,1.304,3.44,20.6,2.81,0.0049
+Sweep lookback=20 win=10 (filter),174,46.6,1.225,1.06,17.1,1.24,0.216
+Sweep lookback=20 win=10 (boost),541,48.8,1.303,3.68,19.7,2.84,0.0045

@@ -1,0 +1,12 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "SMC_Order_Blocks_Liquidez_H1",
+  "timeframe": "1h",
+  "status": "ACTIVE",
+  "audit_version": "v2_1_double_gate",
+  "coins": [
+    "BTC",
+    "ADA",
+    "SNX"
+  ]
+}

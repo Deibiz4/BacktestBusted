@@ -1,0 +1,78 @@
+{
+ "strategy_name": "COT real del CME — futuros de bitcoin (1D)",
+ "timeframe": "1D",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "quien": "am",
+  "u": 20,
+  "velas": 10,
+  "sl": 2.0,
+  "tp": 3.0
+ },
+ "configuracion_elegida": "1D am u=20 K=10",
+ "resultados": {
+  "train": {
+   "n": 157,
+   "r": 12.14,
+   "r_op": 0.0773,
+   "wr": 49.7,
+   "pf": 1.21,
+   "dd": 14.8,
+   "racha": 12,
+   "calmar": 0.82,
+   "azar_r_op": 0.0374,
+   "gana_al_azar": 17
+  },
+  "val": {
+   "n": 0,
+   "r": 0.0,
+   "r_op": 0.0,
+   "wr": 0.0,
+   "pf": null,
+   "dd": 0.0,
+   "racha": 0,
+   "calmar": null,
+   "azar_r_op": 0.0235,
+   "gana_al_azar": 9
+  },
+  "test": {
+   "n": 32,
+   "r": -2.64,
+   "r_op": -0.0826,
+   "wr": 37.5,
+   "pf": 0.79,
+   "dd": 4.93,
+   "racha": 8,
+   "calmar": -0.54,
+   "azar_r_op": -0.0087,
+   "gana_al_azar": 4
+  }
+ },
+ "vecinos_test_positivos_pct": 0,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "BNB",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "BTC",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "ETH",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "SOL",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "XRP",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  }
+ ]
+}

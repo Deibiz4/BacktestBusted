@@ -1,0 +1,37 @@
+{
+  "estrategia": "dhvd_volatility_dispersion",
+  "timeframe": "4h",
+  "exchange": "hyperliquid",
+  "parametros_globales": {
+    "park_quant_low": 0.26,
+    "mom_accel": 1.30,
+    "vol_mult": 1.19,
+    "sl_mult": 1.18,
+    "tp_mult": 1.06,
+    "max_bars": 12,
+    "trend_filter": false,
+    "be_mult": 0.0,
+    "fee_pct": 0.0005
+  },
+  "cartera_top_10_recomendada": [
+    {"symbol": "BTC", "pair": "BTCUSDT", "peso_riesgo_pct": 10, "wr_oos": 70.83, "pf_oos": 1.847, "dd_oos": 5.18},
+    {"symbol": "HYPE", "pair": "HYPEUSDT", "peso_riesgo_pct": 10, "wr_oos": 72.22, "pf_oos": 2.093, "dd_oos": 4.63},
+    {"symbol": "ADA", "pair": "ADAUSDT", "peso_riesgo_pct": 10, "wr_oos": 70.00, "pf_oos": 1.682, "dd_oos": 5.71},
+    {"symbol": "THETA", "pair": "THETAUSDT", "peso_riesgo_pct": 10, "wr_oos": 73.68, "pf_oos": 2.465, "dd_oos": 3.42},
+    {"symbol": "STX", "pair": "STXUSDT", "peso_riesgo_pct": 10, "wr_oos": 64.00, "pf_oos": 1.655, "dd_oos": 5.70},
+    {"symbol": "XRP", "pair": "XRPUSDT", "peso_riesgo_pct": 10, "wr_oos": 66.67, "pf_oos": 1.428, "dd_oos": 3.79},
+    {"symbol": "OP", "pair": "OPUSDT", "peso_riesgo_pct": 10, "wr_oos": 66.67, "pf_oos": 2.383, "dd_oos": 5.13},
+    {"symbol": "LINK", "pair": "LINKUSDT", "peso_riesgo_pct": 10, "wr_oos": 70.83, "pf_oos": 1.676, "dd_oos": 4.29},
+    {"symbol": "SOL", "pair": "SOLUSDT", "peso_riesgo_pct": 10, "wr_oos": 65.22, "pf_oos": 1.425, "dd_oos": 7.26},
+    {"symbol": "FIL", "pair": "FILUSDT", "peso_riesgo_pct": 10, "wr_oos": 64.71, "pf_oos": 1.660, "dd_oos": 5.21}
+  ],
+  "metricas_portafolio_combinado_oos_365d": {
+    "total_trades": 225,
+    "trades_por_mes": 18.8,
+    "winrate_cartera": 68.44,
+    "profit_factor_cartera": 1.782,
+    "rendimiento_neto_pct": 13.61,
+    "max_drawdown_cartera_pct": 3.16,
+    "ratio_calmar": 4.30
+  }
+}

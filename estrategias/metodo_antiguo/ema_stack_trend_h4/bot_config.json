@@ -1,0 +1,53 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "EMA_Stack_Trend_H4",
+  "timeframe": "4h",
+  "indicators": {
+    "ema_stack": "3 EMAs (combo por moneda entre (8,20,50)/(9,21,55)/(10,25,60)); stack alcista EMA_fast>EMA_mid>EMA_slow, stack bajista EMA_fast<EMA_mid<EMA_slow",
+    "atr": "ATR(14) RMA/Wilder (tr.ewm(alpha=1/14, adjust=False).mean())",
+    "entry_signal": "El cruce que FORMA el stack: LONG cuando EMA_fast cruza sobre EMA_mid estando ya EMA_mid>EMA_slow; SHORT cuando EMA_fast cruza bajo EMA_mid estando ya EMA_mid<EMA_slow. No se opera por 'estar en stack' (evita se\u00f1al continua). Entrada al open de la barra siguiente al cierre de la se\u00f1al."
+  },
+  "scan_interval_minutes": 240,
+  "commission_rate_side": 0.0008,
+  "audit_version": "v2_risk_filter_2026-08-28",
+  "metodologia": "Selecci\u00f3n de par\u00e1metros por moneda SOLO con m\u00e9tricas IS (hist\u00f3rico previo a los \u00faltimos 365 d\u00edas); OOS es prueba ciega genuina nunca vista por el optimizador. Filtro de Riesgo Institucional v2: N_OOS>=20, N_IS>=30, WR_OOS>=38%, MaxDD_OOS<=8R, MaxStreak_OOS<=6, Calmar_OOS>=1.5, PF_OOS>=1.10, PnL_OOS>0.",
+  "nota_notion": "Fila #41: EMA Stack Trend (9/21/55), H4, Trend Following. Veredicto Notion hist\u00f3rico: Descartada. Sin script Python recuperado -- ning\u00fan rastro cuantitativo previo, solo el nombre de la idea en el export.",
+  "total_monedas": 35,
+  "monedas_validadas_riskfilter": 1,
+  "monedas_breakeven": 5,
+  "monedas_muestra_insuficiente": 3,
+  "monedas_descartadas_riskfilter": 26,
+  "total_pnl_oos_validadas_r": 5.49,
+  "wr_medio_oos_validadas": 54.2,
+  "max_dd_medio_oos_validadas_r": 3.06,
+  "calmar_medio_oos_validadas": 1.79,
+  "historia_empalmada_symbols": [
+    "RENDER",
+    "POL"
+  ],
+  "coins": [
+    {
+      "symbol": "RENDER",
+      "binance_pair": "RENDERUSDT",
+      "estado_oos": "VALIDADA (Robusta \u2014 Risk Filter v2)",
+      "direction": "Solo SHORTS",
+      "ema_fast": 9,
+      "ema_mid": 21,
+      "ema_slow": 55,
+      "sl_multiplier": 1.5,
+      "tp_multiplier": 3.5,
+      "timeout_bars_h4": 20,
+      "is_pf": 1.66,
+      "is_trades": 58,
+      "oos_wr": 54.2,
+      "oos_pf": 1.53,
+      "oos_pnl_r": 5.49,
+      "oos_max_dd_r": 3.06,
+      "oos_max_streak": 3,
+      "oos_calmar": 1.79,
+      "oos_trades": 24,
+      "historia_empalmada": true
+    }
+  ],
+  "status": "ACTIVE"
+}

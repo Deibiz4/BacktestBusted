@@ -1,0 +1,60 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Market Regime Detection Strategy (H4)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE CONMUTACIÓN DE RÉGIMEN
+// ============================================================================
+
+bool filter_valid_pairs = input.bool(false, "Solo operar pares validados")
+float sl_m = input.float(1.5, "Multiplicador SL (ATR)")
+float tp_m = input.float(2.5, "Multiplicador TP (ATR)")
+int max_bars = input.int(24, "Timeout Máximo (Barras H4)")
+
+string sym = syminfo.ticker
+bool is_valid_pair = (sym == "DOGE" or sym == "DOGEUSDT" or sym == "DOGE=X" or sym == "FX:DOGE" or syminfo.basecurrency == "DOGE" or sym == "NEAR" or sym == "NEARUSDT" or sym == "NEAR=X" or sym == "FX:NEAR" or syminfo.basecurrency == "NEAR" or sym == "APT" or sym == "APTUSDT" or sym == "APT=X" or sym == "FX:APT" or syminfo.basecurrency == "APT" or sym == "MANA" or sym == "MANAUSDT" or sym == "MANA=X" or sym == "FX:MANA" or syminfo.basecurrency == "MANA" or sym == "THETA" or sym == "THETAUSDT" or sym == "THETA=X" or sym == "FX:THETA" or syminfo.basecurrency == "THETA" or sym == "ALGO" or sym == "ALGOUSDT" or sym == "ALGO=X" or sym == "FX:ALGO" or syminfo.basecurrency == "ALGO" or sym == "POL" or sym == "POLUSDT" or sym == "POL=X" or sym == "FX:POL" or syminfo.basecurrency == "POL")
+bool can_trade = not filter_valid_pairs or is_valid_pair
+
+ema50 = ta.ema(close, 50)
+ema200 = ta.ema(close, 200)
+atr_v = ta.atr(14)
+r_vol = atr_v / close
+vol_med = ta.median(r_vol, 100)
+
+// Bandas de Bollinger
+[sma20, upper_bb, lower_bb] = ta.bb(close, 20, 2.0)
+
+is_trend_bull = (ema50 > ema200) and (r_vol <= vol_med * 1.5)
+is_trend_bear = (ema50 < ema200) and (r_vol <= vol_med * 1.5)
+is_chop = (r_vol > vol_med * 1.5)
+
+trend_bull = is_trend_bull and (low <= ema50) and (close > ema50) and (close > close[1])
+trend_bear = is_trend_bear and (high >= ema50) and (close < ema50) and (close < close[1])
+
+chop_bull = is_chop and (low <= lower_bb) and (close > lower_bb) and (close > close[1])
+chop_bear = is_chop and (high >= upper_bb) and (close < upper_bb) and (close < close[1])
+
+long_sig = trend_bull or chop_bull
+short_sig = trend_bear or chop_bear
+
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+if can_trade and strategy.position_size == 0 and valid_sl
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + tp_m * atr_v)
+
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - tp_m * atr_v)
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 24b")
+
+plot(ema50, "EMA 50", color=color.blue)
+plot(ema200, "EMA 200", color=color.orange)
+plot(upper_bb, "Upper BB (Chop)", color=color.red)
+plot(lower_bb, "Lower BB (Chop)", color=color.green)

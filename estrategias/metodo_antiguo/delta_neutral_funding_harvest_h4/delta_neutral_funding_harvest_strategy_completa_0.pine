@@ -1,0 +1,7 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+// Delta Neutral Funding Harvest es una posicion delta-neutral (short perp + long spot sintetico) sin
+// direccion de precio -- no representable como estrategia de un unico simbolo en Pine Script standalone.
+// Ver script de auditoria Python para la logica exacta (media rodante de funding rate + cosecha).
+indicator("Delta Neutral Funding Harvest - Referencia", overlay=false)
+plot(0)

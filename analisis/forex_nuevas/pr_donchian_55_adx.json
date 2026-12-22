@@ -1,0 +1,83 @@
+{
+ "clave": "pr_donchian_55_adx",
+ "estrategia": "Probador: Donchian 55 con filtro ADX",
+ "pares_elegidos": {
+  "XAUUSD": "1D a=20"
+ },
+ "n_pares": 1,
+ "tramos": {
+  "train": {
+   "n": 34,
+   "r": 2.28,
+   "r_op": 0.0672,
+   "wr": 32.4,
+   "pf": 1.12,
+   "dd": 7.15,
+   "racha": 5,
+   "calmar": 0.32,
+   "azar_r_op": 0.4561,
+   "gana_al_azar": 1
+  },
+  "val": {
+   "n": 3,
+   "r": 23.78,
+   "r_op": 7.9259,
+   "wr": 66.7,
+   "pf": 24.58,
+   "dd": 0.0,
+   "racha": 1,
+   "calmar": null,
+   "azar_r_op": 5.9963,
+   "gana_al_azar": 17
+  },
+  "test": {
+   "n": 2,
+   "r": 0.55,
+   "r_op": 0.2744,
+   "wr": 100.0,
+   "pf": null,
+   "dd": 0.0,
+   "racha": 0,
+   "calmar": null,
+   "azar_r_op": 0.2307,
+   "gana_al_azar": 11
+  }
+ },
+ "segunda_test_r": 0.55,
+ "anios_train_positivos": "4/9",
+ "aprobada": false,
+ "por_par": {
+  "XAUUSD": {
+   "train": {
+    "n": 34,
+    "r": 2.28,
+    "r_op": 0.0672,
+    "wr": 32.4,
+    "pf": 1.12,
+    "dd": 7.15,
+    "racha": 5,
+    "calmar": 0.32
+   },
+   "val": {
+    "n": 3,
+    "r": 23.78,
+    "r_op": 7.9259,
+    "wr": 66.7,
+    "pf": 24.58,
+    "dd": 0.0,
+    "racha": 1,
+    "calmar": null
+   },
+   "test": {
+    "n": 2,
+    "r": 0.55,
+    "r_op": 0.2744,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  }
+ }
+}

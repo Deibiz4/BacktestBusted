@@ -1,0 +1,60 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("USDJPY — DEMA + Supertrend Strategy (H4)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE PARÁMETROS Y MONEDAS VALIDADAS (RISK FILTER V2.1)
+// ============================================================================
+
+string sym = syminfo.ticker
+bool is_valid_pair = (sym == "USDJPY" or sym == "USDJPY=X" or sym == "FX:USDJPY" or syminfo.basecurrency == "USD" and syminfo.currency == "JPY")
+
+// Parámetros Validados USDJPY
+var int dema_fast = 5
+var int dema_slow = 15
+var int st_period = 10
+var float st_mult = 3.0
+var float sl_m = 1.5
+var float tp_m = 2.5
+var int max_bars = 40
+
+// Cálculo DEMA
+f_dema(src, len) =>
+    ema1 = ta.ema(src, len)
+    ema2 = ta.ema(ema1, len)
+    2 * ema1 - ema2
+
+dema5 = f_dema(close, dema_fast)
+dema15 = f_dema(close, dema_slow)
+
+[supertrend, direction] = ta.supertrend(st_mult, st_period)
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+// Condiciones de Entrada
+cross_up = ta.crossover(dema5, dema15) and (direction < 0)
+cross_dn = ta.crossunder(dema5, dema15) and (direction > 0)
+
+// Filtro Viernes (dayofweek 6 en Pine es viernes)
+not_friday = (dayofweek != dayofweek.friday)
+
+if valid_sl and is_valid_pair and not_friday
+    if cross_up
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if cross_dn
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+// Cierre por cambio de Supertrend o Timeout
+if strategy.position_size > 0 and direction > 0
+    strategy.close("Long", comment="ST Reversal")
+if strategy.position_size < 0 and direction < 0
+    strategy.close("Short", comment="ST Reversal")
+
+plot(dema5, "DEMA 5", color=color.blue)
+plot(dema15, "DEMA 15", color=color.orange)
+plot(direction < 0 ? supertrend : na, "Supertrend Bull", color=color.green, style=plot.style_linebr)
+plot(direction > 0 ? supertrend : na, "Supertrend Bear", color=color.red, style=plot.style_linebr)

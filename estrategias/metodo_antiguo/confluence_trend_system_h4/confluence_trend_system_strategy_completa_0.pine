@@ -1,0 +1,51 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Confluence Trend System - D1 Bias + H4 Ichimoku + Pullback EMA20", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+var float sl_m = 2.0
+var float tp_m = 3.0
+var int max_bars = 20
+
+[ema50_d1, ema200_d1] = request.security(syminfo.tickerid, "D", [ta.ema(close, 50), ta.ema(close, 200)])
+bias = ema50_d1 > ema200_d1 ? 1 : (ema50_d1 < ema200_d1 ? -1 : 0)
+
+tenkan_p = 9
+kijun_p = 26
+senkou_b_p = 52
+disp = 26
+tenkan = (ta.highest(high, tenkan_p) + ta.lowest(low, tenkan_p)) / 2
+kijun = (ta.highest(high, kijun_p) + ta.lowest(low, kijun_p)) / 2
+senkou_a = ((tenkan + kijun) / 2)[disp]
+senkou_b = ((ta.highest(high, senkou_b_p) + ta.lowest(low, senkou_b_p)) / 2)[disp]
+cloud_top = math.max(senkou_a, senkou_b)
+cloud_bot = math.min(senkou_a, senkou_b)
+
+ema20 = ta.ema(close, 20)
+trend_up_h4 = (close > cloud_top) and (tenkan > kijun)
+trend_dn_h4 = (close < cloud_bot) and (tenkan < kijun)
+pullback_bull = (low[1] <= ema20[1]) and (close > ema20)
+pullback_bear = (high[1] >= ema20[1]) and (close < ema20)
+
+long_sig = (bias == 1) and trend_up_h4 and pullback_bull
+short_sig = (bias == -1) and trend_dn_h4 and pullback_bear
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+if valid_sl
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + (tp_m * atr_v))
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - (tp_m * atr_v))
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout")
+
+plot(cloud_top, "Cloud Top", color=color.green)
+plot(cloud_bot, "Cloud Bot", color=color.red)
+plot(ema20, "EMA20", color=color.blue)

@@ -1,0 +1,23 @@
+nombre: DaviddTech 1 · Trendilo
+descripcion: 'Tuit de @DaviddTech (3-nov-2026), n.º 1 «Trendhoo» (MNT 37m, dice +352 %): Trendilo con las bandas RMS como
+  gatillo. Reglas reconstruidas con el Trendilo público: sus scripts son de pago. Stop ATR y objetivo fijo en R.'
+marco:
+- 1H
+- 4H
+lados: ambos
+largos:
+  entrada: trendilo(n) cruza_arriba 0.5
+cortos:
+  entrada: trendilo(n) cruza_abajo -0.5
+stop: 1.5 * atr(14)
+objetivo_r: obj
+calentamiento: 300
+variables:
+  n:
+  - 30
+  - 50
+  - 70
+  obj:
+  - 1.5
+  - 2
+  - 3

@@ -1,0 +1,64 @@
+{
+ "strategy_name": "Prop: Keltner 2 ATR en oro y plata (4H) — forex",
+ "timeframe": "FX4H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "sl": 1.5,
+  "tp": 3.0,
+  "velas": 50
+ },
+ "configuracion_elegida": "FX4H SL1.5/TP3.0",
+ "resultados": {
+  "train": {
+   "n": 1566,
+   "r": 70.85,
+   "r_op": 0.0452,
+   "wr": 37.2,
+   "pf": 1.07,
+   "dd": 39.8,
+   "racha": 15,
+   "calmar": 1.78,
+   "azar_r_op": -0.0366,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 105,
+   "r": 4.72,
+   "r_op": 0.045,
+   "wr": 37.1,
+   "pf": 1.07,
+   "dd": 13.57,
+   "racha": 9,
+   "calmar": 0.35,
+   "azar_r_op": 0.0661,
+   "gana_al_azar": 8
+  },
+  "test": {
+   "n": 95,
+   "r": 32.04,
+   "r_op": 0.3372,
+   "wr": 47.4,
+   "pf": 1.62,
+   "dd": 14.97,
+   "racha": 10,
+   "calmar": 2.14,
+   "azar_r_op": 0.0653,
+   "gana_al_azar": 18
+  }
+ },
+ "vecinos_test_positivos_pct": 100,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "XAGUSD",
+   "estado_oos": "DESCARTADA (Falso Positivo IS / Sobreajuste Inverso)"
+  },
+  {
+   "symbol": "XAUUSD",
+   "estado_oos": "VALIDADA (Robusta — Risk Filter v2.1)"
+  }
+ ]
+}

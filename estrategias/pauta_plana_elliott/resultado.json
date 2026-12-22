@@ -1,0 +1,134 @@
+{
+ "cripto 4H": {
+  "elegido": "4H k2 sin obj3 largos",
+  "tramos": {
+   "train": {
+    "n": 1861,
+    "r": 218.73,
+    "r_op": 0.1175,
+    "wr": 35.3,
+    "pf": 1.18,
+    "dd": 65.11,
+    "racha": 22,
+    "calmar": 3.36,
+    "azar_r_op": 0.027,
+    "gana_al_azar": 20
+   },
+   "val": {
+    "n": 291,
+    "r": 27.53,
+    "r_op": 0.0946,
+    "wr": 34.7,
+    "pf": 1.14,
+    "dd": 37.21,
+    "racha": 15,
+    "calmar": 0.74,
+    "azar_r_op": 0.0457,
+    "gana_al_azar": 16
+   },
+   "test": {
+    "n": 362,
+    "r": -73.15,
+    "r_op": -0.2021,
+    "wr": 24.0,
+    "pf": 0.73,
+    "dd": 99.62,
+    "racha": 24,
+    "calmar": -0.73,
+    "azar_r_op": -0.0907,
+    "gana_al_azar": 3
+   }
+  },
+  "vecinos_test_positivos_pct": 39,
+  "anios_train_positivos": "6/8",
+  "aprobada": false
+ },
+ "cripto 1D": {
+  "elegido": "1D k2 sin obj3 largos",
+  "tramos": {
+   "train": {
+    "n": 293,
+    "r": 106.03,
+    "r_op": 0.3619,
+    "wr": 38.6,
+    "pf": 1.59,
+    "dd": 20.32,
+    "racha": 15,
+    "calmar": 5.22,
+    "azar_r_op": 0.1616,
+    "gana_al_azar": 20
+   },
+   "val": {
+    "n": 56,
+    "r": -0.11,
+    "r_op": -0.0019,
+    "wr": 30.4,
+    "pf": 1.0,
+    "dd": 22.64,
+    "racha": 22,
+    "calmar": -0.0,
+    "azar_r_op": 0.0794,
+    "gana_al_azar": 7
+   },
+   "test": {
+    "n": 63,
+    "r": 1.15,
+    "r_op": 0.0183,
+    "wr": 31.7,
+    "pf": 1.03,
+    "dd": 22.54,
+    "racha": 11,
+    "calmar": 0.05,
+    "azar_r_op": -0.1374,
+    "gana_al_azar": 17
+   }
+  },
+  "vecinos_test_positivos_pct": 57,
+  "anios_train_positivos": "7/8",
+  "aprobada": false
+ },
+ "acciones 1D": {
+  "elegido": "ACC k2 sin obj2 largos",
+  "tramos": {
+   "train": {
+    "n": 754,
+    "r": 140.99,
+    "r_op": 0.187,
+    "wr": 43.6,
+    "pf": 1.33,
+    "dd": 33.4,
+    "racha": 15,
+    "calmar": 4.22,
+    "azar_r_op": 0.188,
+    "gana_al_azar": 9
+   },
+   "val": {
+    "n": 267,
+    "r": 68.55,
+    "r_op": 0.2567,
+    "wr": 45.3,
+    "pf": 1.46,
+    "dd": 18.59,
+    "racha": 17,
+    "calmar": 3.69,
+    "azar_r_op": 0.2078,
+    "gana_al_azar": 18
+   },
+   "test": {
+    "n": 297,
+    "r": 21.78,
+    "r_op": 0.0733,
+    "wr": 39.4,
+    "pf": 1.12,
+    "dd": 35.0,
+    "racha": 18,
+    "calmar": 0.62,
+    "azar_r_op": 0.1425,
+    "gana_al_azar": 5
+   }
+  },
+  "vecinos_test_positivos_pct": 87,
+  "anios_train_positivos": "13/17",
+  "aprobada": false
+ }
+}

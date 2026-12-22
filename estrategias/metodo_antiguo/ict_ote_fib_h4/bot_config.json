@@ -1,0 +1,12 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+ "strategy_name": "ICT_OTE_Fib_H4",
+ "timeframe": "4h",
+ "status": "EN_ESPERA_RETEST",
+ "audit_version": "v2_1_double_gate_honest",
+ "coins": [
+  "BTC",
+  "OP"
+ ],
+ "status_nota": "6-oct-2026: Validada solo con el metodo antiguo (moneda a moneda, agosto). Sin señales hasta el retest honesto (bateria 1H / 4H, oct-2026)."
+}

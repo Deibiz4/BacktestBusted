@@ -1,0 +1,13 @@
+
+================================================================================================
+SuperTrend NORMAL (factor fijo, ATR 10) 4H: elegido en entrenamiento -> fijo f2.0 ambos
+   train n= 2296 R=  +477.4 R/op=+0.208 WR=36.2% PF=1.46 DD=48.19R | azar +0.054 (gana 20/20)
+   val   n=  380 R=   +50.8 R/op=+0.134 WR=38.2% PF=1.31 DD=19.5R | azar -0.017 (gana 20/20)
+   test  n=  388 R=   +11.3 R/op=+0.029 WR=29.1% PF=1.06 DD=37.73R | azar -0.006 (gana 16/20)
+   rejilla positiva en test: 45 % | años de entrenamiento positivos: 8/8  =>  NO APROBADA
+
+SuperTrend AI 4H aprobada, R por año: {2017: {'size': 19, 'sum': 7.2}, 2018: {'size': 158, 'sum': -3.2}, 2019: {'size': 177, 'sum': 51.6}, 2020: {'size': 209, 'sum': 80.9}, 2021: {'size': 228, 'sum': 232.7}, 2022: {'size': 286, 'sum': -78.8}, 2023: {'size': 234, 'sum': 180.3}, 2024: {'size': 253, 'sum': 16.9}, 2025: {'size': 290, 'sum': -35.7}, 2026: {'size': 198, 'sum': 69.3}}
+   variante con cortos, train: largos +274.1 R (1058) | cortos -3.3 R (1048)
+   variante con cortos, val: largos +42.6 R (186) | cortos -17.9 R (179)
+   variante con cortos, test: largos +19.2 R (176) | cortos -8.2 R (182)
+   monedas que más aportan: {'SNX': -12.8, 'HBAR': -11.4, 'XRP': -11.3, 'BNB': 74.4, 'DOGE': 80.3, 'BTC': 117.8}

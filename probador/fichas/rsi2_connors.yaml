@@ -1,0 +1,21 @@
+nombre: RSI(2) de Connors
+descripcion: Reversión a la media de Larry Connors. Réplica de la batería de octubre (estrategias/rsi2_connors).
+marco: [1D, 4H]
+lados: [largos, ambos]
+largos:
+  entrada:
+    - rsi(2) < u
+    - cierre > media(200)
+  salida: cierre > media(5)
+  prioridad: -rsi(2)
+cortos:
+  entrada:
+    - rsi(2) > 100 - u
+    - cierre < media(200)
+  salida: cierre < media(5)
+  prioridad: rsi(2) - 100
+stop: 3 * atr(14)
+velas: 20
+calentamiento: 0
+variables:
+  u: [5, 10]

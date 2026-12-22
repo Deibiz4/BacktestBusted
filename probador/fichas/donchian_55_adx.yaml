@@ -1,0 +1,19 @@
+nombre: Donchian 55 con filtro ADX
+descripcion: Sistema tortuga con filtro de régimen. Réplica de la batería de octubre (estrategias/donchian_adx) para comprobar
+  que el probador da lo mismo.
+marco: 1D
+lados: ambos
+largos:
+  entrada: cierre > mas_alto(55)[1] y adx(14) > a
+  salida: cierre < mas_bajo(20)[1]
+cortos:
+  entrada: cierre < mas_bajo(55)[1] y adx(14) > a
+  salida: cierre > mas_alto(20)[1]
+stop: 2 * atr(14)
+prioridad: adx(14)
+calentamiento: 0
+variables:
+  a:
+  - 20
+  - 25
+  - 30

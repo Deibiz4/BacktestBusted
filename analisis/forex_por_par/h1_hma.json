@@ -1,0 +1,116 @@
+{
+ "clave": "h1_hma",
+ "estrategia": "Cruce de HMA 16/48 (1H)",
+ "pares_elegidos": {
+  "GBPJPY": "1H SL2.0/TP4.0",
+  "EURJPY": "1H SL2.0/TP6.0"
+ },
+ "n_pares": 2,
+ "tramos": {
+  "train": {
+   "n": 3567,
+   "r": 167.78,
+   "r_op": 0.047,
+   "wr": 36.2,
+   "pf": 1.07,
+   "dd": 69.24,
+   "racha": 15,
+   "calmar": 2.42,
+   "azar_r_op": -0.0154,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 415,
+   "r": -58.51,
+   "r_op": -0.141,
+   "wr": 30.6,
+   "pf": 0.8,
+   "dd": 77.85,
+   "racha": 16,
+   "calmar": -0.75,
+   "azar_r_op": -0.0758,
+   "gana_al_azar": 6
+  },
+  "test": {
+   "n": 376,
+   "r": -26.63,
+   "r_op": -0.0708,
+   "wr": 33.0,
+   "pf": 0.89,
+   "dd": 50.07,
+   "racha": 20,
+   "calmar": -0.53,
+   "azar_r_op": -0.0923,
+   "gana_al_azar": 12
+  }
+ },
+ "segunda_test_r": -19.76,
+ "anios_train_positivos": "8/9",
+ "aprobada": false,
+ "por_par": {
+  "GBPJPY": {
+   "train": {
+    "n": 1887,
+    "r": 58.86,
+    "r_op": 0.0312,
+    "wr": 37.2,
+    "pf": 1.05,
+    "dd": 32.25,
+    "racha": 13,
+    "calmar": 1.82
+   },
+   "val": {
+    "n": 218,
+    "r": -31.65,
+    "r_op": -0.1452,
+    "wr": 33.5,
+    "pf": 0.79,
+    "dd": 47.14,
+    "racha": 17,
+    "calmar": -0.67
+   },
+   "test": {
+    "n": 191,
+    "r": -11.79,
+    "r_op": -0.0617,
+    "wr": 34.0,
+    "pf": 0.9,
+    "dd": 27.44,
+    "racha": 12,
+    "calmar": -0.43
+   }
+  },
+  "EURJPY": {
+   "train": {
+    "n": 1680,
+    "r": 108.93,
+    "r_op": 0.0648,
+    "wr": 35.0,
+    "pf": 1.1,
+    "dd": 41.41,
+    "racha": 12,
+    "calmar": 2.63
+   },
+   "val": {
+    "n": 197,
+    "r": -26.86,
+    "r_op": -0.1363,
+    "wr": 27.4,
+    "pf": 0.81,
+    "dd": 36.53,
+    "racha": 14,
+    "calmar": -0.74
+   },
+   "test": {
+    "n": 185,
+    "r": -14.84,
+    "r_op": -0.0802,
+    "wr": 31.9,
+    "pf": 0.88,
+    "dd": 27.4,
+    "racha": 14,
+    "calmar": -0.54
+   }
+  }
+ }
+}

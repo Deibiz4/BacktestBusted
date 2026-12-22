@@ -1,0 +1,49 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy_name": "MACD_Histograma_Momentum_H1",
+  "timeframe": "1h",
+  "indicators": {
+    "macd": "EMA12(close) - EMA26(close) = macd_line; signal_line = EMA9(macd_line); hist = macd_line - signal_line",
+    "atr": "ATR(14) RMA/Wilder (tr.ewm(alpha=1/14, adjust=False).mean())",
+    "trend_filter": "EMA(200) opcional por moneda (use_trend), alineado a favor de tendencia",
+    "entry_signal": "signal_mode='zero_cross': hist cruza sobre/bajo 0 (== cruce macd_line/signal_line). signal_mode='ma_cross': hist cruza sobre/bajo su SMA(hist_ma_len). En ambos casos, filtro de l\u00ednea cero OBLIGATORIO: LONG solo si macd_line>0, SHORT solo si macd_line<0. Entrada al open de la barra siguiente al cierre de la se\u00f1al."
+  },
+  "scan_interval_minutes": 60,
+  "commission_rate_side": 0.0008,
+  "audit_version": "v2_risk_filter_2026-08-27",
+  "metodologia": "Selecci\u00f3n de par\u00e1metros por moneda SOLO con m\u00e9tricas IS (hist\u00f3rico previo a los \u00faltimos 365 d\u00edas); OOS es prueba ciega genuina nunca vista por el optimizador. Filtro de Riesgo Institucional v2: N_OOS>=20, N_IS>=30, WR_OOS>=38%, MaxDD_OOS<=8R, MaxStreak_OOS<=6, Calmar_OOS>=1.5, PF_OOS>=1.10, PnL_OOS>0.",
+  "nota_notion": "FAIL: MACD hist cross + zero line filter H1. BTC OOS N=133 WR=41.4% PF=1.18. Mejor de los tecnicos crypto pero no llega a 1.4 (umbral antiguo, distinto al PF_OOS>=1.10 de este repo).",
+  "total_monedas": 35,
+  "monedas_validadas_riskfilter": 1,
+  "monedas_breakeven": 1,
+  "monedas_muestra_insuficiente": 0,
+  "monedas_descartadas_riskfilter": 33,
+  "total_pnl_oos_validadas_r": 18.47,
+  "wr_medio_oos_validadas": 48.0,
+  "max_dd_medio_oos_validadas_r": 6.78,
+  "calmar_medio_oos_validadas": 2.72,
+  "coins": [
+    {
+      "symbol": "SUI",
+      "binance_pair": "SUIUSDT",
+      "estado_oos": "VALIDADA (Robusta \u2014 Risk Filter v2)",
+      "direction": "Solo SHORTS",
+      "signal_mode": "ma_cross",
+      "hist_ma_len": 5,
+      "use_trend": false,
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 3.5,
+      "timeout_bars_h1": 0,
+      "is_pf": 1.15,
+      "is_trades": 307,
+      "oos_wr": 48.0,
+      "oos_pf": 1.23,
+      "oos_pnl_r": 18.47,
+      "oos_max_dd_r": 6.78,
+      "oos_max_streak": 5,
+      "oos_calmar": 2.72,
+      "oos_trades": 150
+    }
+  ],
+  "status": "ACTIVE"
+}

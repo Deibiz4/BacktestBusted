@@ -1,0 +1,29 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "MACD_SMC_ORDER_BLOCKS",
+  "timeframe": "1h",
+  "status": "ACTIVE",
+  "coins": [
+    {
+      "symbol": "MANA",
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 5.0,
+      "timeout_bars": 30,
+      "direction": "Ambos (Longs + Shorts)"
+    },
+    {
+      "symbol": "DYDX",
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 5.0,
+      "timeout_bars": 15,
+      "direction": "Ambos (Longs + Shorts)"
+    },
+    {
+      "symbol": "ALGO",
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 5.0,
+      "timeout_bars": 30,
+      "direction": "Ambos (Longs + Shorts)"
+    }
+  ]
+}

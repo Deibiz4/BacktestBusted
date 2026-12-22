@@ -1,0 +1,128 @@
+// ============================================================================
+// Perp vs Spot Premium (Mark Price Divergence) — Estrategia H1 Risk v2
+// ============================================================================
+// premium = (close_perp - close_spot) / close_spot. Bandas = SMA(premium,ma_len)
+// ± k*STD(premium,ma_len). LONG: premium toca/cruza por debajo de la banda
+// inferior y CIERRA de vuelta por encima (reversión del basis confirmada al
+// cierre) -- premium anormalmente negativo, se apuesta a que el perp suba
+// relativo al spot. SHORT: simétrico en la banda superior. Entrada al open de
+// la barra siguiente al cierre de la señal (sin lookahead). Aplicar este script
+// sobre el gráfico del contrato PERPETUO (p.ej. BINANCE:BTCUSDT.P), NUNCA sobre
+// el gráfico Spot -- así "close" es el precio del perp y request.security trae
+// el Spot de referencia.
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Perp vs Spot Premium [Auto Activos H1 — Risk v2]", overlay = false,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_ma_len    = input.int(20, "Ventana Banda Premium (barras H1)", minval = 10, maxval = 100, group = GRP_MAN)
+manual_k_band    = input.float(2.0, "Multiplicador Banda (xSTD Premium)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_use_trend = input.bool(false, "Filtro de Tendencia EMA200 (Precio)", group = GRP_MAN)
+manual_sl_mult   = input.float(2.0, "Multiplicador SL (xATR14)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_tp_mult   = input.float(3.0, "Multiplicador TP (xATR14)", minval = 1.0, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_b = input.int(0, "Timeout en Barras H1 (0 = Sin Timeout)", minval = 0, maxval = 100, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+// ── DETECCIÓN EXACTA DE ACTIVO (Sin fragilidad de substrings) ─────────────────
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+float sl_m    = manual_sl_mult
+float tp_m    = manual_tp_mult
+int   to_b    = manual_timeout_b
+int   ma_l    = manual_ma_len
+float k_b     = manual_k_band
+bool  use_tr  = manual_use_trend
+string d_m    = manual_dir_mode
+
+sym_key = use_auto_profile ? syminfo.basecurrency : "__MANUAL__"
+
+switch sym_key
+    => na  // sin perfil auto para este activo -> quedan los valores manuales
+
+// ── PREMIUM: perp (close de este gráfico) vs Spot vía request.security ──────
+// LIMITACIÓN DOCUMENTADA: el backtest de Python usa el premium OFICIAL de
+// Binance (fapi/v1/premiumIndexKlines -- mark price vs index price, y el index
+// price es un promedio ponderado MULTI-EXCHANGE, no solo Binance Spot). Este
+// Pine aproxima el premium con la diferencia simple entre el close del perp de
+// este gráfico y el close del par Spot de BINANCE únicamente -- altamente
+// correlacionado con el premium oficial pero NO idéntico. Tratar como orientativo.
+spot_ticker = "BINANCE:" + syminfo.basecurrency + "USDT"
+spot_close  = request.security(spot_ticker, timeframe.period, close, ignore_invalid_symbol = true)
+premium     = (not na(spot_close)) and spot_close != 0 ? (close - spot_close) / spot_close : na
+
+atr_14 = ta.atr(14)
+ema_200 = ta.ema(close, 200)
+
+prem_mean = ta.sma(premium, ma_l)
+prem_std  = ta.stdev(premium, ma_l)
+upper = prem_mean + k_b * prem_std
+lower = prem_mean - k_b * prem_std
+
+plot(premium, "Premium (Perp vs Spot Binance)", color = color.aqua)
+plot(upper, "Banda Superior", color = color.red)
+plot(lower, "Banda Inferior", color = color.green)
+
+valid_band = not na(upper) and not na(lower)
+
+// NOTA: en Pine, `premium` (derivado de request.security) es una única serie de
+// "close" -- no existe un premium_high/premium_low real por vela como el que sí
+// tiene el backtest de Python (premiumIndexKlines, OHLC real del premium index).
+// Se aproxima "toca la banda y cierra de vuelta dentro" comparando el premium de
+// la barra anterior contra la barra actual en vez del rango intrabar real.
+bullish_touch = valid_band and premium[1] <= lower[1] and premium > lower
+bearish_touch = valid_band and premium[1] >= upper[1] and premium < upper
+
+bullish_ok = bullish_touch and (not use_tr or close >= ema_200)
+bearish_ok = bearish_touch and (not use_tr or close <= ema_200)
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+long_sig  = allow_l and bullish_ok[1] and (strategy.position_size == 0)  // señal cerrada en la barra anterior, entrada en open actual
+short_sig = allow_s and bearish_ok[1] and (strategy.position_size == 0)
+
+// ── DOBLE GUARDA DE STOP LOSS (Inferior > 0 y Superior <= 25% Precio) ────────
+sl_dist  = sl_m * atr_14
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+
+var float entry_atr = na
+
+if long_sig and valid_sl
+    entry_atr := atr_14
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("Premium_Long", strategy.long, qty = qty_l)
+
+if short_sig and valid_sl
+    entry_atr := atr_14
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("Premium_Short", strategy.short, qty = qty_s)
+
+// ── GESTIÓN DE SALIDA ANCLADA AL PRECIO REAL DE EJECUCIÓN ────────────────────
+if strategy.position_size > 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Long", "Premium_Long", limit = avg_p + (tp_m * eff_atr), stop = avg_p - (sl_m * eff_atr))
+
+if strategy.position_size < 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Short", "Premium_Short", limit = avg_p - (tp_m * eff_atr), stop = avg_p + (sl_m * eff_atr))
+
+if to_b > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_b)
+        strategy.close_all(comment = "TIMEOUT")

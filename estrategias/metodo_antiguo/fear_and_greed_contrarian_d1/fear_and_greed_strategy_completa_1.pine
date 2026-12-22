@@ -1,0 +1,67 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Fear & Greed Index Contrarian Strategy (D1) [1 Validada]", overlay=true, calc_on_every_tick=true, process_orders_on_close=true)
+
+// ============================================================================
+// ESTRATEGIA CUANTITATIVA: FEAR & GREED CONTRARIAN (D1)
+// Moneda Validada (Risk Filter v2): HYPE
+// ============================================================================
+
+string sym = syminfo.basecurrency
+
+var float t_fear  = 30.0
+var float t_greed = 70.0
+var float sl_m    = 1.5
+var float tp_m    = 2.5
+var int to_days   = 5
+var string d_mode = "Ambos (Longs + Shorts)"
+
+if sym == "HYPE"
+    t_fear  := 30.0
+    t_greed := 70.0
+    sl_m    := 1.5
+    tp_m    := 2.5
+    to_days := 5
+    d_mode  := "Ambos (Longs + Shorts)"
+
+// Proxy de sentimiento de mercado (RSI D1 de Bitcoin como indicador proxy de Fear&Greed en TradingView)
+close_btc = request.security("BINANCE:BTCUSDT", "D", close)
+rsi_btc   = ta.rsi(close_btc, 14)
+
+bool is_fear  = rsi_btc <= 35.0
+bool is_greed = rsi_btc >= 65.0
+
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+allow_l = (d_mode == "Solo LONGS" or d_mode == "Ambos (Longs + Shorts)")
+allow_s = (d_mode == "Solo SHORTS" or d_mode == "Ambos (Longs + Shorts)")
+
+long_sig  = is_fear  and allow_l and (strategy.position_size == 0) and valid_sl
+short_sig = is_greed and allow_s and (strategy.position_size == 0) and valid_sl
+
+var float entry_atr = na
+
+if long_sig
+    entry_atr := atr_v
+    strategy.entry("Long", strategy.long)
+
+if short_sig
+    entry_atr := atr_v
+    strategy.entry("Short", strategy.short)
+
+if strategy.position_size > 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_v : entry_atr
+    strategy.exit("Exit_Long", "Long", limit = avg_p + tp_m * eff_atr, stop = avg_p - sl_m * eff_atr)
+
+if strategy.position_size < 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_v : entry_atr
+    strategy.exit("Exit_Short", "Short", limit = avg_p - tp_m * eff_atr, stop = avg_p + sl_m * eff_atr)
+
+if to_days > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_days)
+        strategy.close_all(comment = "TIMEOUT")

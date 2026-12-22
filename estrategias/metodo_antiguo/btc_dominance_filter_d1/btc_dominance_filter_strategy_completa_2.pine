@@ -1,0 +1,79 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("BTC Dominance as Alt Season Filter Strategy (D1) [2 Validadas]", overlay=true, calc_on_every_tick=true, process_orders_on_close=true)
+
+// ============================================================================
+// ESTRATEGIA CUANTITATIVA: BTC DOMINANCE FILTER (D1)
+// Monedas Validadas (Risk Filter v2): AVAX, HYPE
+// ============================================================================
+
+string sym = syminfo.basecurrency
+
+var float sl_m = 2.5
+var float tp_m = 3.5
+var int to_days = 5
+var string d_mode = "Ambos (Longs + Shorts)"
+
+if sym == "AVAX"
+    sl_m    := 2.5
+    tp_m    := 3.5
+    to_days := 5
+    d_mode  := "Ambos (Longs + Shorts)"
+else if sym == "HYPE"
+    sl_m    := 1.5
+    tp_m    := 3.5
+    to_days := 5
+    d_mode  := "Ambos (Longs + Shorts)"
+
+// Proxy de Bitcoin Dominance en TradingView
+close_btc = request.security("BINANCE:BTCUSDT", "D", close)
+close_eth = request.security("BINANCE:ETHUSDT", "D", close)
+close_sol = request.security("BINANCE:SOLUSDT", "D", close)
+close_bnb = request.security("BINANCE:BNBUSDT", "D", close)
+
+float alt_avg = (close_eth / 2000.0 + close_sol / 100.0 + close_bnb / 300.0) / 3.0
+float dom_proxy = (close_btc / 40000.0) / alt_avg
+
+float dom_sma5  = ta.sma(dom_proxy, 5)
+float dom_sma20 = ta.sma(dom_proxy, 20)
+
+bool dom_falling = dom_sma5 < dom_sma20
+bool dom_rising  = dom_sma5 > dom_sma20
+
+ema50 = ta.ema(close, 50)
+atr_v = ta.atr(14)
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+allow_l = (d_mode == "Solo LONGS" or d_mode == "Ambos (Longs + Shorts)")
+allow_s = (d_mode == "Solo SHORTS" or d_mode == "Ambos (Longs + Shorts)")
+
+// En Altcoins: dom_falling (Alt Season) + close > ema50 -> LONG
+// dom_rising (Fuga a BTC) + close < ema50 -> SHORT
+long_sig  = dom_falling and (close > ema50) and allow_l and (strategy.position_size == 0) and valid_sl
+short_sig = dom_rising  and (close < ema50) and allow_s and (strategy.position_size == 0) and valid_sl
+
+var float entry_atr = na
+
+if long_sig
+    entry_atr := atr_v
+    strategy.entry("Long", strategy.long)
+
+if short_sig
+    entry_atr := atr_v
+    strategy.entry("Short", strategy.short)
+
+if strategy.position_size > 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_v : entry_atr
+    strategy.exit("Exit_Long", "Long", limit = avg_p + tp_m * eff_atr, stop = avg_p - sl_m * eff_atr)
+
+if strategy.position_size < 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_v : entry_atr
+    strategy.exit("Exit_Short", "Short", limit = avg_p - tp_m * eff_atr, stop = avg_p + sl_m * eff_atr)
+
+if to_days > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_days)
+        strategy.close_all(comment = "TIMEOUT")

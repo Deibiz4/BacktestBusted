@@ -1,0 +1,127 @@
+// ============================================================================
+// CCI + EMA Momentum — Estrategia H4 con Perfiles de Riesgo v2 (36 Activos)
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("CCI + EMA [Auto 36 Activos H4 — Risk v2]", overlay = true,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_cci_len   = input.int(40, "Periodo CCI", minval = 5, maxval = 100, group = GRP_MAN)
+manual_cci_t     = input.float(150.0, "Umbral CCI (+-)", minval = 50.0, maxval = 300.0, group = GRP_MAN)
+manual_ema_len   = input.int(100, "Periodo EMA (0 = Sin EMA)", minval = 0, maxval = 300, group = GRP_MAN)
+manual_sl_mult   = input.float(2.5, "Multiplicador SL (xATR14)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_tp_mult   = input.float(3.0, "Multiplicador TP (xATR14)", minval = 1.0, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_b = input.int(0, "Timeout en Barras H4 (0 = Sin Timeout)", minval = 0, maxval = 100, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+int   cci_l  = manual_cci_len
+float cci_t  = manual_cci_t
+int   ema_p  = manual_ema_len
+float sl_m   = manual_sl_mult
+float tp_m   = manual_tp_mult
+int   to_b   = manual_timeout_b
+string d_m   = manual_dir_mode
+
+if use_auto_profile
+        if is_sym("ADA")
+        cci_l := 40, cci_t := 175.0, ema_p := 0, sl_m := 1.5, tp_m := 5.0, to_b := 0, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("NEO")
+        cci_l := 50, cci_t := 200.0, ema_p := 0, sl_m := 1.5, tp_m := 5.0, to_b := 0, d_m := "Solo SHORTS"
+        else if is_sym("ETH")
+        cci_l := 40, cci_t := 125.0, ema_p := 200, sl_m := 1.5, tp_m := 5.0, to_b := 0, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("XRP")
+        cci_l := 40, cci_t := 200.0, ema_p := 100, sl_m := 2.0, tp_m := 5.0, to_b := 0, d_m := "Solo LONGS"
+        else if is_sym("DOGE")
+        cci_l := 40, cci_t := 175.0, ema_p := 0, sl_m := 1.5, tp_m := 5.0, to_b := 0, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("NEAR")
+        cci_l := 50, cci_t := 175.0, ema_p := 200, sl_m := 1.5, tp_m := 5.0, to_b := 0, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("BNB")
+        cci_l := 20, cci_t := 125.0, ema_p := 50, sl_m := 1.5, tp_m := 5.0, to_b := 0, d_m := "Solo LONGS"
+        else if is_sym("POL")
+        cci_l := 30, cci_t := 175.0, ema_p := 200, sl_m := 1.5, tp_m := 3.0, to_b := 0, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("DOT")
+        cci_l := 40, cci_t := 200.0, ema_p := 200, sl_m := 1.5, tp_m := 5.0, to_b := 0, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("SHIB")
+        cci_l := 40, cci_t := 175.0, ema_p := 100, sl_m := 1.5, tp_m := 5.0, to_b := 0, d_m := "Solo SHORTS"
+        else if is_sym("RENDER")
+        cci_l := 40, cci_t := 150.0, ema_p := 200, sl_m := 1.5, tp_m := 3.0, to_b := 0, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("RUNE")
+        cci_l := 40, cci_t := 175.0, ema_p := 0, sl_m := 1.5, tp_m := 5.0, to_b := 0, d_m := "Solo LONGS"
+        else if is_sym("OP")
+        cci_l := 50, cci_t := 175.0, ema_p := 200, sl_m := 1.5, tp_m := 5.0, to_b := 0, d_m := "Ambos (Longs + Shorts)"
+        else if is_sym("HBAR")
+        cci_l := 20, cci_t := 100.0, ema_p := 200, sl_m := 1.5, tp_m := 3.5, to_b := 0, d_m := "Solo LONGS"
+        else if is_sym("DYDX")
+        cci_l := 20, cci_t := 175.0, ema_p := 200, sl_m := 1.5, tp_m := 5.0, to_b := 0, d_m := "Solo SHORTS"
+        else if is_sym("UNI")
+        cci_l := 40, cci_t := 150.0, ema_p := 200, sl_m := 1.5, tp_m := 5.0, to_b := 0, d_m := "Solo SHORTS"
+        else if is_sym("AAVE")
+        cci_l := 30, cci_t := 175.0, ema_p := 200, sl_m := 2.0, tp_m := 5.0, to_b := 0, d_m := "Solo LONGS"
+        else if is_sym("ARB")
+        cci_l := 50, cci_t := 125.0, ema_p := 100, sl_m := 1.5, tp_m := 3.5, to_b := 0, d_m := "Ambos (Longs + Shorts)"
+
+tp_       = (high + low + close) / 3.0
+cci_mean  = ta.sma(tp_, cci_l)
+cci_mad   = ta.sma(math.abs(tp_ - cci_mean), cci_l)
+cci       = (tp_ - cci_mean) / (0.015 * cci_mad + 1e-10)
+
+ema_trend = ema_p > 0 ? ta.ema(close, ema_p) : na
+trend_up  = ema_p > 0 ? (close > ema_trend) : true
+trend_dn  = ema_p > 0 ? (close < ema_trend) : true
+
+atr_val   = ta.atr(14)
+
+plot(ema_p > 0 ? ema_trend : na, "EMA Tendencia", color = color.orange, linewidth = 2)
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+raw_long  = ta.crossover(cci,  cci_t) and trend_up and allow_l
+raw_short = ta.crossunder(cci, -cci_t) and trend_dn and allow_s
+
+long_sig  = raw_long  and (strategy.position_size == 0)
+short_sig = raw_short and (strategy.position_size == 0)
+
+sl_dist = sl_m * atr_val
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+var float entry_atr = na
+
+if long_sig and valid_sl
+    entry_atr := atr_val
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("CCI_Long", strategy.long, qty = qty_l)
+
+if short_sig and valid_sl
+    entry_atr := atr_val
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("CCI_Short", strategy.short, qty = qty_s)
+
+if strategy.position_size > 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_val : entry_atr
+    strategy.exit("Exit_Long", "CCI_Long", limit = avg_p + (tp_m * eff_atr), stop = avg_p - (sl_m * eff_atr))
+
+if strategy.position_size < 0
+    float avg_p = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_val : entry_atr
+    strategy.exit("Exit_Short", "CCI_Short", limit = avg_p - (tp_m * eff_atr), stop = avg_p + (sl_m * eff_atr))
+
+if to_b > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_b)
+        strategy.close_all(comment = "TIMEOUT")

@@ -1,0 +1,64 @@
+{
+ "strategy_name": "LRL Map [Herman] (4H, solo BTC)",
+ "timeframe": "4H",
+ "estado": "✅ APROBADA (pasa a papel)",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "piv": 5,
+  "tol": 0.25,
+  "tp": 2.0,
+  "solo": [
+   "BTC"
+  ]
+ },
+ "configuracion_elegida": "4H piv=5 tol=0.25 TP2R",
+ "resultados": {
+  "train": {
+   "n": 105,
+   "r": -0.88,
+   "r_op": -0.0084,
+   "wr": 36.2,
+   "pf": 0.99,
+   "dd": 26.88,
+   "racha": 13,
+   "calmar": -0.03,
+   "azar_r_op": -0.1926,
+   "gana_al_azar": 19
+  },
+  "val": {
+   "n": 18,
+   "r": 2.91,
+   "r_op": 0.1617,
+   "wr": 44.4,
+   "pf": 1.27,
+   "dd": 5.27,
+   "racha": 6,
+   "calmar": 0.55,
+   "azar_r_op": -0.1328,
+   "gana_al_azar": 18
+  },
+  "test": {
+   "n": 17,
+   "r": 8.76,
+   "r_op": 0.5152,
+   "wr": 52.9,
+   "pf": 2.03,
+   "dd": 4.29,
+   "racha": 4,
+   "calmar": 2.04,
+   "azar_r_op": -0.0087,
+   "gana_al_azar": 19
+  }
+ },
+ "vecinos_test_positivos_pct": 100,
+ "aprobada": true,
+ "coins": [
+  {
+   "symbol": "BTC",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  }
+ ],
+ "nota": "7-nov-2026: aprueba el listón solo con BTC, pero pierde en entrenamiento en las 8 variantes, tiene 17 operaciones en test y BTC se eligió porque el autor lo vio bien en TradingView (post-hoc). No operar."
+}

@@ -1,0 +1,117 @@
+// ============================================================================
+// London Session Breakout — Estrategia H1 con Perfiles de Riesgo v2
+// ============================================================================
+// Rango de las 2 primeras velas H1 de la sesión de Londres (07:00-08:59 UTC).
+// Señal: cierre H1 fuera del rango (+ filtro EMA200 opcional). Entrada al open
+// de la vela siguiente (sin lookahead). Ventana operativa 09:00-15:59 UTC.
+// SL = límite opuesto del rango | TP = tp_mult x rango | máx 1 trade/día.
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("London Session Breakout [Auto Activos H1 — Risk v2]", overlay = true,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_use_trend = input.bool(true, "Filtro de Tendencia EMA(200)", group = GRP_MAN)
+manual_tp_mult   = input.float(2.0, "Multiplicador TP (xRango Londres)", minval = 1.0, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_max_bars  = input.int(8, "Máx Barras H1 en Posición (Timeout)", minval = 1, maxval = 30, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+// ── DETECCIÓN EXACTA DE ACTIVO (Sin fragilidad de substrings) ─────────────────
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+float tp_m    = manual_tp_mult
+int   mb      = manual_max_bars
+bool  use_tr  = manual_use_trend
+string d_m    = manual_dir_mode
+
+sym_key = use_auto_profile ? syminfo.basecurrency : "__MANUAL__"
+
+switch sym_key
+    => na  // sin perfil auto para este activo -> quedan los valores manuales
+
+// ── INDICADORES (EMA200, hora UTC, rango de Londres) ─────────────────────────
+ema_200 = ta.ema(close, 200)
+utc_hour = hour(time, "UTC")
+is_london_hours = utc_hour >= 7 and utc_hour <= 8
+is_trade_window = utc_hour >= 9 and utc_hour <= 15
+
+var float rng_high = na
+var float rng_low  = na
+var int   rng_day  = na
+today = dayofmonth(time, "UTC") + 100 * month(time, "UTC")
+
+if is_london_hours
+    if na(rng_day) or rng_day != today
+        rng_high := high
+        rng_low  := low
+        rng_day  := today
+    else
+        rng_high := math.max(rng_high, high)
+        rng_low  := math.min(rng_low, low)
+
+rng_size = rng_high - rng_low
+range_ready = rng_day == today and not is_london_hours and rng_size > 0
+
+plot(range_ready ? rng_high : na, "Rango Londres Alto", color = color.aqua, style = plot.style_circles)
+plot(range_ready ? rng_low : na, "Rango Londres Bajo", color = color.orange, style = plot.style_circles)
+
+var float last_trade_day = na
+already_traded_today = not na(last_trade_day) and last_trade_day == today
+
+long_raw  = is_trade_window and range_ready and close > rng_high
+short_raw = is_trade_window and range_ready and close < rng_low
+long_sig  = use_tr ? (long_raw and close > ema_200) : long_raw
+short_sig = use_tr ? (short_raw and close < ema_200) : short_raw
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+long_entry  = allow_l and long_sig[1] and (strategy.position_size == 0) and not already_traded_today  // señal cerrada en la barra anterior, entrada en open actual
+short_entry = allow_s and short_sig[1] and (strategy.position_size == 0) and not already_traded_today
+
+// ── DOBLE GUARDA DE STOP LOSS (Inferior > 0 y Superior <= 25% Precio) ────────
+sl_dist = long_entry ? (close - rng_low[1]) : (short_entry ? (rng_high[1] - close) : na)
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+
+var float entry_rng = na
+
+if long_entry and valid_sl
+    entry_rng := rng_size[1]
+    last_trade_day := today
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("LON_Long", strategy.long, qty = qty_l)
+
+if short_entry and valid_sl
+    entry_rng := rng_size[1]
+    last_trade_day := today
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("LON_Short", strategy.short, qty = qty_s)
+
+// ── GESTIÓN DE SALIDA ANCLADA AL PRECIO REAL DE EJECUCIÓN ────────────────────
+if strategy.position_size > 0
+    float avg_p    = strategy.position_avg_price
+    float eff_rng  = na(entry_rng) ? rng_size : entry_rng
+    strategy.exit("Exit_Long", "LON_Long", limit = avg_p + (tp_m * eff_rng), stop = avg_p - eff_rng)
+
+if strategy.position_size < 0
+    float avg_p    = strategy.position_avg_price
+    float eff_rng  = na(entry_rng) ? rng_size : entry_rng
+    strategy.exit("Exit_Short", "LON_Short", limit = avg_p - (tp_m * eff_rng), stop = avg_p + eff_rng)
+
+if mb > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= mb)
+        strategy.close_all(comment = "TIMEOUT")

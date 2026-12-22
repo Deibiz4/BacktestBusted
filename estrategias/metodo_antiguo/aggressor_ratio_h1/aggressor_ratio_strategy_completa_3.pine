@@ -1,0 +1,116 @@
+// ============================================================================
+// Aggressor Ratio — Buy/Sell Volume Ratio — Estrategia H1 con Perfiles de Riesgo v2
+// ============================================================================
+// ratio = taker_buy_base_asset_volume / volume (Python). Momentum de continuación:
+// ratio > umbral durante N velas seguidas -> LONG. ratio < (1-umbral) durante N velas
+// seguidas -> SHORT. Entrada al open de la barra siguiente al cierre de la señal.
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Aggressor Ratio [Auto Activos H1 — Risk v2]", overlay = false,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_threshold = input.float(0.65, "Umbral Ratio Agresor", minval = 0.50, maxval = 0.90, step = 0.01, group = GRP_MAN)
+manual_n_consec  = input.int(3, "Velas Consecutivas Requeridas", minval = 1, maxval = 10, group = GRP_MAN)
+manual_use_trend = input.bool(true, "Filtro de Tendencia EMA(200)", group = GRP_MAN)
+manual_sl_mult   = input.float(2.0, "Multiplicador SL (xATR14)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_tp_mult   = input.float(3.0, "Multiplicador TP (xATR14)", minval = 1.0, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_b = input.int(0, "Timeout en Barras H1 (0 = Sin Timeout)", minval = 0, maxval = 100, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+// ── DETECCIÓN EXACTA DE ACTIVO (Sin fragilidad de substrings) ─────────────────
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+float sl_m    = manual_sl_mult
+float tp_m    = manual_tp_mult
+int   to_b    = manual_timeout_b
+float th      = manual_threshold
+int   nc      = manual_n_consec
+bool  use_tr  = manual_use_trend
+string d_m    = manual_dir_mode
+
+sym_key = use_auto_profile ? syminfo.basecurrency : "__MANUAL__"
+
+switch sym_key
+    "NEAR" =>
+        sl_m := 1.5, tp_m := 3.5, to_b := 0, th := 0.6, nc := 2, use_tr := false, d_m := "Solo SHORTS"
+    "AAVE" =>
+        sl_m := 1.5, tp_m := 3.5, to_b := 0, th := 0.6, nc := 2, use_tr := true, d_m := "Ambos (Longs + Shorts)"
+    "STX" =>
+        sl_m := 2.5, tp_m := 2.5, to_b := 0, th := 0.6, nc := 2, use_tr := false, d_m := "Solo SHORTS"
+    => na  // sin perfil auto para este activo -> quedan los valores manuales
+
+// ── INDICADORES (Ratio Agresor aproximado, ATR14 RMA/Wilder, EMA200) ─────────
+// Pine Script no expone taker_buy_base_asset_volume por vela (solo disponible vía
+// klines de la API REST, usado en el backtest de Python real). Se aproxima el ratio
+// de agresor intravela con la posición del cierre dentro del rango (close-low)/(high-low).
+ratio_proxy = (high - low) > 0 ? (close - low) / (high - low) : 0.5
+atr_14  = ta.atr(14)
+ema_200 = ta.ema(close, 200)
+
+plot(ratio_proxy, "Aggressor Ratio (aprox.)", color = color.aqua)
+hline(0.5, "Neutral", color = color.gray)
+
+buy_dominant  = ratio_proxy > th
+sell_dominant = ratio_proxy < (1.0 - th)
+
+var int buy_run  = 0
+var int sell_run = 0
+buy_run  := buy_dominant ? buy_run + 1 : 0
+sell_run := sell_dominant ? sell_run + 1 : 0
+
+bullish_raw = buy_run >= nc
+bearish_raw = sell_run >= nc
+bullish_sig = use_tr ? (bullish_raw and (close >= ema_200)) : bullish_raw
+bearish_sig = use_tr ? (bearish_raw and (close <= ema_200)) : bearish_raw
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+long_sig  = allow_l and bullish_sig[1] and (strategy.position_size == 0)  // señal cerrada en la barra anterior, entrada en open actual
+short_sig = allow_s and bearish_sig[1] and (strategy.position_size == 0)
+
+// ── DOBLE GUARDA DE STOP LOSS (Inferior > 0 y Superior <= 25% Precio) ────────
+sl_dist  = sl_m * atr_14
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+
+var float entry_atr = na
+
+if long_sig and valid_sl
+    entry_atr := atr_14
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("Aggr_Long", strategy.long, qty = qty_l)
+
+if short_sig and valid_sl
+    entry_atr := atr_14
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("Aggr_Short", strategy.short, qty = qty_s)
+
+// ── GESTIÓN DE SALIDA ANCLADA AL PRECIO REAL DE EJECUCIÓN ────────────────────
+if strategy.position_size > 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Long", "Aggr_Long", limit = avg_p + (tp_m * eff_atr), stop = avg_p - (sl_m * eff_atr))
+
+if strategy.position_size < 0
+    float avg_p   = strategy.position_avg_price
+    float eff_atr = na(entry_atr) ? atr_14 : entry_atr
+    strategy.exit("Exit_Short", "Aggr_Short", limit = avg_p - (tp_m * eff_atr), stop = avg_p + (sl_m * eff_atr))
+
+if to_b > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_b)
+        strategy.close_all(comment = "TIMEOUT")

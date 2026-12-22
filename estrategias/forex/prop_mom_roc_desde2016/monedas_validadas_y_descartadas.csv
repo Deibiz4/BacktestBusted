@@ -1,0 +1,11 @@
+﻿Moneda,Estado,Timeframe,Config,IS Trades,IS WR (%),IS PF,IS PnL (R),IS MaxDD (R),IS MaxStreak,IS Calmar,OOS Trades,OOS WR (%),OOS PF,OOS PnL(R),OOS MaxDD(R),OOS MaxStreak,OOS Calmar,Veredicto
+AUDUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX4H,FX4H SL1.5/TP2.5,386,39.4,1.04,9.87,14.3,11,0.69,44,34.1,0.83,-5.07,12.04,7,-0.42,Solo informativo: el veredicto es de cartera (ver README)
+EURGBP,DESCARTADA / EN OBSERVACIÓN (Drawdown Excesivo > 8R),FX4H,FX4H SL1.5/TP2.5,395,40.8,1.08,18.12,23.84,10,0.76,33,42.4,1.03,0.55,8.92,6,0.06,Solo informativo: el veredicto es de cartera (ver README)
+EURJPY,DESCARTADA (Alto Riesgo OOS),FX4H,FX4H SL1.5/TP2.5,388,42.5,1.19,43.09,15.94,10,2.7,33,39.4,1.0,-0.08,5.57,5,-0.01,Solo informativo: el veredicto es de cartera (ver README)
+EURUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX4H,FX4H SL1.5/TP2.5,486,36.8,0.93,-20.84,33.44,11,-0.62,43,46.5,1.38,8.83,5.92,5,1.49,Solo informativo: el veredicto es de cartera (ver README)
+GBPJPY,BREAKEVEN / EN OBSERVACIÓN (Calmar < 1.5),FX4H,FX4H SL1.5/TP2.5,342,40.1,1.07,14.62,17.63,9,0.83,36,38.9,1.06,1.35,5.02,5,0.27,Solo informativo: el veredicto es de cartera (ver README)
+GBPUSD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX4H,FX4H SL1.5/TP2.5,463,38.4,1.01,2.77,32.73,11,0.08,51,31.4,0.74,-9.37,11.77,10,-0.8,Solo informativo: el veredicto es de cartera (ver README)
+NZDUSD,DESCARTADA (Racha de Pérdidas > 6),FX4H,FX4H SL1.5/TP2.5,358,40.2,1.07,14.6,19.27,16,0.76,33,39.4,1.05,0.98,6.75,7,0.15,Solo informativo: el veredicto es de cartera (ver README)
+USDCAD,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX4H,FX4H SL1.5/TP2.5,411,34.1,0.83,-46.75,81.08,15,-0.58,33,30.3,0.69,-7.44,8.12,4,-0.92,Solo informativo: el veredicto es de cartera (ver README)
+USDCHF,DESCARTADA (Falso Positivo IS / Sobreajuste Inverso),FX4H,FX4H SL1.5/TP2.5,420,39.8,1.04,9.75,19.58,10,0.5,38,34.2,0.81,-4.82,10.1,8,-0.48,Solo informativo: el veredicto es de cartera (ver README)
+USDJPY,VALIDADA (Robusta — Risk Filter v2.1),FX4H,FX4H SL1.5/TP2.5,427,43.8,1.26,62.44,18.71,7,3.34,45,51.1,1.69,15.4,3.45,3,4.46,Solo informativo: el veredicto es de cartera (ver README)

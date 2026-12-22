@@ -1,0 +1,7 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "FUNDING_RATE_POSITIVO_SHORT",
+  "timeframe": "4h",
+  "status": "DISABLED",
+  "coins": []
+}

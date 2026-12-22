@@ -1,0 +1,95 @@
+{
+ "strategy_name": "Keltner 4H (reglas de cripto) — forex",
+ "timeframe": "FX4H",
+ "estado": "🔴 DESCARTADA",
+ "auditoria": "bateria_pendientes_2026_10",
+ "status": "DISABLED",
+ "metodologia": "Parametros comunes a 32 monedas elegidos solo con entrenamiento (< 2024-10-02); cartera cupo 4; validacion y test con control de momento al azar (20 semillas) y rejilla de vecinos.",
+ "parametros": {
+  "sl": 2.0,
+  "tp": 6.0
+ },
+ "configuracion_elegida": "FX4H SL2.0/TP6.0",
+ "resultados": {
+  "train": {
+   "n": 1343,
+   "r": 15.63,
+   "r_op": 0.0116,
+   "wr": 25.7,
+   "pf": 1.02,
+   "dd": 62.03,
+   "racha": 25,
+   "calmar": 0.25,
+   "azar_r_op": 0.0439,
+   "gana_al_azar": 2
+  },
+  "val": {
+   "n": 148,
+   "r": -30.37,
+   "r_op": -0.2052,
+   "wr": 20.3,
+   "pf": 0.75,
+   "dd": 54.14,
+   "racha": 24,
+   "calmar": -0.56,
+   "azar_r_op": 0.029,
+   "gana_al_azar": 1
+  },
+  "test": {
+   "n": 136,
+   "r": -32.49,
+   "r_op": -0.2389,
+   "wr": 19.9,
+   "pf": 0.71,
+   "dd": 47.04,
+   "racha": 20,
+   "calmar": -0.69,
+   "azar_r_op": -0.0281,
+   "gana_al_azar": 1
+  }
+ },
+ "vecinos_test_positivos_pct": 0,
+ "aprobada": false,
+ "coins": [
+  {
+   "symbol": "AUDUSD",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "EURGBP",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "EURJPY",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "EURUSD",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "GBPJPY",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "GBPUSD",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "NZDUSD",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "USDCAD",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "USDCHF",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  },
+  {
+   "symbol": "USDJPY",
+   "estado_oos": "MUESTRA INSUFICIENTE (Sin Confianza)"
+  }
+ ]
+}

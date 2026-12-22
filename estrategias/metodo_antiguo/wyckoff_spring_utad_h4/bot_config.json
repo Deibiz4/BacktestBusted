@@ -1,0 +1,38 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "WYCKOFF_SPRING_UTAD",
+  "timeframe": "4h",
+  "status": "ACTIVE",
+  "coins": [
+    {
+      "symbol": "TAO",
+      "direction": "Ambos (Longs + Shorts)",
+      "range_length": 20,
+      "sl_multiplier": 1.5,
+      "tp_multiplier": 5.0,
+      "timeout_bars": 15,
+      "oos_trades": 90,
+      "oos_wr": 44.4,
+      "oos_pf": 1.28,
+      "oos_pnl_r": 13.05,
+      "oos_max_dd_r": 6.54,
+      "oos_max_streak": 4,
+      "oos_calmar": 1.99
+    },
+    {
+      "symbol": "DYDX",
+      "direction": "Ambos (Longs + Shorts)",
+      "range_length": 20,
+      "sl_multiplier": 1.5,
+      "tp_multiplier": 5.0,
+      "timeout_bars": 30,
+      "oos_trades": 53,
+      "oos_wr": 43.4,
+      "oos_pf": 1.45,
+      "oos_pnl_r": 13.77,
+      "oos_max_dd_r": 5.49,
+      "oos_max_streak": 3,
+      "oos_calmar": 2.51
+    }
+  ]
+}

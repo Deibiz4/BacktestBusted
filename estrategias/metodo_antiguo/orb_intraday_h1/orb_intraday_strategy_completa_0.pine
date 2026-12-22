@@ -1,0 +1,60 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("Opening Range Breakout (ORB) Strategy (H1)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE OPENING RANGE BREAKOUT (NY 14:00 UTC)
+// ============================================================================
+
+bool filter_valid_pairs = input.bool(false, "Solo operar pares validados")
+float tp_m = input.float(2.0, "Multiplicador TP (R:R)")
+int max_bars = input.int(8, "Timeout Máximo (Barras H1)")
+
+string sym = syminfo.ticker
+bool is_valid_pair = (false)
+bool can_trade = not filter_valid_pairs or is_valid_pair
+
+int cur_h = hour(time, "UTC")
+var float orb_high = na
+var float orb_low = na
+var bool trade_taken = false
+
+if ta.change(time("D"))
+    orb_high := na
+    orb_low := na
+    trade_taken := false
+
+if cur_h == 14
+    orb_high := high
+    orb_low := low
+
+ema200 = ta.ema(close, 200)
+
+long_sig = not trade_taken and not na(orb_high) and (cur_h >= 15 and cur_h <= 18) and ta.crossover(close, orb_high) and (close > ema200)
+short_sig = not trade_taken and not na(orb_low) and (cur_h >= 15 and cur_h <= 18) and ta.crossunder(close, orb_low) and (close < ema200)
+
+if can_trade and strategy.position_size == 0
+    if long_sig
+        sl_p = orb_low
+        sl_dist = close - sl_p
+        if sl_dist > 0 and sl_dist <= close * 0.25
+            strategy.entry("Long", strategy.long)
+            strategy.exit("Exit Long", from_entry="Long", stop=sl_p, limit=close + tp_m * sl_dist)
+            trade_taken := true
+
+    if short_sig
+        sl_p = orb_high
+        sl_dist = sl_p - close
+        if sl_dist > 0 and sl_dist <= close * 0.25
+            strategy.entry("Short", strategy.short)
+            strategy.exit("Exit Short", from_entry="Short", stop=sl_p, limit=close - tp_m * sl_dist)
+            trade_taken := true
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 8b")
+
+plot(orb_high, "ORB High (14h UTC)", color=color.green, style=plot.style_linebr)
+plot(orb_low, "ORB Low (14h UTC)", color=color.red, style=plot.style_linebr)
+plot(ema200, "EMA 200", color=color.orange)

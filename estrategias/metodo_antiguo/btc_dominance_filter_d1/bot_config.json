@@ -1,0 +1,22 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "BTC_DOMINANCE_FILTER",
+  "timeframe": "1d",
+  "status": "ACTIVE",
+  "coins": [
+    {
+      "symbol": "AVAX",
+      "direction": "Ambos (Longs + Shorts)",
+      "sl_multiplier": 2.5,
+      "tp_multiplier": 3.5,
+      "timeout_days": 5,
+      "oos_trades": 53,
+      "oos_wr": 49.1,
+      "oos_pf": 1.48,
+      "oos_pnl_r": 4.89,
+      "oos_max_dd_r": 2.95,
+      "oos_max_streak": 5,
+      "oos_calmar": 1.66
+    }
+  ]
+}

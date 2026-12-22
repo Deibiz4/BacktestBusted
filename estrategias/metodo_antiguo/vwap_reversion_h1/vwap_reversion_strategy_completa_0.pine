@@ -1,0 +1,129 @@
+// ============================================================================
+// VWAP Institucional (Mean Reversion) — Estrategia H1 con Perfiles de Riesgo v2
+// ============================================================================
+// VWAP de sesión diaria (ancla al inicio de cada día de la sesión del gráfico,
+// mismo comportamiento por defecto que ta.vwap() nativo) ± k*stdev ponderada por
+// volumen. LONG: la vela toca/cruza por debajo de la banda inferior y CIERRA de
+// vuelta por encima (reversión confirmada al cierre). SHORT: simétrico arriba.
+// Entrada al open de la barra siguiente al cierre de la señal (sin lookahead).
+// ============================================================================
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("VWAP Institucional Mean Reversion [Auto Activos H1 — Risk v2]", overlay = true,
+          initial_capital = 10000,
+          commission_type = strategy.commission.percent,
+          commission_value = 0.08,
+          calc_on_every_tick = true,
+          process_orders_on_close = true,
+          pyramiding = 0)
+
+var GRP_AUTO = "Modo de Selección de Perfil"
+var GRP_MAN  = "Ajustes Manuales (si Auto está desactivado)"
+
+use_auto_profile = input.bool(true, "Cargar Perfil Óptimo Automático", group = GRP_AUTO)
+manual_dir_mode  = input.string("Ambos (Longs + Shorts)", "Dirección", options = ["Solo LONGS", "Solo SHORTS", "Ambos (Longs + Shorts)"], group = GRP_MAN)
+manual_k_band    = input.float(2.0, "Multiplicador Banda VWAP (k*stdev)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_use_trend = input.bool(true, "Filtro de Tendencia EMA(200)", group = GRP_MAN)
+manual_sl_mult   = input.float(2.0, "Multiplicador SL (xATR14)", minval = 0.5, maxval = 5.0, step = 0.5, group = GRP_MAN)
+manual_tp_mode   = input.string("atr", "Modo TP", options = ["atr", "vwap"], group = GRP_MAN)
+manual_tp_mult   = input.float(3.0, "Multiplicador TP (xATR14, solo modo atr)", minval = 1.0, maxval = 10.0, step = 0.5, group = GRP_MAN)
+manual_timeout_b = input.int(0, "Timeout en Barras H1 (0 = Sin Timeout)", minval = 0, maxval = 100, group = GRP_MAN)
+risk_pct_equity  = input.float(1.0, "Riesgo por Operación (% Equity)", minval = 0.1, maxval = 10.0, step = 0.1, group = GRP_MAN)
+
+// ── DETECCIÓN EXACTA DE ACTIVO (Sin fragilidad de substrings) ─────────────────
+base_sym   = str.upper(syminfo.basecurrency)
+raw_ticker = str.upper(syminfo.ticker)
+is_sym(string target) =>
+    (base_sym == target) or (raw_ticker == target + "USDT") or (raw_ticker == target + "USDT.P") or (raw_ticker == target + "/USDT") or (raw_ticker == target + "PERP")
+
+float  k_band = manual_k_band
+bool   use_tr = manual_use_trend
+float  sl_m   = manual_sl_mult
+string tp_mo  = manual_tp_mode
+float  tp_m   = manual_tp_mult
+int    to_b   = manual_timeout_b
+string d_m    = manual_dir_mode
+
+sym_key = use_auto_profile ? syminfo.basecurrency : "__MANUAL__"
+
+switch sym_key
+    => na  // sin perfil auto para este activo -> quedan los valores manuales
+
+// ── INDICADORES (VWAP de sesión diaria + bandas de stdev ponderada por volumen,
+//    ATR14 RMA/Wilder, EMA200) ─────────────────────────────────────────────────
+vwap_native = ta.vwap(hlc3)  // referencia nativa Pine v6 (paridad de fuente 1:1, ver nota arriba)
+
+new_day = ta.change(time("D")) != 0
+var float cum_pv  = 0.0
+var float cum_vol = 0.0
+var float cum_sqv = 0.0
+if new_day
+    cum_pv  := 0.0
+    cum_vol := 0.0
+    cum_sqv := 0.0
+tp_src = hlc3
+cum_pv  := cum_pv + tp_src * volume
+cum_vol := cum_vol + volume
+cum_sqv := cum_sqv + tp_src * tp_src * volume
+vwap_val   = cum_vol > 0 ? cum_pv / cum_vol : tp_src
+var_w      = cum_vol > 0 ? math.max(cum_sqv / cum_vol - vwap_val * vwap_val, 0.0) : 0.0
+stdev_w    = math.sqrt(var_w)
+vwap_upper = vwap_val + k_band * stdev_w
+vwap_lower = vwap_val - k_band * stdev_w
+
+atr_14  = ta.atr(14)
+ema_200 = ta.ema(close, 200)
+
+plot(vwap_val, "VWAP Sesión", color = color.orange)
+plot(vwap_upper, "Banda Superior", color = color.red)
+plot(vwap_lower, "Banda Inferior", color = color.green)
+
+bullish_raw = (low <= vwap_lower) and (close > vwap_lower)
+bearish_raw = (high >= vwap_upper) and (close < vwap_upper)
+bullish_sig = use_tr ? (bullish_raw and (close >= ema_200)) : bullish_raw
+bearish_sig = use_tr ? (bearish_raw and (close <= ema_200)) : bearish_raw
+
+allow_l = (d_m == "Solo LONGS" or d_m == "Ambos (Longs + Shorts)")
+allow_s = (d_m == "Solo SHORTS" or d_m == "Ambos (Longs + Shorts)")
+
+long_sig  = allow_l and bullish_sig[1] and (strategy.position_size == 0)  // señal cerrada en la barra anterior, entrada en open actual
+short_sig = allow_s and bearish_sig[1] and (strategy.position_size == 0)
+
+// ── DOBLE GUARDA DE STOP LOSS (Inferior > 0 y Superior <= 25% Precio) ────────
+sl_dist  = sl_m * atr_14
+valid_sl = (sl_dist > 0) and (sl_dist <= (close * 0.25))
+
+var float entry_atr  = na
+var float entry_side = na  // 1.0 = long, -1.0 = short (para saber el signo del TP dinámico VWAP)
+
+if long_sig and valid_sl
+    entry_atr  := atr_14
+    entry_side := 1.0
+    float qty_l = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("VWAP_Long", strategy.long, qty = qty_l)
+
+if short_sig and valid_sl
+    entry_atr  := atr_14
+    entry_side := -1.0
+    float qty_s = (strategy.equity * (risk_pct_equity / 100)) / sl_dist
+    strategy.entry("VWAP_Short", strategy.short, qty = qty_s)
+
+// ── GESTIÓN DE SALIDA ANCLADA AL PRECIO REAL DE EJECUCIÓN ────────────────────
+// Modo TP "atr": nivel fijo desde la entrada. Modo TP "vwap": límite dinámico
+// igual al VWAP actual de cada barra (recalculado tick a tick por strategy.exit).
+if strategy.position_size > 0
+    float avg_p    = strategy.position_avg_price
+    float eff_atr  = na(entry_atr) ? atr_14 : entry_atr
+    float tp_level = tp_mo == "vwap" ? vwap_val : (avg_p + (tp_m * eff_atr))
+    strategy.exit("Exit_Long", "VWAP_Long", limit = tp_level, stop = avg_p - (sl_m * eff_atr))
+
+if strategy.position_size < 0
+    float avg_p    = strategy.position_avg_price
+    float eff_atr  = na(entry_atr) ? atr_14 : entry_atr
+    float tp_level = tp_mo == "vwap" ? vwap_val : (avg_p - (tp_m * eff_atr))
+    strategy.exit("Exit_Short", "VWAP_Short", limit = tp_level, stop = avg_p + (sl_m * eff_atr))
+
+if to_b > 0 and strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar >= to_b)
+        strategy.close_all(comment = "TIMEOUT")

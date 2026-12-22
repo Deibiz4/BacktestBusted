@@ -1,0 +1,46 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("COT Report Positioning Strategy (D1)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE PARÁMETROS COT INDEX D1
+// ============================================================================
+
+bool filter_valid_pairs = input.bool(false, "Solo operar pares validados")
+float sl_m = input.float(2.0, "Multiplicador SL (ATR)")
+float tp_m = input.float(3.0, "Multiplicador TP (ATR)")
+int max_bars = input.int(20, "Timeout Máximo (Barras D1)")
+
+string sym = syminfo.ticker
+bool is_valid_pair = (false)
+bool can_trade = not filter_valid_pairs or is_valid_pair
+
+// Proxy de flujo institucional semanal
+ret5 = (close - close[5]) / close[5]
+r_min = ta.lowest(ret5, 52)
+r_max = ta.highest(ret5, 52)
+cot_index = (ret5 - r_min) / (r_max - r_min + 0.000001) * 100.0
+
+atr_v = ta.atr(14)
+
+long_sig = (cot_index <= 10.0) and (cot_index[1] > 10.0)
+short_sig = (cot_index >= 90.0) and (cot_index[1] < 90.0)
+
+sl_dist = sl_m * atr_v
+valid_sl = (sl_dist > 0) and (sl_dist <= close * 0.25)
+
+if can_trade and strategy.position_size == 0 and valid_sl
+    if long_sig
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Exit Long", from_entry="Long", stop=close - sl_dist, limit=close + tp_m * atr_v)
+
+    if short_sig
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Exit Short", from_entry="Short", stop=close + sl_dist, limit=close - tp_m * atr_v)
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 20b")
+
+plot(cot_index, "COT Index Proxy (D1)", color=color.purple, display=display.pane)

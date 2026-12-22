@@ -1,0 +1,252 @@
+{
+ "libro_train": {
+  "semanas": 145,
+  "media_pct": -0.034,
+  "mediana_pct": -0.229,
+  "total_pct": -5.0,
+  "ganadoras_pct": 49.0,
+  "peor_pct": -13.6,
+  "sin_5_mejores_pct": -0.367,
+  "pesos_azar": {
+   "media_pct": -0.133,
+   "gana_de_20": 13,
+   "percentil": 59.2
+  },
+  "grupo_azar": {
+   "media_pct": -0.162,
+   "gana_de_20": 10,
+   "percentil": 56.6
+  },
+  "por_anio_pct": {
+   "2021": 1.7,
+   "2022": -8.5,
+   "2023": -14.8,
+   "2024": 16.7
+  }
+ },
+ "base_train": {
+  "semanas": 145,
+  "media_pct": -0.168,
+  "mediana_pct": 0.169,
+  "total_pct": -24.3,
+  "ganadoras_pct": 57.0,
+  "peor_pct": -34.0,
+  "sin_5_mejores_pct": -0.417
+ },
+ "libro_invvol_train": {
+  "semanas": 145,
+  "media_pct": -0.086,
+  "mediana_pct": 0.077,
+  "total_pct": -12.5,
+  "ganadoras_pct": 50.0,
+  "peor_pct": -13.1,
+  "sin_5_mejores_pct": -0.379
+ },
+ "libro_val": {
+  "semanas": 52,
+  "media_pct": 0.119,
+  "mediana_pct": 0.102,
+  "total_pct": 6.2,
+  "ganadoras_pct": 52.0,
+  "peor_pct": -12.2,
+  "sin_5_mejores_pct": -1.204,
+  "pesos_azar": {
+   "media_pct": -0.13,
+   "gana_de_20": 16,
+   "percentil": 69.4
+  },
+  "grupo_azar": {
+   "media_pct": -0.002,
+   "gana_de_20": 9,
+   "percentil": 55.4
+  }
+ },
+ "base_val": {
+  "semanas": 52,
+  "media_pct": 0.23,
+  "mediana_pct": 0.297,
+  "total_pct": 12.0,
+  "ganadoras_pct": 58.0,
+  "peor_pct": -9.7,
+  "sin_5_mejores_pct": -0.501
+ },
+ "libro_invvol_val": {
+  "semanas": 52,
+  "media_pct": -0.554,
+  "mediana_pct": -0.733,
+  "total_pct": -28.8,
+  "ganadoras_pct": 37.0,
+  "peor_pct": -11.8,
+  "sin_5_mejores_pct": -1.553
+ },
+ "libro_test": {
+  "semanas": 51,
+  "media_pct": 0.795,
+  "mediana_pct": 0.364,
+  "total_pct": 40.6,
+  "ganadoras_pct": 59.0,
+  "peor_pct": -8.3,
+  "sin_5_mejores_pct": -0.057,
+  "pesos_azar": {
+   "media_pct": -0.093,
+   "gana_de_20": 20,
+   "percentil": 97.0
+  },
+  "grupo_azar": {
+   "media_pct": -0.24,
+   "gana_de_20": 19,
+   "percentil": 90.2
+  }
+ },
+ "base_test": {
+  "semanas": 51,
+  "media_pct": -0.532,
+  "mediana_pct": 0.138,
+  "total_pct": -27.1,
+  "ganadoras_pct": 55.0,
+  "peor_pct": -29.7,
+  "sin_5_mejores_pct": -1.286
+ },
+ "libro_invvol_test": {
+  "semanas": 51,
+  "media_pct": 0.363,
+  "mediana_pct": 0.8,
+  "total_pct": 18.5,
+  "ganadoras_pct": 61.0,
+  "peor_pct": -6.6,
+  "sin_5_mejores_pct": -0.365
+ },
+ "hl_val": {
+  "semanas": 52,
+  "media_pct": -0.094,
+  "mediana_pct": -0.336,
+  "total_pct": -4.9,
+  "ganadoras_pct": 48.0,
+  "peor_pct": -12.2,
+  "sin_5_mejores_pct": -1.239,
+  "pesos_azar": {
+   "media_pct": -0.146,
+   "gana_de_20": 16,
+   "percentil": 53.2
+  },
+  "grupo_azar": {
+   "media_pct": 0.129,
+   "gana_de_20": 5,
+   "percentil": 33.6
+  }
+ },
+ "hl_test": {
+  "semanas": 51,
+  "media_pct": 0.265,
+  "mediana_pct": 0.406,
+  "total_pct": 13.5,
+  "ganadoras_pct": 57.0,
+  "peor_pct": -8.3,
+  "sin_5_mejores_pct": -0.383,
+  "pesos_azar": {
+   "media_pct": -0.123,
+   "gana_de_20": 17,
+   "percentil": 75.8
+  },
+  "grupo_azar": {
+   "media_pct": -0.283,
+   "gana_de_20": 14,
+   "percentil": 77.0
+  }
+ },
+ "vecinos": {
+  "v0.33_u0.33_L7": [
+   -0.376,
+   0.245,
+   0.508
+  ],
+  "v0.33_u0.33_L14": [
+   -0.113,
+   -2.095,
+   0.159
+  ],
+  "v0.33_u0.50_L7": [
+   -0.246,
+   0.368,
+   0.475
+  ],
+  "v0.33_u0.50_L14": [
+   0.069,
+   -2.045,
+   -0.004
+  ],
+  "v0.33_u0.67_L7": [
+   -0.059,
+   0.712,
+   0.871
+  ],
+  "v0.33_u0.67_L14": [
+   0.144,
+   -1.544,
+   -0.892
+  ],
+  "v0.50_u0.33_L7": [
+   -0.058,
+   0.015,
+   0.627
+  ],
+  "v0.50_u0.33_L14": [
+   -0.524,
+   -1.461,
+   -0.255
+  ],
+  "v0.50_u0.50_L7": [
+   -0.034,
+   0.119,
+   0.795
+  ],
+  "v0.50_u0.50_L14": [
+   -0.225,
+   -1.383,
+   -0.846
+  ],
+  "v0.50_u0.67_L7": [
+   0.026,
+   0.701,
+   0.299
+  ],
+  "v0.50_u0.67_L14": [
+   -0.06,
+   -1.267,
+   -0.825
+  ],
+  "v0.67_u0.33_L7": [
+   -0.209,
+   -0.048,
+   0.511
+  ],
+  "v0.67_u0.33_L14": [
+   -0.444,
+   -1.492,
+   -0.081
+  ],
+  "v0.67_u0.50_L7": [
+   -0.041,
+   0.096,
+   0.919
+  ],
+  "v0.67_u0.50_L14": [
+   -0.065,
+   -1.221,
+   -0.754
+  ],
+  "v0.67_u0.67_L7": [
+   -0.103,
+   0.283,
+   0.316
+  ],
+  "v0.67_u0.67_L14": [
+   -0.206,
+   -0.823,
+   -0.877
+  ]
+ },
+ "vecinos_positivos_train_pct": 17.0,
+ "vecinos_positivos_val_pct": 44.0,
+ "vecinos_positivos_test_pct": 56.0
+}

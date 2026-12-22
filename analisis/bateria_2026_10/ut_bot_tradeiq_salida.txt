@@ -1,0 +1,46 @@
+=== Parte A · réplica del Pine en BTC 4H (Binance), entrada a la apertura siguiente, 1 % de riesgo
+
+Desde 2021-01-01 · guardas sí: 222 ops · PF 1.69 · capital 10.000 → 25,580 $ · acierto 33 % · +0.475 R/op
+   hasta 2024 (donde eligieron): 144 ops · PF 1.70 · +73.9 R
+   2025-2026 (su comprobación): 78 ops · PF 1.67 · +31.5 R
+   por año (R): {2021: 10.2, 2022: 7.7, 2023: 39.8, 2024: 16.2, 2025: 17.5, 2026: 14.0}
+
+Desde 2021-01-01 · guardas no: 236 ops · PF 1.65 · capital 10.000 → 25,609 $ · acierto 33 % · +0.448 R/op
+   hasta 2024 (donde eligieron): 153 ops · PF 1.70 · +76.2 R
+   2025-2026 (su comprobación): 83 ops · PF 1.58 · +29.5 R
+   por año (R): {2021: 9.0, 2022: 5.6, 2023: 45.4, 2024: 16.2, 2025: 16.0, 2026: 13.6}
+
+Desde 2018-01-01 · guardas sí: 320 ops · PF 1.83 · capital 10.000 → 69,553 $ · acierto 33 % · +0.666 R/op
+   hasta 2024 (donde eligieron): 242 ops · PF 1.92 · +181.7 R
+   2025-2026 (su comprobación): 78 ops · PF 1.67 · +31.5 R
+   por año (R): {2018: 39.4, 2019: 47.3, 2020: 21.1, 2021: 10.2, 2022: 7.7, 2023: 39.8, 2024: 16.2, 2025: 17.5, 2026: 14.0}
+
+=== Parte B · Solo BTC · 4H · cupo 4, comisión 0,05 % por lado y funding
+
+  key3.0 atr10 vol1.2 sl2.0 (la del Pine)
+    train   257 ops    +182.1 R  +0.708 R/op  PF 2.17  acierto 30.7 %  caída 10.32 R | azar +0.168, gana 20/20
+    val      44 ops     +14.9 R  +0.338 R/op  PF 1.66  acierto 38.6 %  caída 8.58 R | azar -0.142, gana 18/20
+    test     48 ops     +12.4 R  +0.259 R/op  PF 1.39  acierto 27.1 %  caída 7.59 R | azar -0.184, gana 18/20
+    Sharpe deflactado (val+test, 159 ideas): {'dsr': 0.025, 'sr': 0.1163, 'sr0': 0.282, 'n': 92, 'ensayos': 159}
+
+  key2.0 atr10 vol0 sl1.5 (mejor en entrenamiento)
+    train   615 ops    +239.7 R  +0.390 R/op  PF 1.64  acierto 34.5 %  caída 15.9 R | azar +0.088, gana 19/20
+    val     107 ops     -15.2 R  -0.142 R/op  PF 0.79  acierto 28.0 %  caída 33.25 R | azar -0.093, gana 10/20
+    test     99 ops     +23.8 R  +0.240 R/op  PF 1.38  acierto 28.3 %  caída 13.27 R | azar -0.091, gana 19/20
+    Sharpe deflactado (val+test, 159 ideas): {'dsr': 0.005, 'sr': 0.0154, 'sr0': 0.1879, 'n': 206, 'ensayos': 159}
+  Rejilla de 36 variantes: 97 % positivas en test; 56 % en validación
+
+=== Parte B · 32 monedas · 4H · cupo 4, comisión 0,05 % por lado y funding
+
+  key3.0 atr10 vol1.2 sl2.0 (la del Pine)
+    train  1509 ops    +697.4 R  +0.462 R/op  PF 1.77  acierto 32.1 %  caída 43.09 R | azar +0.100, gana 20/20
+    val     231 ops     +55.8 R  +0.242 R/op  PF 1.45  acierto 36.8 %  caída 17.82 R | azar -0.033, gana 20/20
+    test    277 ops     +11.8 R  +0.043 R/op  PF 1.07  acierto 30.3 %  caída 57.36 R | azar -0.048, gana 14/20
+    Sharpe deflactado (val+test, 159 ideas): {'dsr': 0.077, 'sr': 0.0635, 'sr0': 0.1195, 'n': 508, 'ensayos': 159}
+
+  key3.0 atr10 vol1.2 sl1.5 (mejor en entrenamiento)
+    train  1682 ops    +864.2 R  +0.514 R/op  PF 1.75  acierto 28.1 %  caída 40.53 R | azar +0.109, gana 20/20
+    val     276 ops     +60.7 R  +0.220 R/op  PF 1.32  acierto 26.4 %  caída 31.44 R | azar -0.012, gana 18/20
+    test    327 ops     +10.8 R  +0.033 R/op  PF 1.04  acierto 24.2 %  caída 63.92 R | azar -0.018, gana 14/20
+    Sharpe deflactado (val+test, 159 ideas): {'dsr': 0.039, 'sr': 0.0439, 'sr0': 0.1096, 'n': 603, 'ensayos': 159}
+  Rejilla de 36 variantes: 92 % positivas en test; 81 % en validación

@@ -1,0 +1,21 @@
+Velas de 4H de BTC con referencia de 15 m: 13146 de 19978 (desde 2020-10-01 00:00:00)
+
+=== BTC 4H · réplica (vela de las 12:00 UTC, 100 % del capital)
+316 ops · acierto 33 % · stop medio 1.51 % · duración media 6.8 velas
+  sin comisión (como TradingView): capital ×1.56 (+56 %) · PF 1.20 · caída máx 41 %
+     por año (%): {2020: np.float64(17.3), 2021: np.float64(28.5), 2022: np.float64(-25.2), 2023: np.float64(18.0), 2024: np.float64(2.3), 2025: np.float64(2.6), 2026: np.float64(11.5)}
+  con 0,05 % por lado: capital ×1.13 (+13 %) · PF 1.09 · caída máx 49 %
+     por año (%): {2020: np.float64(15.3), 2021: np.float64(20.9), 2022: np.float64(-29.5), 2023: np.float64(13.2), 2024: np.float64(-3.7), 2025: np.float64(-1.7), 2026: np.float64(7.8)}
+  vela de las (0,): 362 ops · -0.280 R/op con costes · -0.022 sin costes
+  vela de las (4,): 370 ops · -0.495 R/op con costes · +0.005 sin costes
+  vela de las (8,): 380 ops · -0.526 R/op con costes · -0.211 sin costes
+  vela de las (12,): 316 ops · -0.478 R/op con costes · -0.013 sin costes
+  vela de las (16,): 373 ops · -0.168 R/op con costes · +0.070 sin costes
+  vela de las (20,): 379 ops · -0.262 R/op con costes · -0.058 sin costes
+  vela de las (0, 4, 8, 12, 16, 20): 1153 ops · -0.334 R/op con costes · -0.042 sin costes
+
+=== Listón · 32 monedas, vela de las 12:00, con costes (R por operación)
+  train  6311 ops  -1605.1 R -0.254 R/op (sin costes -0.103) acierto 30 % | azar -0.282, gana 20/20
+  val    1694 ops   -311.0 R -0.184 R/op (sin costes -0.028) acierto 32 % | azar -0.439, gana 20/20
+  test   1694 ops   -761.5 R -0.450 R/op (sin costes -0.216) acierto 26 % | azar -0.377, gana 0/20
+  Sharpe deflactado (val+test, 162 ideas): {'dsr': 0.0, 'sr': -0.1599, 'sr0': 0.0463, 'n': 3388, 'ensayos': 162}

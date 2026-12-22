@@ -1,0 +1,954 @@
+{
+ "estrategia": "LRL Map [Herman] (1D, solo BTC, rejilla ampliada)",
+ "elegido": "1D piv=3 tol=0.1 TP3R",
+ "marco": "1D",
+ "params": {
+  "piv": 3,
+  "tol": 0.1,
+  "tp": 3.0,
+  "htf": [
+   [
+    "3D",
+    2
+   ],
+   [
+    "7D",
+    3
+   ]
+  ],
+  "solo": [
+   "BTC"
+  ]
+ },
+ "tramos": {
+  "train": {
+   "n": 4,
+   "r": 9.09,
+   "r_op": 2.2714,
+   "wr": 100.0,
+   "pf": null,
+   "dd": 0.0,
+   "racha": 0,
+   "calmar": null,
+   "azar_r_op": -0.3657,
+   "gana_al_azar": 20
+  },
+  "val": {
+   "n": 2,
+   "r": 1.8,
+   "r_op": 0.9024,
+   "wr": 50.0,
+   "pf": 2.65,
+   "dd": 1.1,
+   "racha": 1,
+   "calmar": 1.65,
+   "azar_r_op": -0.2886,
+   "gana_al_azar": 17
+  },
+  "test": {
+   "n": 0,
+   "r": 0.0,
+   "r_op": 0.0,
+   "wr": 0.0,
+   "pf": null,
+   "dd": 0.0,
+   "racha": 0,
+   "calmar": null,
+   "azar_r_op": 0.5906,
+   "gana_al_azar": 2
+  }
+ },
+ "vecinos_test_positivos_pct": 54,
+ "anios_train_positivos": "4/4",
+ "aprobada": false,
+ "rejilla": {
+  "1D piv=3 tol=0.1 TP1R": {
+   "train": {
+    "n": 9,
+    "r": 0.28,
+    "r_op": 0.0314,
+    "wr": 55.6,
+    "pf": 1.07,
+    "dd": 2.33,
+    "racha": 2,
+    "calmar": 0.12
+   },
+   "val": {
+    "n": 6,
+    "r": 3.64,
+    "r_op": 0.6066,
+    "wr": 83.3,
+    "pf": 4.32,
+    "dd": 1.1,
+    "racha": 1,
+    "calmar": 3.32
+   },
+   "test": {
+    "n": 1,
+    "r": -1.03,
+    "r_op": -1.0252,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 0.0,
+    "racha": 1,
+    "calmar": null
+   }
+  },
+  "1D piv=3 tol=0.1 TP2R": {
+   "train": {
+    "n": 6,
+    "r": 4.04,
+    "r_op": 0.6736,
+    "wr": 66.7,
+    "pf": 2.94,
+    "dd": 1.03,
+    "racha": 1,
+    "calmar": 3.92
+   },
+   "val": {
+    "n": 3,
+    "r": -0.39,
+    "r_op": -0.1307,
+    "wr": 33.3,
+    "pf": 0.83,
+    "dd": 2.3,
+    "racha": 2,
+    "calmar": -0.17
+   },
+   "test": {
+    "n": 1,
+    "r": -1.03,
+    "r_op": -1.0252,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 0.0,
+    "racha": 1,
+    "calmar": null
+   }
+  },
+  "1D piv=3 tol=0.1 TP3R": {
+   "train": {
+    "n": 4,
+    "r": 9.09,
+    "r_op": 2.2714,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   },
+   "val": {
+    "n": 2,
+    "r": 1.8,
+    "r_op": 0.9024,
+    "wr": 50.0,
+    "pf": 2.65,
+    "dd": 1.1,
+    "racha": 1,
+    "calmar": 1.65
+   },
+   "test": {
+    "n": 0,
+    "r": 0.0,
+    "r_op": 0.0,
+    "wr": 0.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=3 tol=0.25 TP1R": {
+   "train": {
+    "n": 12,
+    "r": -2.84,
+    "r_op": -0.2365,
+    "wr": 41.7,
+    "pf": 0.62,
+    "dd": 2.63,
+    "racha": 2,
+    "calmar": -1.08
+   },
+   "val": {
+    "n": 5,
+    "r": 2.74,
+    "r_op": 0.5474,
+    "wr": 80.0,
+    "pf": 3.66,
+    "dd": 0.0,
+    "racha": 1,
+    "calmar": null
+   },
+   "test": {
+    "n": 1,
+    "r": -1.03,
+    "r_op": -1.0252,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 0.0,
+    "racha": 1,
+    "calmar": null
+   }
+  },
+  "1D piv=3 tol=0.25 TP2R": {
+   "train": {
+    "n": 8,
+    "r": 0.39,
+    "r_op": 0.0482,
+    "wr": 37.5,
+    "pf": 1.07,
+    "dd": 1.07,
+    "racha": 2,
+    "calmar": 0.36
+   },
+   "val": {
+    "n": 2,
+    "r": -2.23,
+    "r_op": -1.1139,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 1.2,
+    "racha": 2,
+    "calmar": -1.86
+   },
+   "test": {
+    "n": 1,
+    "r": -1.03,
+    "r_op": -1.0252,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 0.0,
+    "racha": 1,
+    "calmar": null
+   }
+  },
+  "1D piv=3 tol=0.25 TP3R": {
+   "train": {
+    "n": 6,
+    "r": 5.39,
+    "r_op": 0.8987,
+    "wr": 50.0,
+    "pf": 2.72,
+    "dd": 1.07,
+    "racha": 1,
+    "calmar": 5.03
+   },
+   "val": {
+    "n": 1,
+    "r": -1.03,
+    "r_op": -1.027,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 0.0,
+    "racha": 1,
+    "calmar": null
+   },
+   "test": {
+    "n": 0,
+    "r": 0.0,
+    "r_op": 0.0,
+    "wr": 0.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=3 tol=0.5 TP1R": {
+   "train": {
+    "n": 9,
+    "r": -3.57,
+    "r_op": -0.3965,
+    "wr": 33.3,
+    "pf": 0.44,
+    "dd": 4.36,
+    "racha": 3,
+    "calmar": -0.82
+   },
+   "val": {
+    "n": 2,
+    "r": 1.93,
+    "r_op": 0.9638,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   },
+   "test": {
+    "n": 0,
+    "r": 0.0,
+    "r_op": 0.0,
+    "wr": 0.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=3 tol=0.5 TP2R": {
+   "train": {
+    "n": 6,
+    "r": -0.38,
+    "r_op": -0.0629,
+    "wr": 33.3,
+    "pf": 0.91,
+    "dd": 3.15,
+    "racha": 3,
+    "calmar": -0.12
+   },
+   "val": {
+    "n": 1,
+    "r": -1.1,
+    "r_op": -1.0952,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 0.0,
+    "racha": 1,
+    "calmar": null
+   },
+   "test": {
+    "n": 0,
+    "r": 0.0,
+    "r_op": 0.0,
+    "wr": 0.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=3 tol=0.5 TP3R": {
+   "train": {
+    "n": 4,
+    "r": 3.63,
+    "r_op": 0.9066,
+    "wr": 50.0,
+    "pf": 2.71,
+    "dd": 2.12,
+    "racha": 2,
+    "calmar": 1.71
+   },
+   "val": {
+    "n": 1,
+    "r": -1.1,
+    "r_op": -1.0952,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 0.0,
+    "racha": 1,
+    "calmar": null
+   },
+   "test": {
+    "n": 0,
+    "r": 0.0,
+    "r_op": 0.0,
+    "wr": 0.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=5 tol=0.1 TP1R": {
+   "train": {
+    "n": 9,
+    "r": -1.48,
+    "r_op": -0.1644,
+    "wr": 44.4,
+    "pf": 0.72,
+    "dd": 3.39,
+    "racha": 2,
+    "calmar": -0.44
+   },
+   "val": {
+    "n": 1,
+    "r": -1.06,
+    "r_op": -1.0623,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 0.0,
+    "racha": 1,
+    "calmar": null
+   },
+   "test": {
+    "n": 1,
+    "r": 0.94,
+    "r_op": 0.9375,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=5 tol=0.1 TP2R": {
+   "train": {
+    "n": 8,
+    "r": -2.76,
+    "r_op": -0.3444,
+    "wr": 25.0,
+    "pf": 0.58,
+    "dd": 4.65,
+    "racha": 4,
+    "calmar": -0.59
+   },
+   "val": {
+    "n": 1,
+    "r": -1.06,
+    "r_op": -1.0623,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 0.0,
+    "racha": 1,
+    "calmar": null
+   },
+   "test": {
+    "n": 1,
+    "r": 1.76,
+    "r_op": 1.7552,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=5 tol=0.1 TP3R": {
+   "train": {
+    "n": 6,
+    "r": 1.29,
+    "r_op": 0.2152,
+    "wr": 33.3,
+    "pf": 1.29,
+    "dd": 2.28,
+    "racha": 2,
+    "calmar": 0.57
+   },
+   "val": {
+    "n": 0,
+    "r": 0.0,
+    "r_op": 0.0,
+    "wr": 0.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   },
+   "test": {
+    "n": 1,
+    "r": 2.75,
+    "r_op": 2.7501,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=5 tol=0.25 TP1R": {
+   "train": {
+    "n": 11,
+    "r": 0.3,
+    "r_op": 0.0275,
+    "wr": 54.5,
+    "pf": 1.06,
+    "dd": 3.35,
+    "racha": 3,
+    "calmar": 0.09
+   },
+   "val": {
+    "n": 5,
+    "r": 0.67,
+    "r_op": 0.135,
+    "wr": 60.0,
+    "pf": 1.31,
+    "dd": 2.15,
+    "racha": 2,
+    "calmar": 0.31
+   },
+   "test": {
+    "n": 1,
+    "r": 0.94,
+    "r_op": 0.9375,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=5 tol=0.25 TP2R": {
+   "train": {
+    "n": 9,
+    "r": -0.93,
+    "r_op": -0.1032,
+    "wr": 33.3,
+    "pf": 0.86,
+    "dd": 5.55,
+    "racha": 5,
+    "calmar": -0.17
+   },
+   "val": {
+    "n": 2,
+    "r": -2.25,
+    "r_op": -1.125,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 1.05,
+    "racha": 2,
+    "calmar": -2.13
+   },
+   "test": {
+    "n": 1,
+    "r": 1.76,
+    "r_op": 1.7552,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=5 tol=0.25 TP3R": {
+   "train": {
+    "n": 7,
+    "r": 0.09,
+    "r_op": 0.0133,
+    "wr": 28.6,
+    "pf": 1.02,
+    "dd": 4.52,
+    "racha": 4,
+    "calmar": 0.02
+   },
+   "val": {
+    "n": 2,
+    "r": -2.25,
+    "r_op": -1.125,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 1.05,
+    "racha": 2,
+    "calmar": -2.13
+   },
+   "test": {
+    "n": 1,
+    "r": 2.75,
+    "r_op": 2.7501,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=5 tol=0.5 TP1R": {
+   "train": {
+    "n": 8,
+    "r": -0.59,
+    "r_op": -0.0732,
+    "wr": 50.0,
+    "pf": 0.86,
+    "dd": 2.41,
+    "racha": 2,
+    "calmar": -0.24
+   },
+   "val": {
+    "n": 4,
+    "r": 1.77,
+    "r_op": 0.4431,
+    "wr": 75.0,
+    "pf": 2.67,
+    "dd": 1.06,
+    "racha": 1,
+    "calmar": 1.67
+   },
+   "test": {
+    "n": 0,
+    "r": 0.0,
+    "r_op": 0.0,
+    "wr": 0.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=5 tol=0.5 TP2R": {
+   "train": {
+    "n": 7,
+    "r": 1.39,
+    "r_op": 0.1983,
+    "wr": 42.9,
+    "pf": 1.32,
+    "dd": 3.27,
+    "racha": 3,
+    "calmar": 0.42
+   },
+   "val": {
+    "n": 2,
+    "r": -2.26,
+    "r_op": -1.1287,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 1.06,
+    "racha": 2,
+    "calmar": -2.12
+   },
+   "test": {
+    "n": 0,
+    "r": 0.0,
+    "r_op": 0.0,
+    "wr": 0.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=5 tol=0.5 TP3R": {
+   "train": {
+    "n": 6,
+    "r": 5.35,
+    "r_op": 0.8914,
+    "wr": 50.0,
+    "pf": 2.63,
+    "dd": 2.24,
+    "racha": 2,
+    "calmar": 2.39
+   },
+   "val": {
+    "n": 2,
+    "r": -2.26,
+    "r_op": -1.1287,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 1.06,
+    "racha": 2,
+    "calmar": -2.12
+   },
+   "test": {
+    "n": 0,
+    "r": 0.0,
+    "r_op": 0.0,
+    "wr": 0.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=8 tol=0.1 TP1R": {
+   "train": {
+    "n": 8,
+    "r": -2.53,
+    "r_op": -0.3156,
+    "wr": 37.5,
+    "pf": 0.53,
+    "dd": 5.36,
+    "racha": 5,
+    "calmar": -0.47
+   },
+   "val": {
+    "n": 5,
+    "r": 2.68,
+    "r_op": 0.5366,
+    "wr": 80.0,
+    "pf": 3.45,
+    "dd": 1.1,
+    "racha": 1,
+    "calmar": 2.45
+   },
+   "test": {
+    "n": 1,
+    "r": 0.94,
+    "r_op": 0.9375,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=8 tol=0.1 TP2R": {
+   "train": {
+    "n": 6,
+    "r": -0.72,
+    "r_op": -0.1199,
+    "wr": 33.3,
+    "pf": 0.84,
+    "dd": 4.4,
+    "racha": 4,
+    "calmar": -0.16
+   },
+   "val": {
+    "n": 3,
+    "r": -0.49,
+    "r_op": -0.1636,
+    "wr": 33.3,
+    "pf": 0.8,
+    "dd": 2.4,
+    "racha": 2,
+    "calmar": -0.2
+   },
+   "test": {
+    "n": 1,
+    "r": 1.76,
+    "r_op": 1.7552,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=8 tol=0.1 TP3R": {
+   "train": {
+    "n": 5,
+    "r": -1.79,
+    "r_op": -0.358,
+    "wr": 20.0,
+    "pf": 0.62,
+    "dd": 4.67,
+    "racha": 4,
+    "calmar": -0.38
+   },
+   "val": {
+    "n": 2,
+    "r": -2.4,
+    "r_op": -1.198,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 1.2,
+    "racha": 2,
+    "calmar": -2.0
+   },
+   "test": {
+    "n": 1,
+    "r": 2.75,
+    "r_op": 2.7501,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=8 tol=0.25 TP1R": {
+   "train": {
+    "n": 10,
+    "r": -0.78,
+    "r_op": -0.0781,
+    "wr": 50.0,
+    "pf": 0.85,
+    "dd": 3.28,
+    "racha": 2,
+    "calmar": -0.24
+   },
+   "val": {
+    "n": 6,
+    "r": 1.65,
+    "r_op": 0.2754,
+    "wr": 66.7,
+    "pf": 1.78,
+    "dd": 1.23,
+    "racha": 1,
+    "calmar": 1.35
+   },
+   "test": {
+    "n": 1,
+    "r": 0.94,
+    "r_op": 0.9375,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=8 tol=0.25 TP2R": {
+   "train": {
+    "n": 8,
+    "r": 3.09,
+    "r_op": 0.3865,
+    "wr": 50.0,
+    "pf": 1.71,
+    "dd": 2.28,
+    "racha": 2,
+    "calmar": 1.36
+   },
+   "val": {
+    "n": 3,
+    "r": -3.43,
+    "r_op": -1.142,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 2.4,
+    "racha": 3,
+    "calmar": -1.43
+   },
+   "test": {
+    "n": 1,
+    "r": 1.76,
+    "r_op": 1.7552,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=8 tol=0.25 TP3R": {
+   "train": {
+    "n": 7,
+    "r": 8.04,
+    "r_op": 1.1487,
+    "wr": 57.1,
+    "pf": 3.42,
+    "dd": 2.28,
+    "racha": 2,
+    "calmar": 3.52
+   },
+   "val": {
+    "n": 3,
+    "r": -3.43,
+    "r_op": -1.142,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 2.4,
+    "racha": 3,
+    "calmar": -1.43
+   },
+   "test": {
+    "n": 1,
+    "r": 2.75,
+    "r_op": 2.7501,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  },
+  "1D piv=8 tol=0.5 TP1R": {
+   "train": {
+    "n": 11,
+    "r": 0.1,
+    "r_op": 0.0091,
+    "wr": 54.5,
+    "pf": 1.02,
+    "dd": 3.24,
+    "racha": 3,
+    "calmar": 0.03
+   },
+   "val": {
+    "n": 5,
+    "r": 0.7,
+    "r_op": 0.1395,
+    "wr": 60.0,
+    "pf": 1.33,
+    "dd": 1.23,
+    "racha": 1,
+    "calmar": 0.57
+   },
+   "test": {
+    "n": 2,
+    "r": -0.09,
+    "r_op": -0.0438,
+    "wr": 50.0,
+    "pf": 0.91,
+    "dd": 0.0,
+    "racha": 1,
+    "calmar": null
+   }
+  },
+  "1D piv=8 tol=0.5 TP2R": {
+   "train": {
+    "n": 8,
+    "r": 2.92,
+    "r_op": 0.365,
+    "wr": 50.0,
+    "pf": 1.67,
+    "dd": 2.28,
+    "racha": 2,
+    "calmar": 1.28
+   },
+   "val": {
+    "n": 3,
+    "r": -3.43,
+    "r_op": -1.142,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 2.4,
+    "racha": 3,
+    "calmar": -1.43
+   },
+   "test": {
+    "n": 2,
+    "r": 0.73,
+    "r_op": 0.365,
+    "wr": 50.0,
+    "pf": 1.71,
+    "dd": 0.0,
+    "racha": 1,
+    "calmar": null
+   }
+  },
+  "1D piv=8 tol=0.5 TP3R": {
+   "train": {
+    "n": 7,
+    "r": 3.81,
+    "r_op": 0.5441,
+    "wr": 42.9,
+    "pf": 1.82,
+    "dd": 3.58,
+    "racha": 3,
+    "calmar": 1.06
+   },
+   "val": {
+    "n": 3,
+    "r": -3.43,
+    "r_op": -1.142,
+    "wr": 0.0,
+    "pf": 0.0,
+    "dd": 2.4,
+    "racha": 3,
+    "calmar": -1.43
+   },
+   "test": {
+    "n": 1,
+    "r": 2.75,
+    "r_op": 2.7501,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  }
+ },
+ "por_moneda": {
+  "BTC": {
+   "is": {
+    "n": 4,
+    "r": 9.09,
+    "r_op": 2.2714,
+    "wr": 100.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   },
+   "oos": {
+    "n": 0,
+    "r": 0.0,
+    "r_op": 0.0,
+    "wr": 0.0,
+    "pf": null,
+    "dd": 0.0,
+    "racha": 0,
+    "calmar": null
+   }
+  }
+ }
+}

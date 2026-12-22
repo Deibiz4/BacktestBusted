@@ -1,0 +1,37 @@
+{
+ "H107_despertar": {
+  "params": {
+   "q": 0.2,
+   "k": 2.5
+  },
+  "val2": {
+   "n": 204,
+   "r_op": 0.0133,
+   "r": 2.7,
+   "pf": 1.04,
+   "wr": 48.5,
+   "dd": 15.9,
+   "bruto_op": 0.0477
+  },
+  "gana_azar": 14,
+  "monedas": "17/34",
+  "fechas": 69
+ },
+ "H117_absorcion_de_todo_el_mercado": {
+  "params": {
+   "u": 0.15
+  },
+  "val2": {
+   "n": 886,
+   "r_op": -0.0506,
+   "r": -44.8,
+   "pf": 0.81,
+   "wr": 48.6,
+   "dd": 50.5,
+   "bruto_op": -0.028
+  },
+  "gana_azar": 5,
+  "monedas": "12/35",
+  "fechas": 27
+ }
+}

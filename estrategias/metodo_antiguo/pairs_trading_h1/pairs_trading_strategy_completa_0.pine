@@ -1,0 +1,7 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+// Pairs Trading requiere dos símbolos simultáneos (request.security) -- no representable en un único
+// script de estrategia standalone. Ver script de auditoría Python para la lógica exacta (hedge ratio OLS
+// rodante + z-score del spread).
+indicator("Pairs Trading Estadistico (H1) - Referencia", overlay=false)
+plot(0)

@@ -1,0 +1,2 @@
+Moneda,Estado,Dirección,Lookback Divergencia,Multiplicador SL,Multiplicador TP,Gestión Salida,IS Trades,IS PF,IS WR (%),IS PnL (R),OOS Trades,OOS WR,OOS PF,OOS PnL(R),OOS MaxDD(R),OOS MaxStreak,OOS Calmar,Veredicto
+TODAS_LAS_35_MONEDAS,MUESTRA INSUFICIENTE (Sin Confianza),Ambos (Longs + Shorts),20,1.5,3.0,Timeout 15b,0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0,0.0,SIN CONFIANZA (N Bajo)

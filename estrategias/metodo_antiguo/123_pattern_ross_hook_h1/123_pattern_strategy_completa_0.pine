@@ -1,0 +1,70 @@
+//@version=6
+// AVISO: metodo antiguo. Las cifras de este script no son fiables (ver docs/ERRORES.md).
+strategy("123 Pattern + Ross Hook Strategy (H1)", overlay=true, calc_on_every_tick=true, process_orders_on_close=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.008)
+
+// ============================================================================
+// CONFIGURACIÓN DE PARÁMETROS 1-2-3 PATTERN
+// ============================================================================
+
+bool filter_valid_pairs = input.bool(false, "Solo operar pares validados")
+int pivot_len = input.int(4, "Longitud del Pivote Fractal (Barras)")
+float tp_m = input.float(2.0, "Multiplicador TP (R:R)")
+int max_bars = input.int(24, "Timeout Máximo (Barras H1)")
+
+string sym = syminfo.ticker
+bool is_valid_pair = (sym == "XAUUSD" or sym == "XAUUSDUSDT" or sym == "XAUUSD=X" or sym == "FX:XAUUSD" or syminfo.basecurrency == "XAUUSD")
+bool can_trade = not filter_valid_pairs or is_valid_pair
+
+ph = ta.pivothigh(high, pivot_len, pivot_len)
+pl = ta.pivotlow(low, pivot_len, pivot_len)
+
+var float p1_v = na
+var string p1_t = ""
+var float p2_v = na
+var string p2_t = ""
+var float p3_v = na
+var string p3_t = ""
+
+if not na(ph)
+    p1_v := p2_v
+    p1_t := p2_t
+    p2_v := p3_v
+    p2_t := p3_t
+    p3_v := ph
+    p3_t := "H"
+
+if not na(pl)
+    p1_v := p2_v
+    p1_t := p2_t
+    p2_v := p3_v
+    p2_t := p3_t
+    p3_v := pl
+    p3_t := "L"
+
+atr_v = ta.atr(14)
+
+bool is_123_bull = (p1_t == "L" and p2_t == "H" and p3_t == "L" and p3_v > p1_v)
+bool is_123_bear = (p1_t == "H" and p2_t == "L" and p3_t == "H" and p3_v < p1_v)
+
+long_sig = is_123_bull and ta.crossover(close, p2_v)
+short_sig = is_123_bear and ta.crossunder(close, p2_v)
+
+if can_trade and strategy.position_size == 0
+    if long_sig
+        sl_p = p3_v - 0.2 * atr_v
+        sl_dist = close - sl_p
+        if sl_dist > 0 and sl_dist <= close * 0.25
+            strategy.entry("Long", strategy.long)
+            strategy.exit("Exit Long", from_entry="Long", stop=sl_p, limit=close + tp_m * sl_dist)
+
+    if short_sig
+        sl_p = p3_v + 0.2 * atr_v
+        sl_dist = sl_p - close
+        if sl_dist > 0 and sl_dist <= close * 0.25
+            strategy.entry("Short", strategy.short)
+            strategy.exit("Exit Short", from_entry="Short", stop=sl_p, limit=close - tp_m * sl_dist)
+
+if strategy.opentrades > 0
+    int open_bar = strategy.opentrades.entry_bar_index(0)
+    if not na(open_bar) and (bar_index - open_bar) >= max_bars
+        strategy.close_all(comment="Timeout 24b")

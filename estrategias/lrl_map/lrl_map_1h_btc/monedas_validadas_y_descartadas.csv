@@ -1,0 +1,2 @@
+﻿Moneda,Estado,Timeframe,Config,IS Trades,IS WR (%),IS PF,IS PnL (R),IS MaxDD (R),IS MaxStreak,IS Calmar,OOS Trades,OOS WR (%),OOS PF,OOS PnL(R),OOS MaxDD(R),OOS MaxStreak,OOS Calmar,Veredicto
+BTC,DESCARTADA (Alto Riesgo OOS),1H,1H piv=8 tol=0.5 TP3R,67,31.3,1.1,5.01,11.72,7,0.43,25,32.0,0.58,-8.0,11.3,5,-0.71,Solo informativo: el veredicto es de cartera (ver README)

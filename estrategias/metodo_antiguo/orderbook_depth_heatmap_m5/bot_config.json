@@ -1,0 +1,8 @@
+{
+  "aviso": "Metodo antiguo: resultados no fiables, ver docs/ERRORES.md",
+  "strategy": "ORDERBOOK_DEPTH_HEATMAP",
+  "timeframe": "5m",
+  "status": "DISABLED",
+  "reason": "Ausencia de hist\u00f3rico L2 en API p\u00fablica gratuita de Binance",
+  "coins": []
+}

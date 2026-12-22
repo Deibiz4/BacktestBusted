@@ -1,0 +1,48 @@
+
+######## BTC: 3,592,080 velas de 1 min, 2020-01-01 → 2026-10-31
+  1m  UTC       :  39134 ops | sin costes     +278 % PF 1.04 | con costes     -100 % PF 0.38 | train -0.095%/op (10/10) val -0.098%/op (10/10) test -0.100%/op (0/10)
+  1m  NY        :  38437 ops | sin costes      +53 % PF 1.02 | con costes     -100 % PF 0.41 | train -0.099%/op (9/10) val -0.094%/op (10/10) test -0.101%/op (1/10)
+  1m  sin sesión: 140433 ops | sin costes    +1077 % PF 1.02 | con costes     -100 % PF 0.37 | train -0.098%/op (10/10) val -0.097%/op (10/10) test -0.100%/op (0/10)
+  5m  UTC       :  17025 ops | sin costes      +54 % PF 1.02 | con costes     -100 % PF 0.55 | train -0.095%/op (10/10) val -0.094%/op (10/10) test -0.105%/op (6/10)
+  5m  NY        :  15496 ops | sin costes       -9 % PF 1.00 | con costes     -100 % PF 0.59 | train -0.101%/op (7/10) val -0.087%/op (10/10) test -0.103%/op (8/10)
+  5m  sin sesión:  42979 ops | sin costes      +73 % PF 1.02 | con costes     -100 % PF 0.60 | train -0.097%/op (10/10) val -0.094%/op (10/10) test -0.100%/op (7/10)
+  15m UTC       :  10428 ops | sin costes     +106 % PF 1.05 | con costes     -100 % PF 0.63 | train -0.087%/op (10/10) val -0.097%/op (9/10) test -0.108%/op (5/10)
+  15m NY        :   9139 ops | sin costes      +48 % PF 1.03 | con costes     -100 % PF 0.67 | train -0.094%/op (10/10) val -0.069%/op (10/10) test -0.116%/op (3/10)
+  15m sin sesión:  20801 ops | sin costes     +385 % PF 1.04 | con costes     -100 % PF 0.73 | train -0.086%/op (10/10) val -0.080%/op (8/10) test -0.111%/op (6/10)
+  1h  UTC       :   2416 ops | sin costes      -26 % PF 1.00 | con costes      -93 % PF 0.81 | train -0.094%/op (3/10) val -0.107%/op (1/10) test -0.115%/op (2/10)
+  1h  NY        :   2160 ops | sin costes      +72 % PF 1.08 | con costes      -80 % PF 0.89 | train -0.034%/op (1/10) val -0.086%/op (2/10) test -0.158%/op (3/10)
+  1h  sin sesión:   4987 ops | sin costes      +15 % PF 1.04 | con costes      -99 % PF 0.85 | train -0.065%/op (4/10) val -0.099%/op (0/10) test -0.137%/op (5/10)
+  4h  UTC       :    434 ops | sin costes      +69 % PF 1.18 | con costes      +10 % PF 1.06 | train +0.157%/op (10/10) val -0.292%/op (0/10) test -0.010%/op (10/10)
+       por año, con costes (%): {2020: np.float64(32.3), 2021: np.float64(12.1), 2022: np.float64(-17.1), 2023: np.float64(1.1), 2024: np.float64(6.4), 2025: np.float64(-18.9), 2026: np.float64(2.0)}
+       por año, sin costes (%): {2020: np.float64(42.3), 2021: np.float64(19.8), 2022: np.float64(-11.7), 2023: np.float64(6.4), 2024: np.float64(14.0), 2025: np.float64(-14.1), 2026: np.float64(7.8)}
+  4h  NY        :    522 ops | sin costes     +337 % PF 1.37 | con costes     +160 % PF 1.25 | train +0.305%/op (10/10) val +0.347%/op (10/10) test -0.095%/op (8/10)
+       por año, con costes (%): {2020: np.float64(58.8), 2021: np.float64(-15.0), 2022: np.float64(17.2), 2023: np.float64(17.1), 2024: np.float64(65.4), 2025: np.float64(-11.4), 2026: np.float64(-4.3)}
+       por año, sin costes (%): {2020: np.float64(71.6), 2021: np.float64(-8.7), 2022: np.float64(26.8), 2023: np.float64(27.6), 2024: np.float64(78.0), 2025: np.float64(-4.4), 2026: np.float64(1.3)}
+  4h  sin sesión:   1278 ops | sin costes     +381 % PF 1.19 | con costes      +34 % PF 1.07 | train +0.171%/op (9/10) val +0.129%/op (6/10) test -0.302%/op (3/10)
+       por año, con costes (%): {2020: np.float64(153.8), 2021: np.float64(-22.5), 2022: np.float64(-3.5), 2023: np.float64(33.3), 2024: np.float64(33.9), 2025: np.float64(-29.4), 2026: np.float64(-44.0)}
+       por año, sin costes (%): {2020: np.float64(200.3), 2021: np.float64(-11.3), 2022: np.float64(14.7), 2023: np.float64(64.9), 2024: np.float64(66.7), 2025: np.float64(-17.2), 2026: np.float64(-30.7)}
+
+######## ORO: 3,246,496 velas de 1 min, 2020-08-28 → 2026-10-31
+  1m  UTC       :  38343 ops | sin costes     -100 % PF 0.42 | con costes     -100 % PF 0.28 | train -0.070%/op (0/10) val -0.038%/op (0/10) test -0.018%/op (8/10)
+  1m  NY        :  37664 ops | sin costes     -100 % PF 0.42 | con costes     -100 % PF 0.29 | train -0.070%/op (0/10) val -0.040%/op (0/10) test -0.020%/op (0/10)
+  1m  sin sesión: 123008 ops | sin costes     -100 % PF 0.42 | con costes     -100 % PF 0.29 | train -0.070%/op (0/10) val -0.040%/op (0/10) test -0.017%/op (6/10)
+  5m  UTC       :  15944 ops | sin costes     -100 % PF 0.56 | con costes     -100 % PF 0.43 | train -0.072%/op (0/10) val -0.035%/op (0/10) test -0.024%/op (2/10)
+  5m  NY        :  14860 ops | sin costes     -100 % PF 0.55 | con costes     -100 % PF 0.43 | train -0.074%/op (0/10) val -0.036%/op (3/10) test -0.023%/op (4/10)
+  5m  sin sesión:  40945 ops | sin costes     -100 % PF 0.59 | con costes     -100 % PF 0.47 | train -0.075%/op (0/10) val -0.034%/op (0/10) test -0.018%/op (5/10)
+  15m UTC       :   9271 ops | sin costes      -97 % PF 0.63 | con costes     -100 % PF 0.50 | train -0.073%/op (0/10) val -0.039%/op (0/10) test -0.024%/op (10/10)
+       por año, con costes (%): {2020: np.float64(-49.6), 2021: np.float64(-72.3), 2022: np.float64(-57.8), 2023: np.float64(-60.5), 2024: np.float64(-63.7), 2025: np.float64(-33.5), 2026: np.float64(-27.9)}
+       por año, sin costes (%): {2020: np.float64(-44.3), 2021: np.float64(-62.3), 2022: np.float64(-43.7), 2023: np.float64(-47.0), 2024: np.float64(-50.4), 2025: np.float64(-10.6), 2026: np.float64(-6.8)}
+  15m NY        :   8367 ops | sin costes      -97 % PF 0.61 | con costes      -99 % PF 0.49 | train -0.078%/op (0/10) val -0.038%/op (8/10) test -0.017%/op (10/10)
+       por año, con costes (%): {2020: np.float64(-44.2), 2021: np.float64(-73.5), 2022: np.float64(-57.3), 2023: np.float64(-59.1), 2024: np.float64(-63.2), 2025: np.float64(-28.1), 2026: np.float64(-17.6)}
+       por año, sin costes (%): {2020: np.float64(-38.8), 2021: np.float64(-64.5), 2022: np.float64(-44.0), 2023: np.float64(-46.4), 2024: np.float64(-51.0), 2025: np.float64(-7.9), 2026: np.float64(2.0)}
+  15m sin sesión:  17072 ops | sin costes     -100 % PF 0.73 | con costes     -100 % PF 0.62 | train -0.077%/op (0/10) val -0.028%/op (2/10) test -0.011%/op (10/10)
+       por año, con costes (%): {2020: np.float64(-61.5), 2021: np.float64(-85.9), 2022: np.float64(-83.3), 2023: np.float64(-83.9), 2024: np.float64(-85.5), 2025: np.float64(-36.0), 2026: np.float64(-39.6)}
+       por año, sin costes (%): {2020: np.float64(-56.0), 2021: np.float64(-78.3), 2022: np.float64(-71.7), 2023: np.float64(-72.5), 2024: np.float64(-73.3), 2025: np.float64(25.7), 2026: np.float64(-0.1)}
+  1h  UTC       :   2032 ops | sin costes      -68 % PF 0.75 | con costes      -79 % PF 0.68 | train -0.102%/op (0/10) val -0.052%/op (0/10) test +0.007%/op (10/10)
+  1h  NY        :   1829 ops | sin costes      -67 % PF 0.74 | con costes      -77 % PF 0.67 | train -0.110%/op (0/10) val -0.044%/op (0/10) test -0.008%/op (7/10)
+  1h  sin sesión:   4106 ops | sin costes      -88 % PF 0.78 | con costes      -95 % PF 0.71 | train -0.108%/op (0/10) val -0.022%/op (0/10) test +0.027%/op (9/10)
+  4h  UTC       :    353 ops | sin costes      +32 % PF 1.27 | con costes      +23 % PF 1.19 | train +0.005%/op (10/10) val +0.162%/op (0/10) test +0.182%/op (10/10)
+  4h  NY        :    461 ops | sin costes       -4 % PF 0.99 | con costes      -12 % PF 0.94 | train -0.078%/op (0/10) val +0.010%/op (0/10) test +0.124%/op (9/10)
+  4h  sin sesión:   1172 ops | sin costes      +15 % PF 1.05 | con costes       -9 % PF 0.99 | train -0.054%/op (5/10) val +0.142%/op (4/10) test +0.028%/op (6/10)
+
+Tabla: analisis\bateria_2026_10\cruce_15m_marcos.csv
